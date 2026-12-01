@@ -636,60 +636,30 @@
               <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950 border border-white/15">
                 <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
 
-                  <!-- Slide 1: Autoplaying YouTube Video -->
-                   <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950 border border-white/15">
-                <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
+                  <!-- Slide 1 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
-                    <iframe
-                      class="w-full h-full"
-                      src="https://www.youtube.com/embed/Rieu4YGuQro?rel=0&playsinline=1&autoplay=1&mute=1"
-                      title="Danao Security Services Inc - Featured Video 1"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    ></iframe>
+                    <div id="yt-player-0" class="w-full h-full"></div>
                   </div>
 
+                  <!-- Slide 2 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <iframe
-                      class="w-full h-full"
-                      src="https://www.youtube.com/embed/Aqx8eYAkN7A?rel=0&playsinline=1&autoplay=1&mute=1"
-                      title="Danao Security Services Inc - Featured Video 2"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    ></iframe>
+                    <div id="yt-player-1" class="w-full h-full"></div>
                   </div>
 
+                  <!-- Slide 3 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <iframe
-                      class="w-full h-full"
-                      src="https://www.youtube.com/embed/UCOOze1T8kw?rel=0&playsinline=1&autoplay=1&mute=1"
-                      title="Danao Security Services Inc - Featured Video 3"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerpolicy="strict-origin-when-cross-origin"
-                      allowfullscreen
-                    ></iframe>
+                    <div id="yt-player-2" class="w-full h-full"></div>
                   </div>
 
-                  <!-- Slide 2: Coming Soon -->
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <img
-                      src="assets/comingsoon.png"
-                      alt="Coming Soon"
-                      class="w-full h-full object-cover object-center"
-                    />
-                     </div>
-                  </div>
-              </div> 
-                
+                </div>
 
                 <!-- Carousel Controls Bar -->
                 <div class="bg-navy-950 py-2 px-4 flex items-center justify-center gap-3 border-t border-white/10">
                   <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
                   <div class="flex items-center gap-1.5" id="heroDots">
-                    <button type="button" data-idx="0" aria-label="Video slide" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="1" aria-label="Coming soon slide" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
                   </div>
                   <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
                 </div>
@@ -1454,18 +1424,40 @@
       });
 
       /* -------------------------------------------------------------------
-         2B. Hero "Latest From Us" Carousel (YouTube Video + Coming Soon)
+         2B. Hero "Latest From Us" Carousel (3 Autoplaying YouTube Videos)
       -------------------------------------------------------------------- */
+      const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
       const heroSlides = document.querySelectorAll('.hero-slide');
       const heroDots = document.querySelectorAll('.hero-dot');
       const heroPrevBtn = document.getElementById('heroPrevBtn');
       const heroNextBtn = document.getElementById('heroNextBtn');
+      const players = [];
+      let ytApiReady = false;
       let heroIndex = 0;
-      let heroTimer = null;
 
-      function showHeroSlide(idx) {
+      function playPlayerAt(index, restart = true) {
+        const player = players[index];
+        if (player && typeof player.playVideo === 'function') {
+          player.mute();
+          if (restart && typeof player.seekTo === 'function') {
+            player.seekTo(0, true);
+          }
+          player.playVideo();
+        }
+      }
+
+      function pausePlayerAt(index) {
+        const player = players[index];
+        if (player && typeof player.pauseVideo === 'function') {
+          player.pauseVideo();
+        }
+      }
+
+      function showHeroSlide(idx, autoPlay = true) {
         if (!heroSlides.length) return;
+        const prevIndex = heroIndex;
         heroIndex = (idx + heroSlides.length) % heroSlides.length;
+
         heroSlides.forEach((slide, i) => {
           if (i === heroIndex) {
             slide.classList.remove('opacity-0', 'pointer-events-none');
@@ -1475,6 +1467,7 @@
             slide.classList.remove('opacity-100');
           }
         });
+
         heroDots.forEach((dot, i) => {
           if (i === heroIndex) {
             dot.classList.remove('bg-white/40');
@@ -1485,23 +1478,70 @@
           }
         });
 
-        clearInterval(heroTimer);
-        if (heroIndex !== 0) {
-          heroTimer = setInterval(() => showHeroSlide(heroIndex + 1), 5000);
+        if (ytApiReady) {
+          if (prevIndex !== heroIndex) {
+            pausePlayerAt(prevIndex);
+          }
+          if (autoPlay) {
+            playPlayerAt(heroIndex, true);
+          }
         }
       }
 
+      function initYouTubePlayers() {
+        if (ytApiReady || !window.YT || !window.YT.Player) return;
+        ytApiReady = true;
+
+        videoIds.forEach((videoId, i) => {
+          players[i] = new window.YT.Player(`yt-player-${i}`, {
+            width: '100%',
+            height: '100%',
+            videoId,
+            playerVars: {
+              autoplay: i === 0 ? 1 : 0,
+              mute: 1,
+              controls: 1,
+              rel: 0,
+              playsinline: 1,
+            },
+            events: {
+              onReady: (event) => {
+                event.target.mute();
+                if (i === heroIndex) {
+                  event.target.playVideo();
+                }
+              },
+              onStateChange: (event) => {
+                if (event.data === window.YT.PlayerState.ENDED && i === heroIndex) {
+                  showHeroSlide(heroIndex + 1, true);
+                }
+              },
+            },
+          });
+        });
+      }
+
+      window.onYouTubeIframeAPIReady = initYouTubePlayers;
+
+      if (window.YT && window.YT.Player) {
+        initYouTubePlayers();
+      } else {
+        const ytTag = document.createElement('script');
+        ytTag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(ytTag);
+      }
+
       heroPrevBtn.addEventListener('click', () => {
-        showHeroSlide(heroIndex - 1);
+        showHeroSlide(heroIndex - 1, true);
       });
 
       heroNextBtn.addEventListener('click', () => {
-        showHeroSlide(heroIndex + 1);
+        showHeroSlide(heroIndex + 1, true);
       });
 
       heroDots.forEach((dot) => {
         dot.addEventListener('click', () => {
-          showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10));
+          showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true);
         });
       });
 
