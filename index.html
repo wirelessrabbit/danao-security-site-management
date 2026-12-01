@@ -3,590 +3,613 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danao Security Services Inc | Safeguarding Assets, Empowering Operations</title>
-  <link rel="icon" type="image/png" href="assets/logodssi1.png" />
-
-  <!-- Google Fonts: Inter & Bebas Neue -->
+  <title>Danao Security Services Inc. | Safeguarding Assets, Empowering Operations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            bebas: ['"Bebas Neue"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          },
           colors: {
             navy: {
-              950: '#0b192c',
-              900: '#0c1b30',
-              850: '#10233d',
-              800: '#152e4f',
+              850: '#0d1d33',
+              900: '#071324',
+              950: '#050d18'
             },
             gold: {
-              400: '#f0c363',
-              450: '#efc464',
-              500: '#e5b857',
-              600: '#d4a33c',
+              400: '#facc15',
+              450: '#eab308',
+              500: '#eab308',
+              600: '#ca8a04'
             }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['"Bebas Neue"', 'sans-serif'],
           }
         }
       }
     };
   </script>
-
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #10233d;
-      color: #ffffff;
-      overflow-x: hidden;
-      zoom: 1.2;
     }
 
     .font-bebas {
       font-family: 'Bebas Neue', sans-serif;
-      letter-spacing: 0.05em;
     }
 
-    /* Active Bottom Line Indicator on Header Nav Buttons */
-    .nav-btn {
-      position: relative;
-      padding-bottom: 4px;
-    }
-    .nav-btn::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 2px;
-      background-color: #efc464;
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .nav-btn.active::after,
-    .nav-btn:hover::after {
-      transform: scaleX(1);
+    /* Dropdown panels toggled via .open */
+    .header-dropdown-bar,
+    #whatWeDoMegaMenu {
+      display: none;
     }
 
-    /* Dropdown & Mega-Menu Reveal Animation */
-    .dropdown-panel {
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dropdown-panel.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+    .header-dropdown-bar.open,
+    #whatWeDoMegaMenu.open {
+      display: block;
     }
 
-    /* Stelsen-Inspired Scroll Reveal Animations */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-up.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Header Section Dropdown Panels (Sustainability, Career, Contact Us) */
-    .header-dropdown-bar {
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .header-dropdown-bar.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    /* 3D Perspective Grid & Floating Depth Orbs for Tactical Light Background */
+    /* Tactical 3D architectural grid and depth orbs */
     .bg-tactical-3d {
       position: relative;
-      background-color: #f8fafc;
-      overflow: hidden;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 45%, rgba(15, 23, 42, 0.06), transparent 50%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 55%, #e2e8f0 100%);
     }
+
     .bg-tactical-3d-plane {
       position: absolute;
-      inset: -35% -18%;
-      background-image:
-        linear-gradient(to right, rgba(15, 30, 54, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 30, 54, 0.055) 1px, transparent 1px);
-      background-size: 38px 38px;
-      transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0);
-      transform-origin: center top;
+      inset: -12% -10%;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.45;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      transform: perspective(950px) rotateX(18deg) rotateY(0deg) translate3d(0, 0, 0);
+      transform-origin: center top;
       will-change: transform;
     }
+
     .bg-3d-orb-wrap {
       position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
       pointer-events: none;
       z-index: 0;
       will-change: transform;
     }
-    .bg-3d-orb-wrap .orb-3d-gold,
-    .bg-3d-orb-wrap .orb-3d-navy {
-      position: relative;
-      inset: auto;
-    }
-    @keyframes float3DOrbA {
-      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
-      50% { transform: translate3d(28px, -22px, 0px) scale(1.06); }
-    }
-    @keyframes float3DOrbB {
-      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
-      50% { transform: translate3d(-24px, 20px, 0px) scale(1.05); }
-    }
+
     .orb-3d-gold {
-      width: 420px;
-      height: 420px;
+      width: 100%;
+      height: 100%;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(239, 196, 100, 0.14) 0%, rgba(239, 196, 100, 0) 70%);
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.16) 0%, rgba(234, 179, 8, 0) 70%);
       filter: blur(24px);
-      animation: float3DOrbA 11s ease-in-out infinite;
     }
+
     .orb-3d-navy {
-      width: 480px;
-      height: 480px;
+      width: 100%;
+      height: 100%;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 35, 61, 0.08) 0%, rgba(16, 35, 61, 0) 70%);
+      background: radial-gradient(circle, rgba(11, 25, 44, 0.12) 0%, rgba(11, 25, 44, 0) 70%);
       filter: blur(28px);
-      animation: float3DOrbB 14s ease-in-out infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-tactical-3d-plane,
-      .bg-3d-orb-wrap,
-      .orb-3d-gold,
-      .orb-3d-navy {
-        animation: none !important;
-        transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0) !important;
-      }
-    }
-
-    /* Client Logo Pill Card */
-    .client-card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 14px -4px rgba(12, 27, 48, 0.06);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .client-card:hover {
-      transform: translateY(-3px);
-      border-color: #efc464;
-      box-shadow: 0 12px 24px -8px rgba(12, 27, 48, 0.14);
-    }
-
-    /* Service Card Hover Lift */
-    .service-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-    }
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 36px -12px rgba(12, 27, 48, 0.42);
-    }
-
-    /* Interactive Map Pins over map.png */
-    .map-pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      cursor: pointer;
-      z-index: 10;
-      transition: transform 0.2s ease;
-    }
-    .map-pin:hover {
-      transform: translate(-50%, -50%) scale(1.18);
-    }
-    .map-pin .pin-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 9999px;
-      background-color: #0b192c;
-      border: 2.5px solid #efc464;
-      box-shadow: 0 0 8px rgba(11, 25, 44, 0.8);
-      position: relative;
-      z-index: 2;
-    }
-    .map-pin .pin-ring {
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      background-color: rgba(239, 196, 100, 0.55);
-      opacity: 0;
-      z-index: 1;
-    }
-    .map-pin.active .pin-dot {
-      background-color: #efc464;
-      border-color: #ffffff;
-      box-shadow: 0 0 12px rgba(239, 196, 100, 0.9);
-    }
-    .map-pin.active .pin-ring {
-      animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-
-    @keyframes pulseRing {
-      0% {
-        transform: scale(0.8);
-        opacity: 0.9;
-      }
-      100% {
-        transform: scale(2.3);
-        opacity: 0;
-      }
-    }
-
-    /* Location Detail Panel Transition */
-    .location-fade {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .location-fade.switching {
-      opacity: 0.25;
-      transform: translateY(4px);
     }
 
     .bg-navy-radar-grid {
       background-color: #0b192c;
       background-image:
-        radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 50% 45%, rgba(234, 179, 8, 0.09), transparent 62%),
         linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    /* Client & service cards */
+    .client-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .client-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+      border-color: rgba(234, 179, 8, 0.65);
+    }
+
+    .service-card {
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px rgba(7, 19, 36, 0.28);
+    }
+
+    /* Map pins */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .map-pin .pin-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background-color: #f8fafc;
+      border: 2px solid #071324;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .map-pin .pin-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(250, 204, 21, 0.75);
+      opacity: 0;
+      transform: scale(0.7);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .map-pin:hover .pin-dot,
+    .map-pin.active .pin-dot {
+      background-color: #eab308;
+      transform: scale(1.25);
+    }
+
+    .map-pin.active .pin-ring {
+      opacity: 1;
+      transform: scale(1.35);
+    }
+
+    .location-fade {
+      opacity: 1;
+      transition: opacity 0.18s ease;
+    }
+
+    .location-fade.switching {
+      opacity: 0.2;
+    }
+
+    /* Scroll reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+<body class="bg-navy-900 text-white antialiased">
 
   <!-- =====================================================================
-       1. FIXED COMPACT HEADER WITH VISUAL MEGA-MENU
+       1. TOP BANNER & STICKY HEADER WITH SUSTAINABILITY MEGA-MENU
   ====================================================================== -->
-  <div id="siteHeaderWrapper" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-    <!-- Under Construction Notice Bar -->
-    <div class="bg-gold-500 text-navy-950 text-[11px] sm:text-xs font-semibold tracking-wide text-center py-1.5 px-4 border-b border-navy-950/15">
-      <span class="inline-flex items-center justify-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-navy-950 animate-pulse"></span>
-        <span>WEBSITE UNDER CONSTRUCTION — Some pages and features are currently being updated.</span>
-      </span>
-    </div>
-    <header id="mainHeader" class="bg-[#0b192c] border-b border-white/10 transition-all duration-300 relative">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-
-        <!-- Left: Logo + Brand Name -->
-        <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-          <img
-            src="assets/logodssi1.png"
-            alt="Danao Security Services Inc Logo"
-            class="w-9 h-11 sm:w-10 sm:h-12 object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-105"
-          />
-          <span class="font-bebas text-gold-500 text-lg sm:text-xl md:text-[22px] tracking-wider uppercase leading-none whitespace-nowrap">
-            DANAO SECURITY SERVICES INC
-          </span>
-        </a>
-
-        <!-- Right: Desktop Navigation (Single Horizontal Row) -->
-        <nav id="desktopNav" class="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
-
-          <!-- HOME -->
-          <a
-            href="#hero-section"
-            class="nav-btn active font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors whitespace-nowrap"
-          >
-            HOME
-          </a>
-
-          <!-- ABOUT US -->
-          <a
-            href="#about-us"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors whitespace-nowrap"
-          >
-            ABOUT US
-          </a>
-
-          <!-- WHAT WE DO (Triggers Full-Width Mega-Menu Below Header) -->
-          <button
-            type="button"
-            id="whatWeDoBtn"
-            data-mega-trigger="whatWeDoMegaMenu"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            WHAT WE DO
-          </button>
-
-          <!-- SUSTAINABILITY -->
-          <button
-            type="button"
-            id="sustainabilityBtn"
-            data-section-trigger="sustainabilityDropdownBar"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            SUSTAINABILITY
-          </button>
-
-          <!-- CAREER -->
-          <button
-            type="button"
-            id="careerBtn"
-            data-section-trigger="careerDropdownBar"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            CAREER
-          </button>
-
-          <!-- CONTACT US -->
-          <button
-            type="button"
-            id="contactBtn"
-            data-section-trigger="contactDropdownBar"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            CONTACT US
-          </button>
-
-        </nav>
-
-        <!-- Mobile Hamburger Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg hover:bg-white/5 focus:outline-none">
-          <div class="w-5 flex flex-col justify-between gap-[4px]">
-            <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
-            <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
-            <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
-          </div>
-        </button>
-      </div>
-
-      <!-- Full-Width Visual Mega-Menu Panel (Outside Flex Row + Solid #0b192c Background) -->
-      <div id="whatWeDoMegaMenu" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
-          <div class="grid grid-cols-4 gap-5">
-
-            <!-- Tile 1: Armed & Unarmed Security -->
-            <a href="whatwedo.html?service=armed-unarmed#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
-              <img
-                src="assets/securitycard.jpg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';"
-                alt="Armed & Unarmed Security"
-                class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4">
-                <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
-                  ARMED &amp; UNARMED<br />SECURITY
-                </span>
-              </div>
-            </a>
-
-            <!-- Tile 2: Vehicle Patrol -->
-            <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
-              <img
-                src="assets/patrolcarcard.jpeg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';"
-                alt="Vehicle Patrol"
-                class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4">
-                <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
-                  VEHICLE PATROL
-                </span>
-              </div>
-            </a>
-
-            <!-- Tile 3: Emergency Response -->
-            <a href="whatwedo.html?service=emergency-response#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
-              <img
-                src="assets/emergencyresponsecard.jpg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';"
-                alt="Emergency Response"
-                class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4">
-                <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
-                  EMERGENCY RESPONSE
-                </span>
-              </div>
-            </a>
-
-            <!-- Tile 4: Executive Protection -->
-            <a href="whatwedo.html?service=executive-protection#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
-              <img
-                src="assets/execprotectioncard.jpg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';"
-                alt="Executive Protection"
-                class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4">
-                <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
-                  EXECUTIVE PROTECTION
-                </span>
-              </div>
-            </a>
-
-          </div>
-
-          <!-- Bottom Mega-Menu Quick Links -->
-          <div class="mt-6 pt-4 border-t border-white/15 flex items-center gap-8 text-xs font-semibold text-white">
-            <a href="whatwedo.html" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>What We Do overview</span>
-              <span class="text-gold-450">&rarr;</span>
-            </a>
-            <a href="whatwedo.html#services-provided" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>All services</span>
-              <span class="text-gold-450">&rarr;</span>
-            </a>
-            <a href="whatwedo.html#industries" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>Industries</span>
-              <span class="text-gold-450">&rarr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Width Dropdown Bar: SUSTAINABILITY -->
-      <div id="sustainabilityDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">RESPONSIBLE OPERATIONS</span>
-              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">SUSTAINABILITY &amp; INSIGHTS</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-              <a href="sustainability.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
-                Sustainability Overview
-              </a>
-              <a href="articles.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
-                Articles &amp; Updates &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Width Dropdown Bar: CAREER -->
-      <div id="careerDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">JOIN OUR FORCE</span>
-              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CAREERS &amp; RECRUITMENT</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-              <a href="career.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
-                Career Overview
-              </a>
-              <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
-                Applications
-              </a>
-              <a href="careers-available.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
-                Careers Available &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-Width Dropdown Bar: CONTACT US -->
-      <div id="contactDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">DIRECT SUPPORT &amp; INQUIRIES</span>
-              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CONTACT DANAO SECURITY</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
-              <a href="contact-us.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
-                Contact Us Page
-              </a>
-              <a href="client-contact.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
-                Client Contact / Request
-              </a>
-              <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
-                Applications &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile Accordion Drawer -->
-      <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
-        <div class="border-b border-white/10 pb-2">
-          <a href="#hero-section" class="mobile-nav-link block font-bebas text-gold-450 text-lg tracking-wider uppercase py-1">
-            HOME
-          </a>
-        </div>
-        <div class="border-b border-white/10 pb-2">
-          <a href="#about-us" class="mobile-nav-link block font-bebas text-white hover:text-gold-450 text-lg tracking-wider uppercase py-1">
-            ABOUT US
-          </a>
-        </div>
-        <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>WHAT WE DO</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="whatwedo.html" class="block text-gold-400 font-semibold uppercase">What We Do Overview</a>
-            <a href="whatwedo.html?service=armed-unarmed#services-provided" class="block text-slate-300 hover:text-white">Armed &amp; Unarmed Security</a>
-            <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="block text-slate-300 hover:text-white">Vehicle Patrol</a>
-            <a href="whatwedo.html?service=emergency-response#services-provided" class="block text-slate-300 hover:text-white">Emergency Response</a>
-            <a href="whatwedo.html?service=executive-protection#services-provided" class="block text-slate-300 hover:text-white">Executive Protection</a>
-            <a href="whatwedo.html#services-provided" class="block text-gold-400/90 hover:text-white pt-1">All Services &rarr;</a>
-          </div>
-        </div>
-        <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>SUSTAINABILITY</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="sustainability.html" class="block text-gold-400 font-semibold uppercase">SUSTAINABILITY</a>
-            <a href="articles.html" class="block text-slate-300 hover:text-white uppercase">ARTICLES</a>
-          </div>
-        </div>
-        <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>CAREER</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="career.html" class="block text-gold-400 font-semibold uppercase">CAREER</a>
-            <a href="applications.html" class="block text-slate-300 hover:text-white uppercase">APPLICATIONS</a>
-            <a href="careers-available.html" class="block text-slate-300 hover:text-white uppercase">CAREERS AVAILABLE</a>
-          </div>
-        </div>
-        <div>
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>CONTACT US</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="contact-us.html" class="block text-gold-400 font-semibold uppercase">CONTACT US</a>
-            <a href="client-contact.html" class="block text-slate-300 hover:text-white">Client Contact / Request</a>
-            <a href="applications.html" class="block text-slate-300 hover:text-white">Applications</a>
-          </div>
-        </div>
-      </div>
-    </header>
+  <div class="w-full bg-[#152842] text-white text-center py-1.5 px-4 text-[10px] sm:text-xs font-semibold tracking-wider uppercase border-b border-white/10">
+    WEBSITE UNDER CONSTRUCTION — Some pages and features are currently being updated.
   </div>
+
+  <header id="siteHeader" class="sticky top-0 z-50 w-full bg-[#071324] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <!-- Brand Logo & Name -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0">
+        <img
+          src="assets/logodssi1.png"
+          onerror="this.onerror=null;this.src='https://via.placeholder.com/40x48/071324/eab308?text=DS';"
+          alt="Danao Security Services Inc Logo"
+          class="w-9 h-11 object-contain"
+        />
+        <span class="font-bebas text-white text-2xl sm:text-[26px] tracking-wider uppercase leading-none">
+          DANAO SECURITY SERVICES INC
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-bebas tracking-widest uppercase">
+        <a href="#hero-section" class="text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors">
+          HOME
+        </a>
+        <a href="#about-us" class="text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors">
+          ABOUT US
+        </a>
+        <button
+          type="button"
+          id="whatWeDoBtn"
+          aria-expanded="false"
+          aria-controls="whatWeDoMegaMenu"
+          class="nav-btn text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors cursor-pointer uppercase"
+        >
+          WHAT WE DO
+        </button>
+        <button
+          type="button"
+          data-section-trigger="sustainabilityDropdownBar"
+          aria-expanded="false"
+          aria-controls="sustainabilityDropdownBar"
+          class="nav-btn text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors cursor-pointer uppercase"
+        >
+          SUSTAINABILITY
+        </button>
+        <button
+          type="button"
+          data-section-trigger="careerDropdownBar"
+          aria-expanded="false"
+          aria-controls="careerDropdownBar"
+          class="nav-btn text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors cursor-pointer uppercase"
+        >
+          CAREER
+        </button>
+        <button
+          type="button"
+          data-section-trigger="contactDropdownBar"
+          aria-expanded="false"
+          aria-controls="contactDropdownBar"
+          class="nav-btn text-white hover:text-gold-400 py-1 border-b-2 border-transparent transition-colors cursor-pointer uppercase"
+        >
+          CONTACT US
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+      >
+        <span class="block h-[2px] w-6 bg-gold-500 rounded-full"></span>
+        <span class="block h-[2px] w-6 bg-gold-500 rounded-full"></span>
+        <span class="block h-[2px] w-6 bg-gold-500 rounded-full"></span>
+      </button>
+    </div>
+
+    <!-- Full-Width Visual Mega-Menu: WHAT WE DO -->
+    <div id="whatWeDoMegaMenu" class="hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
+        <div class="grid grid-cols-4 gap-5">
+          <a href="whatwedo.html?service=armed-unarmed#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
+            <img
+              src="assets/securitycard.jpg"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';"
+              alt="Armed & Unarmed Security"
+              class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
+                ARMED &amp; UNARMED<br />SECURITY
+              </span>
+            </div>
+          </a>
+
+          <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
+            <img
+              src="assets/patrolcarcard.jpeg"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';"
+              alt="Vehicle Patrol"
+              class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
+                VEHICLE PATROL
+              </span>
+            </div>
+          </a>
+
+          <a href="whatwedo.html?service=emergency-response#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
+            <img
+              src="assets/emergencyresponsecard.jpg"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';"
+              alt="Emergency Response"
+              class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
+                EMERGENCY RESPONSE
+              </span>
+            </div>
+          </a>
+
+          <a href="whatwedo.html?service=executive-protection#services-provided" class="group relative h-52 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
+            <img
+              src="assets/execprotectioncard.jpg"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';"
+              alt="Executive Protection"
+              class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <span class="font-bebas text-white group-hover:text-gold-450 text-2xl leading-tight tracking-wide uppercase block transition-colors">
+                EXECUTIVE PROTECTION
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/15 flex items-center gap-8 text-xs font-semibold text-white">
+          <a href="whatwedo.html" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
+            <span>What We Do overview</span>
+            <span class="text-gold-450">&rarr;</span>
+          </a>
+          <a href="whatwedo.html#services-provided" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
+            <span>All services</span>
+            <span class="text-gold-450">&rarr;</span>
+          </a>
+          <a href="whatwedo.html#industries" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
+            <span>Industries</span>
+            <span class="text-gold-450">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Width Structured Mega-Menu: SUSTAINABILITY -->
+    <div
+      id="sustainabilityDropdownBar"
+      class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#071324] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
+        <div class="grid grid-cols-12 gap-6 items-start">
+
+          <!-- Col 1: Outlined Sustainability CTA + Articles & Updates -->
+          <div class="col-span-2 flex flex-col items-start">
+            <a
+              href="sustainability.html"
+              class="inline-flex items-center justify-between gap-4 px-5 py-2.5 rounded-md border border-white/25 hover:border-gold-450 bg-[#0b192d] text-white font-bebas text-sm tracking-widest uppercase transition-colors"
+            >
+              <span>SUSTAINABILITY</span>
+              <span class="text-slate-300 font-sans text-sm leading-none">&rsaquo;</span>
+            </a>
+            <a
+              href="articles.html"
+              class="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-gold-450 transition-colors"
+            >
+              <span>Articles &amp; Updates</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+
+          <!-- Col 2: Our ESG Commitment + Safeguarding Our Integrity -->
+          <div class="col-span-3 space-y-6 text-xs">
+            <div>
+              <a href="sustainability.html#esg-commitment" class="font-bold text-white hover:text-gold-450 text-[13px] block mb-2.5 transition-colors">
+                Our ESG Commitment
+              </a>
+              <ul class="space-y-1.5 text-slate-300">
+                <li><a href="sustainability.html#our-material-issues" class="hover:text-white transition-colors">Our Material Issues</a></li>
+                <li><a href="sustainability.html#reporting-frameworks" class="hover:text-white transition-colors">Reporting Frameworks</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="sustainability.html#safeguarding-integrity" class="font-bold text-white hover:text-gold-450 text-[13px] block mb-2.5 transition-colors">
+                Safeguarding Our Integrity
+              </a>
+              <ul class="space-y-1.5 text-slate-300">
+                <li><a href="sustainability.html#business-ethics" class="hover:text-white transition-colors">Business Ethics, Anti-bribery &amp; Corruption</a></li>
+                <li><a href="sustainability.html#human-rights" class="hover:text-white transition-colors">Human Rights</a></li>
+                <li><a href="sustainability.html#anti-trafficking" class="hover:text-white transition-colors">Anti-Trafficking &amp; Fair Labor Statement</a></li>
+                <li><a href="sustainability.html#tax-compliance" class="hover:text-white transition-colors">Tax Compliance Strategy</a></li>
+                <li><a href="sustainability.html#whistleblowing" class="hover:text-white transition-colors">Whistleblowing</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Col 3: Securing Our People + Securing Our Climate -->
+          <div class="col-span-3 space-y-6 text-xs">
+            <div>
+              <a href="sustainability.html#securing-people" class="font-bold text-white hover:text-gold-450 text-[13px] block mb-2.5 transition-colors">
+                Securing Our People
+              </a>
+              <ul class="space-y-1.5 text-slate-300">
+                <li><a href="sustainability.html#employer-of-choice" class="hover:text-white transition-colors">Becoming an Employer of Choice</a></li>
+                <li><a href="sustainability.html#personnel-welfare" class="hover:text-white transition-colors">Personnel Welfare &amp; Benefits Fund</a></li>
+                <li><a href="sustainability.html#safety-wellbeing" class="hover:text-white transition-colors">Safety and Well-being</a></li>
+                <li><a href="sustainability.html#ethical-employment" class="hover:text-white transition-colors">Ethical Employment &amp; DOLE Compliance</a></li>
+                <li><a href="sustainability.html#hr-core-standards" class="hover:text-white transition-colors">HR Core Standards</a></li>
+                <li><a href="sustainability.html#pnp-sosia-screening" class="hover:text-white transition-colors">PNP-SOSIA Screening Standards</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="sustainability.html#securing-climate" class="font-bold text-white hover:text-gold-450 text-[13px] block mb-2.5 transition-colors">
+                Securing Our Climate
+              </a>
+              <ul class="space-y-1.5 text-slate-300">
+                <li><a href="sustainability.html#carbon-emissions" class="hover:text-white transition-colors">Carbon emissions</a></li>
+                <li><a href="sustainability.html#energy-reduction" class="hover:text-white transition-colors">Energy reduction</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Col 4: Securing Our Communities + Sustainability Reports -->
+          <div class="col-span-2 space-y-6 text-xs">
+            <div>
+              <a href="sustainability.html#securing-communities" class="font-bold text-white hover:text-gold-450 text-[13px] block mb-2.5 leading-snug transition-colors">
+                Securing Our<br /> Communities
+              </a>
+              <ul class="space-y-1.5 text-slate-300">
+                <li><a href="sustainability.html#employee-welfare" class="hover:text-white transition-colors">Employee welfare</a></li>
+                <li><a href="sustainability.html#societal-impact" class="hover:text-white transition-colors">Societal impact</a></li>
+                <li><a href="sustainability.html#supplier-diversity" class="hover:text-white transition-colors">Supplier diversity and inclusion</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <a href="sustainability.html#sustainability-reports" class="font-bold text-white hover:text-gold-450 text-[13px] block transition-colors">
+                Sustainability Reports
+              </a>
+            </div>
+          </div>
+
+          <!-- Col 5: Featured 2026 ESG Outlook Card -->
+          <div class="col-span-2">
+            <a
+              href="sustainability.html#sustainability-reports"
+              class="group block rounded-xl overflow-hidden bg-[#102038] border border-white/10 border-b-[3px] border-b-gold-450 shadow-xl"
+            >
+              <div class="h-32 overflow-hidden bg-slate-900">
+                <img
+                  src="assets/powerplant.jpg"
+                  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=600&q=80';"
+                  alt="2026 ESG Outlook - Responsible Security Across the Philippines"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div class="p-3 bg-[#132540]">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-gold-400 block">
+                  2026 ESG OUTLOOK
+                </span>
+                <span class="text-xs text-white font-bold leading-snug block mt-1">
+                  Responsible Security Across the Philippines
+                </span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Width Dropdown Bar: CAREER -->
+    <div id="careerDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">JOIN OUR FORCE</span>
+            <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CAREERS &amp; RECRUITMENT</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <a href="career.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-black font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
+              Career Overview
+            </a>
+            <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
+              Applications
+            </a>
+            <a href="careers-available.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
+              Careers Available &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Width Dropdown Bar: CONTACT US -->
+    <div id="contactDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">DIRECT SUPPORT &amp; INQUIRIES</span>
+            <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CONTACT DANAO SECURITY</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+            <a href="contact-us.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-black font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
+              Contact Us Page
+            </a>
+            <a href="client-contact.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
+              Client Contact / Request
+            </a>
+            <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
+              Applications &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Accordion Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
+      <div class="border-b border-white/10 pb-2">
+        <a href="#hero-section" class="mobile-nav-link block font-bebas text-gold-450 text-lg tracking-wider uppercase py-1">
+          HOME
+        </a>
+      </div>
+      <div class="border-b border-white/10 pb-2">
+        <a href="#about-us" class="mobile-nav-link block font-bebas text-white hover:text-gold-450 text-lg tracking-wider uppercase py-1">
+          ABOUT US
+        </a>
+      </div>
+      <div class="border-b border-white/10 pb-2">
+        <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+          <span>WHAT WE DO</span>
+          <span class="text-xs font-sans text-slate-400">+</span>
+        </button>
+        <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+          <a href="whatwedo.html" class="block text-gold-400 font-semibold uppercase">What We Do Overview</a>
+          <a href="whatwedo.html?service=armed-unarmed#services-provided" class="block text-slate-300 hover:text-white">Armed &amp; Unarmed Security</a>
+          <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="block text-slate-300 hover:text-white">Vehicle Patrol</a>
+          <a href="whatwedo.html?service=emergency-response#services-provided" class="block text-slate-300 hover:text-white">Emergency Response</a>
+          <a href="whatwedo.html?service=executive-protection#services-provided" class="block text-slate-300 hover:text-white">Executive Protection</a>
+          <a href="whatwedo.html#services-provided" class="block text-gold-400/90 hover:text-white pt-1">All Services &rarr;</a>
+        </div>
+      </div>
+      <div class="border-b border-white/10 pb-2">
+        <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+          <span>SUSTAINABILITY</span>
+          <span class="text-xs font-sans text-slate-400">+</span>
+        </button>
+        <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+          <a href="sustainability.html" class="block text-gold-400 font-semibold uppercase">SUSTAINABILITY</a>
+          <a href="sustainability.html#esg-commitment" class="block text-slate-300 hover:text-white">Our ESG Commitment</a>
+          <a href="sustainability.html#safeguarding-integrity" class="block text-slate-300 hover:text-white">Safeguarding Our Integrity</a>
+          <a href="sustainability.html#securing-people" class="block text-slate-300 hover:text-white">Securing Our People</a>
+          <a href="sustainability.html#securing-climate" class="block text-slate-300 hover:text-white">Securing Our Climate</a>
+          <a href="sustainability.html#securing-communities" class="block text-slate-300 hover:text-white">Securing Our Communities</a>
+          <a href="sustainability.html#sustainability-reports" class="block text-slate-300 hover:text-white">Sustainability Reports</a>
+          <a href="articles.html" class="block text-slate-300 hover:text-white uppercase">ARTICLES</a>
+        </div>
+      </div>
+      <div class="border-b border-white/10 pb-2">
+        <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+          <span>CAREER</span>
+          <span class="text-xs font-sans text-slate-400">+</span>
+        </button>
+        <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+          <a href="career.html" class="block text-gold-400 font-semibold uppercase">CAREER</a>
+          <a href="applications.html" class="block text-slate-300 hover:text-white uppercase">APPLICATIONS</a>
+          <a href="careers-available.html" class="block text-slate-300 hover:text-white uppercase">CAREERS AVAILABLE</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+          <span>CONTACT US</span>
+          <span class="text-xs font-sans text-slate-400">+</span>
+        </button>
+        <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+          <a href="contact-us.html" class="block text-gold-400 font-semibold uppercase">CONTACT US</a>
+          <a href="client-contact.html" class="block text-slate-300 hover:text-white">Client Contact / Request</a>
+          <a href="applications.html" class="block text-slate-300 hover:text-white">Applications</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <!-- =====================================================================
        2. HERO SECTION (VAULT BACKGROUND, LATEST FROM US CAROUSEL & STATS STRIP)
@@ -599,10 +622,8 @@
         alt="High-Security Bank Vault Door"
         class="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 contrast-105"
       />
-      <!-- Gradient Overlay -->
       <div class="absolute inset-0 bg-gradient-to-r from-[#0b192c]/95 via-[#10233d]/75 to-[#0b192c]/55"></div>
 
-      <!-- Hero Grid Content -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
@@ -617,7 +638,6 @@
               Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
             </p>
 
-            <!-- "What we offer" Mini Slideshow (Links to whatwedo.html & individual services) -->
             <div class="mt-8 max-w-[260px]">
               <a href="whatwedo.html" class="inline-block text-gold-450 text-xs font-bold underline underline-offset-4 hover:text-white transition-colors mb-2">
                 What we offer
@@ -625,91 +645,77 @@
 
               <div class="rounded-lg overflow-hidden bg-navy-950 border border-white/15 shadow-xl">
                 <div id="offerSlidesContainer" class="relative h-24 overflow-hidden">
-
-                  <!-- 1. Armed & Unarmed Security -->
                   <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                     <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
                   </a>
 
-                  <!-- 2. Vehicle Patrol -->
                   <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
                   </a>
 
-                  <!-- 3. Emergency Response -->
                   <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
                   </a>
 
-                  <!-- 4. Executive Protection -->
                   <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
                   </a>
 
-                  <!-- 5. Corporate Facility Security -->
                   <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
                   </a>
 
-                  <!-- 6. Industrial Security -->
                   <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
                   </a>
 
-                  <!-- 7. Guard Force Management -->
                   <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
                   </a>
 
-                  <!-- 8. Travel Security -->
                   <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
                   </a>
 
-                  <!-- 9. Search and Rescue -->
                   <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
                   </a>
 
-                  <!-- 10. Off-Site Security Supervision & Monitoring -->
                   <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
                   </a>
 
-                  <!-- 11. Command Center Operation -->
                   <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
                   </a>
 
-                  <!-- 12. Security Inspection / Auditing -->
                   <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
                   </a>
-
                 </div>
 
                 <div class="py-1.5 px-2 flex items-center justify-center flex-wrap gap-1 bg-navy-950 border-t border-white/10" id="offerDots">
@@ -739,8 +745,6 @@
 
               <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950 border border-white/15">
                 <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
-
-                  <!-- Video 1: Rieu4YGuQro -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                     <iframe
                       class="w-full h-full"
@@ -752,7 +756,6 @@
                     ></iframe>
                   </div>
 
-                  <!-- Video 2: Aqx8eYAkN7A -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
                     <iframe
                       class="w-full h-full"
@@ -764,7 +767,6 @@
                     ></iframe>
                   </div>
 
-                  <!-- Video 3: UCOOze1T8kw -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
                     <iframe
                       class="w-full h-full"
@@ -775,10 +777,8 @@
                       allowfullscreen
                     ></iframe>
                   </div>
-
                 </div>
 
-                <!-- Carousel Controls Bar -->
                 <div class="bg-navy-950 py-2 px-4 flex items-center justify-center gap-3 border-t border-white/10">
                   <button type="button" id="heroPrevBtn" aria-label="Previous video" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
                   <div class="flex items-center gap-1.5" id="heroDots">
@@ -796,7 +796,7 @@
       </div>
     </div>
 
-    <!-- Bottom 3-Column Metrics Bar with Animated Counters -->
+    <!-- Bottom 3-Column Metrics Bar -->
     <div class="bg-navy-850 border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
       <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/20 text-center">
         <div class="py-1 px-2 sm:px-4 reveal-up">
@@ -824,8 +824,7 @@
   <!-- =====================================================================
        3. MAIN LIGHT CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
   ====================================================================== -->
-  <main class="bg-tactical-3d text-slate-800">
-    <!-- 3D Animated Background Layer (Perspective Grid + Parallax Depth Orbs) -->
+  <main class="bg-tactical-3d text-black">
     <div id="grid3dPlane" class="bg-tactical-3d-plane" aria-hidden="true"></div>
     <div id="orbWrapGold" class="bg-3d-orb-wrap -top-24 -left-24" aria-hidden="true">
       <div class="orb-3d-gold"></div>
@@ -834,97 +833,92 @@
       <div class="orb-3d-navy"></div>
     </div>
 
-    <!-- ===================================================================
-         SECTION A: CLIENTS (ARCHITECTURAL GRID + SOLID WHITE LOGO CARDS)
-    ==================================================================== -->
+    <!-- CLIENTS -->
     <section id="clients-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+        <h2 class="font-bebas text-black text-3xl sm:text-4xl tracking-wide uppercase">
           CLIENTS
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
       </div>
 
-      <!-- 4x4 Client Logo Grid -->
       <div class="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Stronghold Steel</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Stronghold Steel</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Pakophil Enterprises Inc.</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Northstar World Steel</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Northstar World Steel</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-pagss.png" alt="PAGSS" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">PAGSS</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">PAGSS</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Mactan Cebu Airport</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Mactan Cebu Airport</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Diamond Bay Tower</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Diamond Bay Tower</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Sur Beach Resort Boracay</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Sur Beach Resort Boracay</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Lime Hotel Boracay</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Lime Hotel Boracay</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">SN Aboitiz Power Group</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">SN Aboitiz Power Group</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Global-Estate Resorts</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Global-Estate Resorts</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Point Digital Finance</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Point Digital Finance</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">El Pueblo Condominium</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">El Pueblo Condominium</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">MN Electro Industrial</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">MN Electro Industrial</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Monte Cielo</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Monte Cielo</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Arden Botanical Estate</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Arden Botanical Estate</span>
         </div>
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Tierra Bella Subdivision</span>
+          <span class="hidden text-center font-bold text-xs text-black tracking-wide uppercase">Tierra Bella Subdivision</span>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION B: OUR SERVICES (DEEP-LINKED READ MORE & OTHER SERVICES)
-    ==================================================================== -->
+    <!-- OUR SERVICES -->
     <section id="services-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="max-w-2xl reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+        <h2 class="font-bebas text-black text-3xl sm:text-4xl tracking-wide uppercase">
           OUR SERVICES
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
-        <p class="mt-3 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-          Proactive <span class="text-gold-600 font-semibold">protection</span> for businesses, residences, and high-profile individuals. Explore our core <span class="text-gold-600 font-semibold">security</span> services below—built on rapid response, visible deterrence, and uncompromising vigilance.
+        <p class="mt-3 text-xs sm:text-sm text-black font-medium leading-relaxed">
+          Proactive <span class="text-black font-bold">protection</span> for businesses, residences, and high-profile individuals. Explore our core <span class="text-black font-bold">security</span> services below—built on rapid response, visible deterrence, and uncompromising vigilance.
         </p>
       </div>
 
@@ -935,7 +929,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
+          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-850">
             <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
@@ -962,7 +956,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
             </svg>
           </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
+          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-850">
             <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
@@ -989,7 +983,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
             </svg>
           </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
+          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-850">
             <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
@@ -1016,7 +1010,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
+          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-850">
             <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center" />
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
@@ -1039,28 +1033,26 @@
       </div>
 
       <div class="mt-10 text-center reveal-up">
-        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors">
+        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-black hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors">
           <span>Other Services</span>
         </a>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION C: LOCATIONS (MAP.PNG COVERAGE MAP + UNIFIED DETAIL CARD)
-    ==================================================================== -->
+    <!-- LOCATIONS -->
     <section id="locations-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+        <h2 class="font-bebas text-black text-3xl sm:text-4xl tracking-wide uppercase">
           LOCATIONS
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
-        <p class="mt-3 text-xs sm:text-sm text-slate-600 font-medium max-w-xl">
+        <p class="mt-3 text-xs sm:text-sm text-black font-medium max-w-xl">
           Strategic deployment hubs and active client installations across Luzon and the Visayas. Select a highlighted region or pin to view local operations.
         </p>
       </div>
 
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 flex flex-col justify-between reveal-up">
+        <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-850 flex flex-col justify-between reveal-up">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">PHILIPPINES</span>
             <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-450">
@@ -1093,13 +1085,13 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 pt-2">
             <button type="button" data-loc-btn="south-luzon" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">South Luzon</button>
-            <button type="button" data-loc-btn="boracay" class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center">Boracay</button>
+            <button type="button" data-loc-btn="boracay" class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-black shadow-md transition-all cursor-pointer text-center">Boracay</button>
             <button type="button" data-loc-btn="cebu" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">Cebu</button>
             <button type="button" data-loc-btn="bicol" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">Bicol Region</button>
           </div>
         </div>
 
-        <div id="locationDetailCard" class="lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+        <div id="locationDetailCard" class="lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-850 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
               <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
@@ -1129,20 +1121,18 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION D: ABOUT US (ANCHOR TARGET FOR HEADER 'ABOUT US' LINK)
-    ==================================================================== -->
+    <!-- ABOUT US -->
     <section id="about-us" class="relative z-10 page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
       <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm reveal-up">
         <div class="pb-5 border-b border-slate-200">
-          <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+          <h2 class="font-bebas text-black text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
           </h2>
           <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
         </div>
         <div class="mt-6 space-y-4">
-          <p class="text-xs sm:text-sm md:text-[15px] text-slate-700 leading-relaxed font-normal">
-            Registered with the SEC on September 12, 2024 (<strong class="text-navy-900 font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-navy-900 font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
+          <p class="text-xs sm:text-sm md:text-[15px] text-black leading-relaxed font-normal">
+            Registered with the SEC on September 12, 2024 (<strong class="text-black font-bold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-black font-bold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
           </p>
           <div class="pt-3 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
@@ -1155,11 +1145,10 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- =====================================================================
-       4. FOOTER (DEEP NAVY WITH LOGO, CONTACTS, LEGAL)
+       4. FOOTER
   ====================================================================== -->
   <footer id="footer-section" class="page-section bg-navy-900 border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
@@ -1199,9 +1188,9 @@
   </footer>
 
   <!-- =====================================================================
-       5. FLOATING ARROW CIRCLE BUTTON (NEXT SECTION / BACK TO TOP)
+       5. FLOATING ARROW CIRCLE BUTTON
   ====================================================================== -->
-  <button id="sectionCycleBtn" type="button" aria-label="Scroll to next section" title="Next Section" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer">
+  <button id="sectionCycleBtn" type="button" aria-label="Scroll to next section" title="Next Section" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-black shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer">
     <svg id="cycleArrowIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
     </svg>
@@ -1234,7 +1223,10 @@
             whatWeDoBtn.setAttribute('aria-expanded', 'true');
           }
         });
-        whatWeDoMegaMenu.addEventListener('click', (e) => e.stopPropagation());
+        whatWeDoMegaMenu.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (e.target.closest('a')) closeAllDropdowns();
+        });
       }
 
       sectionTriggers.forEach((btn) => {
@@ -1252,7 +1244,10 @@
             btn.setAttribute('aria-expanded', 'true');
           }
         });
-        bar.addEventListener('click', (e) => e.stopPropagation());
+        bar.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (e.target.closest('a')) closeAllDropdowns();
+        });
       });
 
       document.addEventListener('click', closeAllDropdowns);
@@ -1262,16 +1257,24 @@
 
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
-      mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileDrawer.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
       });
       document.querySelectorAll('.mobile-acc-btn').forEach((accBtn) => {
         accBtn.addEventListener('click', () => {
           const content = accBtn.nextElementSibling;
           const symbol = accBtn.querySelector('span:last-child');
           content.classList.toggle('hidden');
-          symbol.textContent = content.classList.contains('hidden') ? '+' : '−';
+          symbol.textContent = content.classList.contains('hidden') ? '+' : '-';
         });
       });
 
@@ -1336,8 +1339,8 @@
           }
         });
       }
-      heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1));
-      heroNextBtn.addEventListener('click', () => showHeroSlide(heroIndex + 1));
+      if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1));
+      if (heroNextBtn) heroNextBtn.addEventListener('click', () => showHeroSlide(heroIndex + 1));
       heroDots.forEach((dot) => {
         dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10)));
       });
@@ -1392,10 +1395,10 @@
         locPills.forEach((pill) => {
           const isMatch = pill.getAttribute('data-loc-btn') === key;
           if (isMatch) {
-            pill.classList.add('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
+            pill.classList.add('active', 'bg-gold-450', 'text-black', 'border-gold-450', 'font-bold', 'shadow-md');
             pill.classList.remove('bg-navy-850', 'text-slate-200', 'border-white/15', 'font-semibold');
           } else {
-            pill.classList.remove('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
+            pill.classList.remove('active', 'bg-gold-450', 'text-black', 'border-gold-450', 'font-bold', 'shadow-md');
             pill.classList.add('bg-navy-850', 'text-slate-200', 'border-white/15', 'font-semibold');
           }
         });
