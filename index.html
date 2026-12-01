@@ -121,16 +121,27 @@
     }
     .bg-tactical-3d-plane {
       position: absolute;
-      inset: -25% -15%;
+      inset: -35% -18%;
       background-image:
         linear-gradient(to right, rgba(15, 30, 54, 0.055) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(15, 30, 54, 0.055) 1px, transparent 1px);
       background-size: 38px 38px;
-      transform: perspective(950px) rotateX(18deg) translateZ(0);
+      transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0);
       transform-origin: center top;
       pointer-events: none;
       z-index: 0;
       will-change: transform;
+    }
+    .bg-3d-orb-wrap {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .bg-3d-orb-wrap .orb-3d-gold,
+    .bg-3d-orb-wrap .orb-3d-navy {
+      position: relative;
+      inset: auto;
     }
     @keyframes float3DOrbA {
       0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
@@ -141,44 +152,30 @@
       50% { transform: translate3d(-24px, 20px, 0px) scale(1.05); }
     }
     .orb-3d-gold {
-      position: absolute;
       width: 420px;
       height: 420px;
       border-radius: 9999px;
       background: radial-gradient(circle, rgba(239, 196, 100, 0.14) 0%, rgba(239, 196, 100, 0) 70%);
       filter: blur(24px);
       animation: float3DOrbA 11s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
     }
     .orb-3d-navy {
-      position: absolute;
       width: 480px;
       height: 480px;
       border-radius: 9999px;
       background: radial-gradient(circle, rgba(16, 35, 61, 0.08) 0%, rgba(16, 35, 61, 0) 70%);
       filter: blur(28px);
       animation: float3DOrbB 14s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
     }
 
-    /* Architectural / Tactical Grid Pattern for Clients & Locations */
-    .bg-tactical-grid {
-      background-color: #f8fafc;
-      background-image:
-        linear-gradient(to right, rgba(15, 30, 54, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 30, 54, 0.045) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-
-    .bg-navy-radar-grid {
-      background-color: #0b192c;
-      background-image:
-        radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
+    @media (prefers-reduced-motion: reduce) {
+      .bg-tactical-3d-plane,
+      .bg-3d-orb-wrap,
+      .orb-3d-gold,
+      .orb-3d-navy {
+        animation: none !important;
+        transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0) !important;
+      }
     }
 
     /* Client Logo Pill Card */
@@ -259,6 +256,15 @@
     .location-fade.switching {
       opacity: 0.25;
       transform: translateY(4px);
+    }
+
+    .bg-navy-radar-grid {
+      background-color: #0b192c;
+      background-image:
+        radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
     }
   </style>
 </head>
@@ -454,7 +460,6 @@
         </div>
       </div>
 
-
       <!-- Full-Width Dropdown Bar: SUSTAINABILITY -->
       <div id="sustainabilityDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
@@ -521,7 +526,7 @@
         </div>
       </div>
 
-            <!-- Mobile Accordion Drawer -->
+      <!-- Mobile Accordion Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
         <div class="border-b border-white/10 pb-2">
           <a href="#hero-section" class="mobile-nav-link block font-bebas text-gold-450 text-lg tracking-wider uppercase py-1">
@@ -725,7 +730,6 @@
             </div>
           </div>
 
-
           <!-- Right Column: "Latest From Us" Showcase Carousel -->
           <div class="lg:col-span-6 reveal-up is-visible" style="transition-delay: 120ms;">
             <div class="max-w-md lg:ml-auto">
@@ -823,8 +827,12 @@
   <main class="bg-tactical-3d text-slate-800">
     <!-- 3D Animated Background Layer (Perspective Grid + Parallax Depth Orbs) -->
     <div id="grid3dPlane" class="bg-tactical-3d-plane" aria-hidden="true"></div>
-    <div class="orb-3d-gold -top-24 -left-24" aria-hidden="true"></div>
-    <div class="orb-3d-navy top-1/3 -right-28" aria-hidden="true"></div>
+    <div id="orbWrapGold" class="bg-3d-orb-wrap -top-24 -left-24" aria-hidden="true">
+      <div class="orb-3d-gold"></div>
+    </div>
+    <div id="orbWrapNavy" class="bg-3d-orb-wrap top-1/3 -right-28" aria-hidden="true">
+      <div class="orb-3d-navy"></div>
+    </div>
 
     <!-- ===================================================================
          SECTION A: CLIENTS (ARCHITECTURAL GRID + SOLID WHITE LOGO CARDS)
@@ -839,91 +847,70 @@
 
       <!-- 4x4 Client Logo Grid -->
       <div class="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-
-        <!-- Row 1 -->
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Stronghold Steel</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Northstar World Steel</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-pagss.png" alt="PAGSS" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">PAGSS</span>
         </div>
-
-        <!-- Row 2 -->
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Mactan Cebu Airport</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Diamond Bay Tower</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Sur Beach Resort Boracay</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Lime Hotel Boracay</span>
         </div>
-
-        <!-- Row 3 -->
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">SN Aboitiz Power Group</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Global-Estate Resorts</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Point Digital Finance</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">El Pueblo Condominium</span>
         </div>
-
-        <!-- Row 4 -->
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">MN Electro Industrial</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Monte Cielo</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Arden Botanical Estate</span>
         </div>
-
         <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Tierra Bella Subdivision</span>
         </div>
-
       </div>
     </section>
 
@@ -931,7 +918,6 @@
          SECTION B: OUR SERVICES (DEEP-LINKED READ MORE & OTHER SERVICES)
     ==================================================================== -->
     <section id="services-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
-      <!-- Header -->
       <div class="max-w-2xl reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
           OUR SERVICES
@@ -942,31 +928,19 @@
         </p>
       </div>
 
-      <!-- 4 Service Cards Grid -->
       <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Card 1: Armed & Unarmed Security -->
         <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/securitycard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';"
-              alt="Armed & Unarmed Security"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Armed &amp; Unarmed Security
-              </h3>
+              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">Armed &amp; Unarmed Security</h3>
               <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
                 <li>Protect High Value Assets</li>
                 <li>Safety Concerns</li>
@@ -976,40 +950,24 @@
                 <li>Security Operations Center</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=armed-unarmed#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
-                Read More
-              </a>
+              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">Read More</a>
             </div>
           </div>
         </article>
 
-        <!-- Card 2: Vehicle Patrol -->
         <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 80ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/patrolcarcard.jpeg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';"
-              alt="Vehicle Patrol"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Vehicle Patrol
-              </h3>
+              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">Vehicle Patrol</h3>
               <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
                 <li>Randomized Routine Patrols</li>
                 <li>Alarm &amp; Incident Response</li>
@@ -1019,40 +977,24 @@
                 <li>Perimeter &amp; Hazard Checks</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=vehicle-patrol#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
-                Read More
-              </a>
+              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">Read More</a>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Emergency Response -->
         <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 160ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/emergencyresponsecard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';"
-              alt="Emergency Response"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Emergency Response
-              </h3>
+              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">Emergency Response</h3>
               <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
                 <li>Rapid Incident Deployment</li>
                 <li>Alarm Verification &amp; Dispatch</li>
@@ -1062,40 +1004,24 @@
                 <li>Post-Incident Reporting</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=emergency-response#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
-                Read More
-              </a>
+              <a href="whatwedo.html?service=emergency-response#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">Read More</a>
             </div>
           </div>
         </article>
 
-        <!-- Card 4: Executive Protection -->
         <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 240ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/execprotectioncard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';"
-              alt="Executive Protection"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Executive Protection
-              </h3>
+              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">Executive Protection</h3>
               <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
                 <li>Close Personal Protection</li>
                 <li>Secure Ground Transportation</li>
@@ -1105,26 +1031,15 @@
                 <li>Discreet Residential Security</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=executive-protection#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
-                Read More
-              </a>
+              <a href="whatwedo.html?service=executive-protection#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">Read More</a>
             </div>
           </div>
         </article>
-
       </div>
 
-      <!-- Redirects to Services Provided section on What We Do page -->
       <div class="mt-10 text-center reveal-up">
-        <a
-          href="whatwedo.html#services-provided"
-          class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors"
-        >
+        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors">
           <span>Other Services</span>
         </a>
       </div>
@@ -1145,144 +1060,59 @@
       </div>
 
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Left Card: Map Image + Interactive Pins + Quick-Select Pills -->
         <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 flex flex-col justify-between reveal-up">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-              PHILIPPINES
-            </span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">PHILIPPINES</span>
             <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-450">
               <span class="w-2 h-2 rounded-full bg-gold-450 animate-pulse"></span>
               NATIONWIDE LOCATIONS
             </span>
           </div>
 
-          <!-- Map Image Container with Clickable Region Pins -->
           <div class="my-4 flex items-center justify-center">
             <div class="relative w-full max-w-[290px] rounded-xl overflow-hidden bg-navy-950/70 border border-white/10 shadow-inner">
-              <img
-                src="assets/map.png"
-                onerror="this.onerror=null;this.style.opacity='0.25';"
-                alt="Map of Danao Security Operational Regions across the Philippines"
-                class="w-full h-auto max-h-[340px] object-contain mx-auto select-none block"
-              />
-
-              <!-- Pin: South Luzon -->
-              <button
-                type="button"
-                data-location="south-luzon"
-                aria-label="South Luzon"
-                title="South Luzon"
-                style="top: 35%; left: 42%;"
-                class="map-pin"
-              >
+              <img src="assets/map.png" onerror="this.onerror=null;this.style.opacity='0.25';" alt="Map of Danao Security Operational Regions across the Philippines" class="w-full h-auto max-h-[340px] object-contain mx-auto select-none block" />
+              <button type="button" data-location="south-luzon" aria-label="South Luzon" title="South Luzon" style="top: 35%; left: 42%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Bicol Region -->
-              <button
-                type="button"
-                data-location="bicol"
-                aria-label="Bicol Region"
-                title="Bicol Region"
-                style="top: 41%; left: 60%;"
-                class="map-pin"
-              >
+              <button type="button" data-location="bicol" aria-label="Bicol Region" title="Bicol Region" style="top: 41%; left: 60%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Boracay -->
-              <button
-                type="button"
-                data-location="boracay"
-                aria-label="Boracay"
-                title="Boracay"
-                style="top: 51%; left: 49%;"
-                class="map-pin active"
-              >
+              <button type="button" data-location="boracay" aria-label="Boracay" title="Boracay" style="top: 51%; left: 49%;" class="map-pin active">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Cebu -->
-              <button
-                type="button"
-                data-location="cebu"
-                aria-label="Cebu"
-                title="Cebu"
-                style="top: 61%; left: 63%;"
-                class="map-pin"
-              >
+              <button type="button" data-location="cebu" aria-label="Cebu" title="Cebu" style="top: 61%; left: 63%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
             </div>
           </div>
 
-          <!-- Quick-Select Location Pill Buttons -->
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 pt-2">
-            <button
-              type="button"
-              data-loc-btn="south-luzon"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
-              South Luzon
-            </button>
-            <button
-              type="button"
-              data-loc-btn="boracay"
-              class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center"
-            >
-              Boracay
-            </button>
-            <button
-              type="button"
-              data-loc-btn="cebu"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
-              Cebu
-            </button>
-            <button
-              type="button"
-              data-loc-btn="bicol"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
-              Bicol Region
-            </button>
+            <button type="button" data-loc-btn="south-luzon" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">South Luzon</button>
+            <button type="button" data-loc-btn="boracay" class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center">Boracay</button>
+            <button type="button" data-loc-btn="cebu" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">Cebu</button>
+            <button type="button" data-loc-btn="bicol" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">Bicol Region</button>
           </div>
         </div>
 
-        <!-- Right Card: Unified Dark Navy Location Detail Card -->
         <div id="locationDetailCard" class="lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
-            <!-- Top Landscape Photo -->
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
-              <img
-                id="locImage"
-                src="assets/loc-boracay.jpg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';"
-                alt="Boracay Deployment Area"
-                class="w-full h-full object-cover object-center transition-transform duration-500"
-              />
+              <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent"></div>
             </div>
-
-            <!-- Middle Title & Operational Description -->
             <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
               <div>
-                <h3 id="locTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase">
-                  BORACAY
-                </h3>
+                <h3 id="locTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase">BORACAY</h3>
                 <div class="w-12 h-0.5 bg-gold-450 mt-1 mb-4"></div>
                 <p id="locDescription" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                   Providing 24/7 resort perimeter security, hospitality access control, and rapid emergency response for premier beachfront properties and commercial establishments across Boracay Island.
                 </p>
               </div>
-
-              <!-- Bottom Micro-Proof Strip -->
               <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span class="block text-slate-400 uppercase tracking-wider text-[10px] font-semibold">Key Sectors</span>
@@ -1296,7 +1126,6 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -1305,21 +1134,16 @@
     ==================================================================== -->
     <section id="about-us" class="relative z-10 page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
       <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm reveal-up">
-        <!-- Header Row -->
         <div class="pb-5 border-b border-slate-200">
           <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
           </h2>
           <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
         </div>
-
-        <!-- Company Narrative -->
         <div class="mt-6 space-y-4">
           <p class="text-xs sm:text-sm md:text-[15px] text-slate-700 leading-relaxed font-normal">
             Registered with the SEC on September 12, 2024 (<strong class="text-navy-900 font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-navy-900 font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
           </p>
-
-          <!-- Core Values Pill Strip -->
           <div class="pt-3 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
             <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
@@ -1340,67 +1164,36 @@
   <footer id="footer-section" class="page-section bg-navy-900 border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-
-        <!-- Left: Emblem + Brand Title -->
         <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
-            <img
-              src="assets/logodssi1.png"
-              alt="Danao Security Services Inc Logo"
-              class="w-16 h-20 sm:w-20 sm:h-24 object-contain"
-            />
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
             </span>
           </div>
         </div>
-
-        <!-- Middle: CONTACTS -->
         <div class="md:col-span-3 text-center">
-          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
-            CONTACTS
-          </h4>
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">CONTACTS</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
               <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
-                <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
                 <span>danao.main@gmail.com</span>
               </a>
             </li>
             <li>
               <a href="tel:+639683226695" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
-                <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-                  <path d="M12 18h.01" />
-                </svg>
                 <span>+63 968 322 6695</span>
               </a>
             </li>
           </ul>
         </div>
-
-        <!-- Right: LEGAL -->
         <div class="md:col-span-3 text-center">
-          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
-            LEGAL
-          </h4>
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">LEGAL</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
-            <li>
-              <a href="#terms" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
-                Terms and Condition
-              </a>
-            </li>
-            <li>
-              <a href="#privacy" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
-                Privacy Policy
-              </a>
-            </li>
+            <li><a href="#terms" class="underline underline-offset-4 hover:text-gold-400 transition-colors">Terms and Condition</a></li>
+            <li><a href="#privacy" class="underline underline-offset-4 hover:text-gold-400 transition-colors">Privacy Policy</a></li>
           </ul>
         </div>
-
       </div>
     </div>
   </footer>
@@ -1408,26 +1201,14 @@
   <!-- =====================================================================
        5. FLOATING ARROW CIRCLE BUTTON (NEXT SECTION / BACK TO TOP)
   ====================================================================== -->
-  <button
-    id="sectionCycleBtn"
-    type="button"
-    aria-label="Scroll to next section"
-    title="Next Section"
-    class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer"
-  >
+  <button id="sectionCycleBtn" type="button" aria-label="Scroll to next section" title="Next Section" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer">
     <svg id="cycleArrowIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
     </svg>
   </button>
 
-  <!-- =====================================================================
-       6. JAVASCRIPT INTERACTIVITY & STELSEN-STYLE ANIMATIONS
-  ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* -------------------------------------------------------------------
-         1. Header Scroll & Mega-Menu / Dropdown Controls
-      -------------------------------------------------------------------- */
       const navButtons = document.querySelectorAll('.nav-btn');
       const sectionTriggers = document.querySelectorAll('[data-section-trigger]');
       const sectionBars = document.querySelectorAll('.header-dropdown-bar');
@@ -1453,7 +1234,6 @@
             whatWeDoBtn.setAttribute('aria-expanded', 'true');
           }
         });
-
         whatWeDoMegaMenu.addEventListener('click', (e) => e.stopPropagation());
       }
 
@@ -1461,7 +1241,6 @@
         const targetId = btn.getAttribute('data-section-trigger');
         const bar = document.getElementById(targetId);
         if (!bar) return;
-
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const isOpen = bar.classList.contains('open');
@@ -1473,7 +1252,6 @@
             btn.setAttribute('aria-expanded', 'true');
           }
         });
-
         bar.addEventListener('click', (e) => e.stopPropagation());
       });
 
@@ -1482,20 +1260,12 @@
         if (e.key === 'Escape') closeAllDropdowns();
       });
 
-      /* Mobile Navigation Drawer */
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileDrawer.classList.toggle('hidden');
-      });
-
+      mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.add('hidden');
-        });
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
       });
-
       document.querySelectorAll('.mobile-acc-btn').forEach((accBtn) => {
         accBtn.addEventListener('click', () => {
           const content = accBtn.nextElementSibling;
@@ -1505,13 +1275,9 @@
         });
       });
 
-      /* -------------------------------------------------------------------
-         2A. "What we offer" Mini Slideshow
-      -------------------------------------------------------------------- */
       const offerSlides = document.querySelectorAll('.offer-slide');
       const offerDots = document.querySelectorAll('.offer-dot');
       let offerIndex = 0;
-
       function showOfferSlide(idx) {
         if (!offerSlides.length) return;
         offerIndex = (idx + offerSlides.length) % offerSlides.length;
@@ -1534,9 +1300,7 @@
           }
         });
       }
-
       let offerTimer = setInterval(() => showOfferSlide(offerIndex + 1), 3500);
-
       offerDots.forEach((dot) => {
         dot.addEventListener('click', () => {
           showOfferSlide(parseInt(dot.getAttribute('data-offer-idx'), 10));
@@ -1545,16 +1309,11 @@
         });
       });
 
-      /* -------------------------------------------------------------------
-         2B. Hero "Latest From Us" Carousel (YouTube Video + Coming Soon)
-      -------------------------------------------------------------------- */
       const heroSlides = document.querySelectorAll('.hero-slide');
       const heroDots = document.querySelectorAll('.hero-dot');
       const heroPrevBtn = document.getElementById('heroPrevBtn');
       const heroNextBtn = document.getElementById('heroNextBtn');
       let heroIndex = 0;
-      let heroTimer = null;
-
       function showHeroSlide(idx) {
         if (!heroSlides.length) return;
         heroIndex = (idx + heroSlides.length) % heroSlides.length;
@@ -1576,30 +1335,13 @@
             dot.classList.remove('bg-gold-450', 'scale-125');
           }
         });
-
-        clearInterval(heroTimer);
-        if (heroIndex !== 0) {
-          heroTimer = setInterval(() => showHeroSlide(heroIndex + 1), 5000);
-        }
       }
-
-      heroPrevBtn.addEventListener('click', () => {
-        showHeroSlide(heroIndex - 1);
-      });
-
-      heroNextBtn.addEventListener('click', () => {
-        showHeroSlide(heroIndex + 1);
-      });
-
+      heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1));
+      heroNextBtn.addEventListener('click', () => showHeroSlide(heroIndex + 1));
       heroDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10));
-        });
+        dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10)));
       });
 
-      /* -------------------------------------------------------------------
-         3. Interactive Locations Map & Unified Detail Card
-      -------------------------------------------------------------------- */
       const locationData = {
         'south-luzon': {
           title: 'SOUTH LUZON',
@@ -1647,8 +1389,6 @@
       function selectLocation(key) {
         const data = locationData[key];
         if (!data) return;
-
-        // Update pill states
         locPills.forEach((pill) => {
           const isMatch = pill.getAttribute('data-loc-btn') === key;
           if (isMatch) {
@@ -1659,48 +1399,26 @@
             pill.classList.add('bg-navy-850', 'text-slate-200', 'border-white/15', 'font-semibold');
           }
         });
-
-        // Update map pins
         mapPins.forEach((pin) => {
-          if (pin.getAttribute('data-location') === key) {
-            pin.classList.add('active');
-          } else {
-            pin.classList.remove('active');
-          }
+          if (pin.getAttribute('data-location') === key) pin.classList.add('active');
+          else pin.classList.remove('active');
         });
-
-        // Smooth crossfade on detail card
         locationContent.classList.add('switching');
         setTimeout(() => {
           locTitle.textContent = data.title;
           locDescription.textContent = data.description;
           locSectors.textContent = data.sectors;
           locServices.textContent = data.services;
-          locImage.onerror = function () {
-            this.onerror = null;
-            this.src = data.fallback;
-          };
+          locImage.onerror = function () { this.onerror = null; this.src = data.fallback; };
           locImage.src = data.image;
           locImage.alt = data.title + ' Deployment Area';
           locationContent.classList.remove('switching');
         }, 160);
       }
 
-      locPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          selectLocation(pill.getAttribute('data-loc-btn'));
-        });
-      });
+      locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
+      mapPins.forEach((pin) => pin.addEventListener('click', () => selectLocation(pin.getAttribute('data-location'))));
 
-      mapPins.forEach((pin) => {
-        pin.addEventListener('click', () => {
-          selectLocation(pin.getAttribute('data-location'));
-        });
-      });
-
-      /* -------------------------------------------------------------------
-         4. Stelsen-Inspired Scroll Reveal & Metric Counter Animation
-      -------------------------------------------------------------------- */
       const revealEls = document.querySelectorAll('.reveal-up');
       const revealObserver = new IntersectionObserver(
         (entries) => {
@@ -1713,7 +1431,6 @@
         },
         { threshold: 0.12 }
       );
-
       revealEls.forEach((el) => revealObserver.observe(el));
 
       const counters = document.querySelectorAll('.stat-counter');
@@ -1725,16 +1442,12 @@
             const target = parseInt(el.getAttribute('data-target'), 10);
             const duration = 1200;
             const startTime = performance.now();
-
             function tick(now) {
               const progress = Math.min((now - startTime) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
               el.textContent = Math.floor(eased * target);
-              if (progress < 1) {
-                requestAnimationFrame(tick);
-              } else {
-                el.textContent = target;
-              }
+              if (progress < 1) requestAnimationFrame(tick);
+              else el.textContent = target;
             }
             requestAnimationFrame(tick);
             counterObserver.unobserve(el);
@@ -1742,12 +1455,8 @@
         },
         { threshold: 0.4 }
       );
-
       counters.forEach((c) => counterObserver.observe(c));
 
-      /* -------------------------------------------------------------------
-         5. Floating Next-Section / Back-to-Top Button
-      -------------------------------------------------------------------- */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
       const sections = Array.from(document.querySelectorAll('.page-section'));
@@ -1755,7 +1464,6 @@
       function isAtBottom() {
         return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
       }
-
       function updateCycleButtonState() {
         if (isAtBottom()) {
           cycleIcon.style.transform = 'rotate(180deg)';
@@ -1767,7 +1475,6 @@
           cycleBtn.setAttribute('aria-label', 'Scroll to next section');
         }
       }
-
       window.addEventListener('scroll', updateCycleButtonState, { passive: true });
       updateCycleButtonState();
 
@@ -1776,24 +1483,55 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-
         const headerOffset = 76;
         const currentScroll = window.scrollY + headerOffset + 15;
         const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
-
-        if (nextSection) {
-          window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (nextSection) window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       const grid3dPlane = document.getElementById('grid3dPlane');
-      if (grid3dPlane) {
+      const orbWrapGold = document.getElementById('orbWrapGold');
+      const orbWrapNavy = document.getElementById('orbWrapNavy');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && (grid3dPlane || orbWrapGold || orbWrapNavy)) {
+        let ticking = false;
+
+        function applySubtleScrollParallax() {
+          const y = window.scrollY;
+
+          if (grid3dPlane) {
+            const gridShiftY = y * 0.08;
+            const gridTiltX = 18 + Math.sin(y * 0.0025) * 1.6;
+            const gridYawY = Math.sin(y * 0.0018) * 1.2;
+            grid3dPlane.style.transform =
+              `perspective(950px) rotateX(${gridTiltX.toFixed(2)}deg) rotateY(${gridYawY.toFixed(2)}deg) translate3d(0, ${gridShiftY.toFixed(1)}px, 0)`;
+          }
+
+          if (orbWrapGold) {
+            const goldY = y * 0.14;
+            const goldX = Math.sin(y * 0.002) * 14;
+            orbWrapGold.style.transform = `translate3d(${goldX.toFixed(1)}px, ${goldY.toFixed(1)}px, 0)`;
+          }
+
+          if (orbWrapNavy) {
+            const navyY = -y * 0.06;
+            const navyX = Math.cos(y * 0.002) * -14;
+            orbWrapNavy.style.transform = `translate3d(${navyX.toFixed(1)}px, ${navyY.toFixed(1)}px, 0)`;
+          }
+
+          ticking = false;
+        }
+
         window.addEventListener('scroll', () => {
-          const offset = Math.min(window.scrollY * 0.015, 14);
-          grid3dPlane.style.transform = `perspective(950px) rotateX(${18 + offset * 0.35}deg) translateY(${offset}px)`;
+          if (!ticking) {
+            window.requestAnimationFrame(applySubtleScrollParallax);
+            ticking = true;
+          }
         }, { passive: true });
+
+        applySubtleScrollParallax();
       }
     });
   </script>
