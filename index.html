@@ -100,6 +100,69 @@
       transform: translateY(0);
     }
 
+    /* Header Section Dropdown Panels (Sustainability, Career, Contact Us) */
+    .header-dropdown-bar {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .header-dropdown-bar.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* 3D Perspective Grid & Floating Depth Orbs for Tactical Light Background */
+    .bg-tactical-3d {
+      position: relative;
+      background-color: #f8fafc;
+      overflow: hidden;
+    }
+    .bg-tactical-3d-plane {
+      position: absolute;
+      inset: -25% -15%;
+      background-image:
+        linear-gradient(to right, rgba(15, 30, 54, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 30, 54, 0.055) 1px, transparent 1px);
+      background-size: 38px 38px;
+      transform: perspective(950px) rotateX(18deg) translateZ(0);
+      transform-origin: center top;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    @keyframes float3DOrbA {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
+      50% { transform: translate3d(28px, -22px, 0px) scale(1.06); }
+    }
+    @keyframes float3DOrbB {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
+      50% { transform: translate3d(-24px, 20px, 0px) scale(1.05); }
+    }
+    .orb-3d-gold {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(239, 196, 100, 0.14) 0%, rgba(239, 196, 100, 0) 70%);
+      filter: blur(24px);
+      animation: float3DOrbA 11s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-3d-navy {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(16, 35, 61, 0.08) 0%, rgba(16, 35, 61, 0) 70%);
+      filter: blur(28px);
+      animation: float3DOrbB 14s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* Architectural / Tactical Grid Pattern for Clients & Locations */
     .bg-tactical-grid {
       background-color: #f8fafc;
@@ -258,67 +321,37 @@
           </button>
 
           <!-- SUSTAINABILITY -->
-          <div class="relative nav-item" data-section="sustainability">
-            <button
-              type="button"
-              class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-              aria-expanded="false"
-            >
-              SUSTAINABILITY
-            </button>
-            <div class="dropdown-panel absolute left-0 mt-3 w-52 bg-[#0b192c] border border-white/15 rounded-lg shadow-2xl py-2 z-50">
-              <a href="sustainability.html" class="block px-4 py-2 text-xs font-semibold text-gold-450 hover:bg-white/10 uppercase tracking-wider border-b border-white/10">
-                SUSTAINABILITY
-              </a>
-              <a href="articles.html" class="block px-4 py-2 text-xs text-slate-200 hover:text-gold-400 hover:bg-white/5 uppercase tracking-wider">
-                ARTICLES
-              </a>
-            </div>
-          </div>
+          <button
+            type="button"
+            id="sustainabilityBtn"
+            data-section-trigger="sustainabilityDropdownBar"
+            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
+            aria-expanded="false"
+          >
+            SUSTAINABILITY
+          </button>
 
           <!-- CAREER -->
-          <div class="relative nav-item" data-section="career">
-            <button
-              type="button"
-              class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-              aria-expanded="false"
-            >
-              CAREER
-            </button>
-            <div class="dropdown-panel absolute right-0 mt-3 w-56 bg-[#0b192c] border border-white/15 rounded-lg shadow-2xl py-2 z-50">
-              <a href="career.html" class="block px-4 py-2 text-xs font-semibold text-gold-450 hover:bg-white/10 uppercase tracking-wider border-b border-white/10">
-                CAREER
-              </a>
-              <a href="applications.html" class="block px-4 py-2 text-xs text-slate-200 hover:text-gold-400 hover:bg-white/5 uppercase tracking-wider">
-                APPLICATIONS
-              </a>
-              <a href="careers-available.html" class="block px-4 py-2 text-xs text-slate-200 hover:text-gold-400 hover:bg-white/5 uppercase tracking-wider">
-                CAREERS AVAILABLE
-              </a>
-            </div>
-          </div>
+          <button
+            type="button"
+            id="careerBtn"
+            data-section-trigger="careerDropdownBar"
+            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
+            aria-expanded="false"
+          >
+            CAREER
+          </button>
 
           <!-- CONTACT US -->
-          <div class="relative nav-item" data-section="contact">
-            <button
-              type="button"
-              class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-              aria-expanded="false"
-            >
-              CONTACT US
-            </button>
-            <div class="dropdown-panel absolute right-0 mt-3 w-60 bg-[#0b192c] border border-white/15 rounded-lg shadow-2xl py-2 z-50">
-              <a href="contact-us.html" class="block px-4 py-2 text-xs font-semibold text-gold-450 hover:bg-white/10 uppercase tracking-wider border-b border-white/10">
-                CONTACT US
-              </a>
-              <a href="client-contact.html" class="block px-4 py-2 text-xs text-slate-200 hover:text-gold-400 hover:bg-white/5 tracking-wide">
-                Client Contact / Request
-              </a>
-              <a href="applications.html" class="block px-4 py-2 text-xs text-slate-200 hover:text-gold-400 hover:bg-white/5 tracking-wide">
-                Applications
-              </a>
-            </div>
-          </div>
+          <button
+            type="button"
+            id="contactBtn"
+            data-section-trigger="contactDropdownBar"
+            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
+            aria-expanded="false"
+          >
+            CONTACT US
+          </button>
 
         </nav>
 
@@ -421,7 +454,74 @@
         </div>
       </div>
 
-      <!-- Mobile Accordion Drawer -->
+
+      <!-- Full-Width Dropdown Bar: SUSTAINABILITY -->
+      <div id="sustainabilityDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">RESPONSIBLE OPERATIONS</span>
+              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">SUSTAINABILITY &amp; INSIGHTS</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+              <a href="sustainability.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
+                Sustainability Overview
+              </a>
+              <a href="articles.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
+                Articles &amp; Updates &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Dropdown Bar: CAREER -->
+      <div id="careerDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">JOIN OUR FORCE</span>
+              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CAREERS &amp; RECRUITMENT</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+              <a href="career.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
+                Career Overview
+              </a>
+              <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
+                Applications
+              </a>
+              <a href="careers-available.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 uppercase tracking-wider transition-colors">
+                Careers Available &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Dropdown Bar: CONTACT US -->
+      <div id="contactDropdownBar" class="header-dropdown-bar hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">DIRECT SUPPORT &amp; INQUIRIES</span>
+              <h3 class="font-bebas text-white text-2xl tracking-wider uppercase mt-0.5">CONTACT DANAO SECURITY</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+              <a href="contact-us.html" class="px-4 py-2.5 rounded-lg bg-gold-450 text-navy-950 font-bold uppercase tracking-wider hover:bg-gold-400 transition-colors">
+                Contact Us Page
+              </a>
+              <a href="client-contact.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
+                Client Contact / Request
+              </a>
+              <a href="applications.html" class="px-4 py-2.5 rounded-lg bg-navy-850 border border-white/15 text-white hover:border-gold-450 hover:text-gold-450 transition-colors">
+                Applications &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <!-- Mobile Accordion Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
         <div class="border-b border-white/10 pb-2">
           <a href="#hero-section" class="mobile-nav-link block font-bebas text-gold-450 text-lg tracking-wider uppercase py-1">
@@ -636,37 +736,53 @@
               <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950 border border-white/15">
                 <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
 
-                  <!-- Slide 1: Autoplaying YouTube Video -->
+                  <!-- Video 1: Rieu4YGuQro -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                     <iframe
                       class="w-full h-full"
-                      src="https://www.youtube.com/embed/UO3rkjJa-Ew?autoplay=1&mute=1&loop=1&playlist=UO3rkjJa-Ew&controls=1&rel=0&playsinline=1"
-                      title="Danao Security Services Inc - Latest From Us"
+                      src="https://www.youtube.com/embed/Rieu4YGuQro?rel=0&playsinline=1"
+                      title="Danao Security Services Inc - Featured Video 1"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerpolicy="strict-origin-when-cross-origin"
                       allowfullscreen
                     ></iframe>
                   </div>
 
-                  <!-- Slide 2: Coming Soon -->
+                  <!-- Video 2: Aqx8eYAkN7A -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <img
-                      src="assets/comingsoon.png"
-                      alt="Coming Soon"
-                      class="w-full h-full object-cover object-center"
-                    />
+                    <iframe
+                      class="w-full h-full"
+                      src="https://www.youtube.com/embed/Aqx8eYAkN7A?rel=0&playsinline=1"
+                      title="Danao Security Services Inc - Featured Video 2"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+
+                  <!-- Video 3: UCOOze1T8kw -->
+                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <iframe
+                      class="w-full h-full"
+                      src="https://www.youtube.com/embed/UCOOze1T8kw?rel=0&playsinline=1"
+                      title="Danao Security Services Inc - Featured Video 3"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
                   </div>
 
                 </div>
 
                 <!-- Carousel Controls Bar -->
                 <div class="bg-navy-950 py-2 px-4 flex items-center justify-center gap-3 border-t border-white/10">
-                  <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
+                  <button type="button" id="heroPrevBtn" aria-label="Previous video" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
                   <div class="flex items-center gap-1.5" id="heroDots">
-                    <button type="button" data-idx="0" aria-label="Video slide" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="1" aria-label="Coming soon slide" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="0" aria-label="Video 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="1" aria-label="Video 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="2" aria-label="Video 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
                   </div>
-                  <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
+                  <button type="button" id="heroNextBtn" aria-label="Next video" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
                 </div>
               </div>
             </div>
@@ -704,12 +820,16 @@
   <!-- =====================================================================
        3. MAIN LIGHT CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
   ====================================================================== -->
-  <main class="bg-tactical-grid text-slate-800">
+  <main class="bg-tactical-3d text-slate-800">
+    <!-- 3D Animated Background Layer (Perspective Grid + Parallax Depth Orbs) -->
+    <div id="grid3dPlane" class="bg-tactical-3d-plane" aria-hidden="true"></div>
+    <div class="orb-3d-gold -top-24 -left-24" aria-hidden="true"></div>
+    <div class="orb-3d-navy top-1/3 -right-28" aria-hidden="true"></div>
 
     <!-- ===================================================================
          SECTION A: CLIENTS (ARCHITECTURAL GRID + SOLID WHITE LOGO CARDS)
     ==================================================================== -->
-    <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
+    <section id="clients-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
           CLIENTS
@@ -810,7 +930,7 @@
     <!-- ===================================================================
          SECTION B: OUR SERVICES (DEEP-LINKED READ MORE & OTHER SERVICES)
     ==================================================================== -->
-    <section id="services-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+    <section id="services-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <!-- Header -->
       <div class="max-w-2xl reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
@@ -1013,7 +1133,7 @@
     <!-- ===================================================================
          SECTION C: LOCATIONS (MAP.PNG COVERAGE MAP + UNIFIED DETAIL CARD)
     ==================================================================== -->
-    <section id="locations-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+    <section id="locations-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
           LOCATIONS
@@ -1183,7 +1303,7 @@
     <!-- ===================================================================
          SECTION D: ABOUT US (ANCHOR TARGET FOR HEADER 'ABOUT US' LINK)
     ==================================================================== -->
-    <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
+    <section id="about-us" class="relative z-10 page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
       <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm reveal-up">
         <!-- Header Row -->
         <div class="pb-5 border-b border-slate-200">
@@ -1308,18 +1428,15 @@
       /* -------------------------------------------------------------------
          1. Header Scroll & Mega-Menu / Dropdown Controls
       -------------------------------------------------------------------- */
-      const navItems = document.querySelectorAll('.nav-item');
       const navButtons = document.querySelectorAll('.nav-btn');
+      const sectionTriggers = document.querySelectorAll('[data-section-trigger]');
+      const sectionBars = document.querySelectorAll('.header-dropdown-bar');
       const whatWeDoBtn = document.getElementById('whatWeDoBtn');
       const whatWeDoMegaMenu = document.getElementById('whatWeDoMegaMenu');
 
       function closeAllDropdowns() {
-        navItems.forEach((item) => {
-          const panel = item.querySelector('.dropdown-panel');
-          const btn = item.querySelector('button.nav-btn');
-          if (panel) panel.classList.remove('open');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
+        sectionBars.forEach((bar) => bar.classList.remove('open'));
+        sectionTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
         if (whatWeDoMegaMenu) whatWeDoMegaMenu.classList.remove('open');
         if (whatWeDoBtn) whatWeDoBtn.setAttribute('aria-expanded', 'false');
       }
@@ -1340,24 +1457,24 @@
         whatWeDoMegaMenu.addEventListener('click', (e) => e.stopPropagation());
       }
 
-      navItems.forEach((item) => {
-        const btn = item.querySelector('button.nav-btn');
-        const panel = item.querySelector('.dropdown-panel');
-        if (!btn || !panel) return;
+      sectionTriggers.forEach((btn) => {
+        const targetId = btn.getAttribute('data-section-trigger');
+        const bar = document.getElementById(targetId);
+        if (!bar) return;
 
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const isOpen = panel.classList.contains('open');
+          const isOpen = bar.classList.contains('open');
           closeAllDropdowns();
           navButtons.forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           if (!isOpen) {
-            panel.classList.add('open');
+            bar.classList.add('open');
             btn.setAttribute('aria-expanded', 'true');
           }
         });
 
-        panel.addEventListener('click', (e) => e.stopPropagation());
+        bar.addEventListener('click', (e) => e.stopPropagation());
       });
 
       document.addEventListener('click', closeAllDropdowns);
@@ -1670,6 +1787,14 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       });
+
+      const grid3dPlane = document.getElementById('grid3dPlane');
+      if (grid3dPlane) {
+        window.addEventListener('scroll', () => {
+          const offset = Math.min(window.scrollY * 0.015, 14);
+          grid3dPlane.style.transform = `perspective(950px) rotateX(${18 + offset * 0.35}deg) translateY(${offset}px)`;
+        }, { passive: true });
+      }
     });
   </script>
 </body>
