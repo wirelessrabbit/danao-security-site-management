@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </span>
         </a>
 
-        <!-- Right: Desktop Navigation (All Menu Buttons Trigger Full-Width Dropdown Panels) -->
+        <!-- Right: Desktop Navigation -->
         <nav id="desktopNav" class="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
 
           <button
@@ -32,17 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
             aria-expanded="false"
           >
             HOME
-          </button>
-
-          <button
-            type="button"
-            id="aboutMenuBtn"
-            data-nav="about"
-            data-panel-trigger="aboutDropdownPanel"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            ABOUT US
           </button>
 
           <button
@@ -150,62 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- 2. ABOUT US FULL-WIDTH DROPDOWN PANEL -->
-      <div id="aboutDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
-          <div class="grid grid-cols-12 gap-6 items-center">
-            <div class="col-span-5">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450 block">WHO WE ARE</span>
-              <h3 class="font-bebas text-white text-3xl tracking-wider uppercase mt-1">DANAO SECURITY SERVICES INC</h3>
-              <p class="mt-2.5 text-xs text-slate-300 leading-relaxed">
-                SEC-registered security provider (Reg. No. 2024090168354-26) committed to Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation.
-              </p>
-            </div>
-
-            <div class="col-span-4 grid grid-cols-2 gap-3 text-xs">
-              <a href="index.html#about-us" class="p-3.5 rounded-xl bg-navy-850 border border-white/10 hover:border-gold-450 transition-colors block">
-                <span class="font-bold text-white block">Company Profile</span>
-                <span class="text-[11px] text-slate-300 mt-0.5 block">Vision, mission &amp; core values</span>
-              </a>
-              <a href="index.html#clients-section" class="p-3.5 rounded-xl bg-navy-850 border border-white/10 hover:border-gold-450 transition-colors block">
-                <span class="font-bold text-white block">Client Roster</span>
-                <span class="text-[11px] text-slate-300 mt-0.5 block">Organizations we protect</span>
-              </a>
-              <a href="index.html#locations-section" class="p-3.5 rounded-xl bg-navy-850 border border-white/10 hover:border-gold-450 transition-colors block">
-                <span class="font-bold text-white block">Regional Hubs</span>
-                <span class="text-[11px] text-slate-300 mt-0.5 block">Luzon &amp; Visayas presence</span>
-              </a>
-              <a href="sustainability.html" class="p-3.5 rounded-xl bg-navy-850 border border-white/10 hover:border-gold-450 transition-colors block">
-                <span class="font-bold text-gold-450 block">ESG &amp; Compliance</span>
-                <span class="text-[11px] text-slate-300 mt-0.5 block">DOLE &amp; PNP-SOSIA standards</span>
-              </a>
-            </div>
-
-            <div class="col-span-3">
-              <a href="index.html#about-us" class="group relative h-36 rounded-xl overflow-hidden bg-navy-850 border border-white/10 border-b-[3px] border-b-gold-450 shadow-lg block">
-                <img src="assets/commandcenter.webp" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80';" alt="Operations & Governance" class="w-full h-full object-cover object-center opacity-65 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c] via-[#0b192c]/45 to-transparent"></div>
-                <div class="absolute bottom-3 left-3.5 right-3.5">
-                  <span class="font-bebas text-white group-hover:text-gold-450 text-xl tracking-wide uppercase block">READ ABOUT US</span>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-white/15 flex items-center gap-8 text-xs font-semibold text-white">
-            <a href="index.html#about-us" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>About Us section</span>
-              <span class="text-gold-450">&rarr;</span>
-            </a>
-            <a href="sustainability.html" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>Sustainability &amp; ESG</span>
-              <span class="text-gold-450">&rarr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. WHAT WE DO FULL-WIDTH MEGA-MENU PANEL -->
+      <!-- 2. WHAT WE DO FULL-WIDTH MEGA-MENU PANEL -->
       <div id="whatWeDoMegaMenu" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
           <div class="grid grid-cols-4 gap-5">
@@ -267,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- 4. SUSTAINABILITY FULL-WIDTH DROPDOWN PANEL -->
+      <!-- 3. SUSTAINABILITY FULL-WIDTH DROPDOWN PANEL -->
       <div id="sustainabilityDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
           <div class="grid grid-cols-4 gap-5">
@@ -321,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- 5. CAREER FULL-WIDTH DROPDOWN PANEL -->
+      <!-- 4. CAREER FULL-WIDTH DROPDOWN PANEL -->
       <div id="careerDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
           <div class="grid grid-cols-3 gap-5">
@@ -370,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <!-- 6. CONTACT US FULL-WIDTH DROPDOWN PANEL -->
+      <!-- 5. CONTACT US FULL-WIDTH DROPDOWN PANEL -->
       <div id="contactDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
           <div class="grid grid-cols-3 gap-5">
@@ -435,17 +369,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="border-b border-white/10 pb-2">
           <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>ABOUT US</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="index.html#about-us" class="mobile-nav-link block text-gold-400 font-semibold uppercase">About Danao Security</a>
-            <a href="sustainability.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">Sustainability &amp; ESG</a>
-          </div>
-        </div>
-
-        <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
             <span>WHAT WE DO</span>
             <span class="text-xs font-sans text-slate-400">+</span>
           </button>
@@ -497,6 +420,20 @@ document.addEventListener('DOMContentLoaded', () => {
     </header>
   </div>
   `;
+
+  const siteHeaderWrapper = document.getElementById('siteHeaderWrapper');
+  const mainHeader = document.getElementById('mainHeader');
+
+  function updateHeaderScroll() {
+    if (!mainHeader) return;
+    if (window.scrollY > 24) {
+      mainHeader.classList.add('shadow-2xl');
+    } else {
+      mainHeader.classList.remove('shadow-2xl');
+    }
+  }
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
 
   // Highlight active nav item based on current page filename
   const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -550,9 +487,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   if (mobileMenuBtn && mobileDrawer) {
-    mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       mobileDrawer.classList.toggle('hidden');
     });
+  }
+
+  if (mobileDrawer) {
+    mobileDrawer.addEventListener('click', (e) => e.stopPropagation());
   }
 
   placeholder.querySelectorAll('.mobile-nav-link').forEach((link) => {
@@ -570,4 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (symbol) symbol.textContent = content.classList.contains('hidden') ? '+' : '−';
     });
   });
+
+  // Expose header height helper for anchor scrolling if needed
+  window.getGlobalHeaderHeight = () => (siteHeaderWrapper ? siteHeaderWrapper.offsetHeight : 64);
 });
