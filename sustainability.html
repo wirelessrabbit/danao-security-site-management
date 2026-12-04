@@ -77,15 +77,13 @@
     }
 
     /* Dropdown & Mega-Menu Reveal Animation */
-    .dropdown-panel,
-    .header-dropdown-bar {
+    .dropdown-panel {
       opacity: 0;
       transform: translateY(-8px);
       pointer-events: none;
       transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .dropdown-panel.open,
-    .header-dropdown-bar.open {
+    .dropdown-panel.open {
       opacity: 1;
       transform: translateY(0);
       pointer-events: auto;
@@ -186,7 +184,7 @@
 <body class="antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
-       1. FIXED HEADER (MATCHES WHATWEDO.HTML SIZE & PROPORTIONS)
+       1. FIXED HEADER ('SUSTAINABILITY' ACTIVE)
   ====================================================================== -->
   <div id="global-header"></div>
 
@@ -615,7 +613,6 @@
       </div>
     </section>
 
-
   </main>
 
   <!-- =====================================================================
@@ -653,7 +650,7 @@
   </div>
 
   <!-- =====================================================================
-       5. FOOTER (MATCHES INDEX.HTML & WHATWEDO.HTML)
+       5. FOOTER
   ====================================================================== -->
   <footer id="footer-section" class="page-section bg-[#0b192c] border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
@@ -703,68 +700,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Header Dropdowns & Mega-Menu
-      const sectionTriggers = document.querySelectorAll('[data-section-trigger]');
-      const sectionBars = document.querySelectorAll('.header-dropdown-bar');
-      const whatWeDoBtn = document.getElementById('whatWeDoBtn');
-      const whatWeDoMegaMenu = document.getElementById('whatWeDoMegaMenu');
-
-      function closeAllDropdowns() {
-        sectionBars.forEach((bar) => bar.classList.remove('open'));
-        sectionTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
-        if (whatWeDoMegaMenu) whatWeDoMegaMenu.classList.remove('open');
-        if (whatWeDoBtn) whatWeDoBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      if (whatWeDoBtn && whatWeDoMegaMenu) {
-        whatWeDoBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = whatWeDoMegaMenu.classList.contains('open');
-          closeAllDropdowns();
-          if (!isOpen) {
-            whatWeDoMegaMenu.classList.add('open');
-            whatWeDoBtn.setAttribute('aria-expanded', 'true');
-          }
-        });
-        whatWeDoMegaMenu.addEventListener('click', (e) => e.stopPropagation());
-      }
-
-      sectionTriggers.forEach((btn) => {
-        const targetId = btn.getAttribute('data-section-trigger');
-        const bar = document.getElementById(targetId);
-        if (!bar) return;
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = bar.classList.contains('open');
-          closeAllDropdowns();
-          if (!isOpen) {
-            bar.classList.add('open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-        bar.addEventListener('click', (e) => e.stopPropagation());
-      });
-
-      document.addEventListener('click', closeAllDropdowns);
-
-      // Mobile Drawer
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileDrawer = document.getElementById('mobileDrawer');
-      if (mobileMenuBtn && mobileDrawer) {
-        mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
-      }
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
-      });
-      document.querySelectorAll('.mobile-acc-btn').forEach((accBtn) => {
-        accBtn.addEventListener('click', () => {
-          const content = accBtn.nextElementSibling;
-          const symbol = accBtn.querySelector('span:last-child');
-          content.classList.toggle('hidden');
-          symbol.textContent = content.classList.contains('hidden') ? '+' : '−';
-        });
-      });
-
       // Philippine-Contextualized ESG Article & Policy Library
       const esgArticles = {
         'esg-commitment': {
@@ -943,14 +878,6 @@
             'Since our SEC registration in September 2024 (SEC Reg. No. 2024090168354-26), Danao Security Services Inc. has built its growth on compliant labor practices, ethical governance, and technology-enabled security delivery.',
             'Highlights across our operations include 100% PNP-SOSIA licensed deployments, strict DOLE DO 150-16 wage and statutory remittance compliance, digital incident reporting adoption across client sites, and active protection of energy, aviation, hospitality, and residential infrastructure.'
           ]
-        },
-        'code-of-ethics': {
-          badge: 'Corporate Governance',
-          title: 'DSSI Code of Business Ethics & Conduct (2026)',
-          paragraphs: [
-            'Our Code of Business Ethics & Conduct establishes mandatory standards for every officer, supervisor, and executive of Danao Security Services Inc.',
-            'Key pillars include integrity in client dealings, zero tolerance for bribery or extortion, confidentiality of client security plans, respect for human rights, and strict adherence to Philippine law.'
-          ]
         }
       };
 
@@ -964,7 +891,6 @@
       function openArticle(key) {
         const item = esgArticles[key];
         if (!item) return;
-        closeAllDropdowns();
         modalBadge.textContent = item.badge;
         modalTitle.textContent = item.title;
         modalBody.innerHTML = item.paragraphs
@@ -987,15 +913,16 @@
         });
       });
 
-      closeArticleModal.addEventListener('click', closeModal);
-      closeArticleModalBottom.addEventListener('click', closeModal);
-      articleModal.addEventListener('click', (e) => {
-        if (e.target === articleModal) closeModal();
-      });
+      if (closeArticleModal) closeArticleModal.addEventListener('click', closeModal);
+      if (closeArticleModalBottom) closeArticleModalBottom.addEventListener('click', closeModal);
+      if (articleModal) {
+        articleModal.addEventListener('click', (e) => {
+          if (e.target === articleModal) closeModal();
+        });
+      }
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          closeAllDropdowns();
           closeModal();
         }
       });
@@ -1042,7 +969,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        const headerOffset = 76;
+        const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
         const currentScroll = window.scrollY + headerOffset + 15;
         const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
         if (nextSection) window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });

@@ -89,7 +89,7 @@
       pointer-events: auto;
     }
 
-    /* Stelsen-Inspired Scroll Reveal Animations */
+    /* Scroll Reveal Animations */
     .reveal-up {
       opacity: 0;
       transform: translateY(22px);
@@ -109,7 +109,7 @@
       background-size: 36px 36px;
     }
 
-    /* G4S-Inspired Sleek Pillar Tab & Detail Card */
+    /* Sleek Pillar Tab & Detail Card */
     .pillar-tab {
       transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -155,7 +155,7 @@
        1. FIXED HEADER WITH VISUAL MEGA-MENU ('WHAT WE DO' ACTIVE)
   ====================================================================== -->
   <div id="global-header"></div>
- 
+
   <!-- =====================================================================
        2. PAGE BANNER HEADER
   ====================================================================== -->
@@ -192,12 +192,12 @@
   </section>
 
   <!-- =====================================================================
-       3. MAIN LIGHT CONTENT: WHY CHOOSE US (G4S SLEEK), SERVICES POPUP, INDUSTRIES
+       3. MAIN LIGHT CONTENT: WHY CHOOSE US, SERVICES POPUP, INDUSTRIES
   ====================================================================== -->
   <main class="bg-tactical-grid text-slate-800">
 
     <!-- ===================================================================
-         SECTION A: WHY CHOOSE DANAO SECURITY SERVICES? (G4S ENTERPRISE STYLE)
+         SECTION A: WHY CHOOSE DANAO SECURITY SERVICES?
     ==================================================================== -->
     <section id="why-choose-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-20 pb-14">
       <div class="reveal-up">
@@ -213,7 +213,7 @@
         </p>
       </div>
 
-      <!-- G4S-Inspired Sleek Interactive Pillar Matrix -->
+      <!-- Interactive Pillar Matrix -->
       <div class="mt-8 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 reveal-up">
         <div class="grid grid-cols-1 lg:grid-cols-12">
 
@@ -280,7 +280,7 @@
             </button>
           </div>
 
-          <!-- Right Active Detail Showcase (Sleek G4S Executive Card) -->
+          <!-- Right Active Detail Showcase -->
           <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between text-white">
             <div id="pillarDetailBox" class="transition-opacity duration-200">
               <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
@@ -350,7 +350,7 @@
 
         <!-- 12 Services Grid (4 Columns on Desktop) -->
         <div id="servicesCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Populated cleanly via JS from servicesCatalog for exact sync with popup & deep-links -->
+          <!-- Populated cleanly via JS from servicesCatalog -->
         </div>
 
         <!-- SEMI-FULLSCREEN DARK NAVY POPUP PANEL -->
@@ -463,7 +463,7 @@
       </div>
 
       <div id="industriesGrid" class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-        <!-- Populated via JS for clean icon rendering -->
+        <!-- Populated via JS -->
       </div>
     </section>
 
@@ -561,88 +561,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       /* -------------------------------------------------------------------
-         1. Header Scroll, Mega-Menu & Dropdown Controls
-      -------------------------------------------------------------------- */
-
-
-      function updateHeaderOnScroll() {
-        if (!mainHeader) return;
-        if (window.scrollY > 30) {
-          mainHeader.classList.add('shadow-lg');
-        } else {
-          mainHeader.classList.remove('shadow-lg');
-        }
-      }
-
-      window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
-      updateHeaderOnScroll();
-
-      function closeAllDropdowns() {
-        navItems.forEach((item) => {
-          const panel = item.querySelector('.dropdown-panel');
-          const btn = item.querySelector('button.nav-btn');
-          if (panel) panel.classList.remove('open');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
-        if (whatWeDoMegaMenu) whatWeDoMegaMenu.classList.remove('open');
-        if (whatWeDoBtn) whatWeDoBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      if (whatWeDoBtn && whatWeDoMegaMenu) {
-        whatWeDoBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = whatWeDoMegaMenu.classList.contains('open');
-          closeAllDropdowns();
-          if (!isOpen) {
-            whatWeDoMegaMenu.classList.add('open');
-            whatWeDoBtn.setAttribute('aria-expanded', 'true');
-          }
-        });
-        whatWeDoMegaMenu.addEventListener('click', (e) => e.stopPropagation());
-      }
-
-      navItems.forEach((item) => {
-        const btn = item.querySelector('button.nav-btn');
-        const panel = item.querySelector('.dropdown-panel');
-        if (!btn || !panel) return;
-
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isOpen = panel.classList.contains('open');
-          closeAllDropdowns();
-          if (!isOpen) {
-            panel.classList.add('open');
-            btn.setAttribute('aria-expanded', 'true');
-          }
-        });
-        panel.addEventListener('click', (e) => e.stopPropagation());
-      });
-
-      document.addEventListener('click', closeAllDropdowns);
-
-      /* Mobile Navigation Drawer */
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileDrawer = document.getElementById('mobileDrawer');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileDrawer.classList.toggle('hidden');
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
-      });
-
-      document.querySelectorAll('.mobile-acc-btn').forEach((accBtn) => {
-        accBtn.addEventListener('click', () => {
-          const content = accBtn.nextElementSibling;
-          const symbol = accBtn.querySelector('span:last-child');
-          content.classList.toggle('hidden');
-          symbol.textContent = content.classList.contains('hidden') ? '+' : '−';
-        });
-      });
-
-      /* -------------------------------------------------------------------
-         2. G4S-Inspired Sleek 'Why Choose Us' Interactive Pillars
+         1. 'Why Choose Us' Interactive Pillars
       -------------------------------------------------------------------- */
       const pillarsData = {
         communication: {
@@ -728,7 +647,7 @@
       });
 
       /* -------------------------------------------------------------------
-         3. Services Catalog + Semi-Fullscreen Popup + Deep-Linking
+         2. Services Catalog + Semi-Fullscreen Popup + Deep-Linking
       -------------------------------------------------------------------- */
       const servicesCatalog = [
         {
@@ -936,7 +855,6 @@
         popupBackdrop.classList.add('hidden');
       }
 
-      // Click outside the expanded panel closes it
       popupBackdrop.addEventListener('click', (e) => {
         if (!popupPanel.contains(e.target)) {
           closeServicePopup();
@@ -947,28 +865,9 @@
       backToGridBtn.addEventListener('click', closeServicePopup);
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (!popupBackdrop.classList.contains('hidden')) {
-            closeServicePopup();
-          } else {
-            closeAllDropdowns();
-          }
+        if (e.key === 'Escape' && !popupBackdrop.classList.contains('hidden')) {
+          closeServicePopup();
         }
-      });
-
-      // Mega-menu service links open the matching popup directly on this page
-      document.querySelectorAll('.mega-service-link').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          const slug = link.getAttribute('data-select-service');
-          if (slug) {
-            e.preventDefault();
-            closeAllDropdowns();
-            const targetSec = document.getElementById('services-provided');
-            const y = targetSec.getBoundingClientRect().top + window.scrollY - 76;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-            setTimeout(() => openServicePopup(slug), 260);
-          }
-        });
       });
 
       // Handle Deep-Link from Landing Page (?service=<slug>#services-provided)
@@ -986,7 +885,7 @@
       }
 
       /* -------------------------------------------------------------------
-         4. Industries We Work With (16 Sector Tiles)
+         3. Industries We Work With (16 Sector Tiles)
       -------------------------------------------------------------------- */
       const industriesList = [
         { name: 'Construction Sites', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5" />' },
@@ -1022,7 +921,7 @@
       });
 
       /* -------------------------------------------------------------------
-         5. Scroll Reveal Observer
+         4. Scroll Reveal Observer
       -------------------------------------------------------------------- */
       const revealEls = document.querySelectorAll('.reveal-up');
       const revealObserver = new IntersectionObserver(
@@ -1039,7 +938,7 @@
       revealEls.forEach((el) => revealObserver.observe(el));
 
       /* -------------------------------------------------------------------
-         6. Floating Next-Section / Back-to-Top Button
+         5. Floating Next-Section / Back-to-Top Button
       -------------------------------------------------------------------- */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
@@ -1069,7 +968,7 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        const headerOffset = 76;
+        const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
         const currentScroll = window.scrollY + headerOffset + 15;
         const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
         if (nextSection) {
