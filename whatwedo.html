@@ -793,27 +793,27 @@
         card.style.transitionDelay = `${(idx % 4) * 50}ms`;
 
         card.innerHTML = `
-          <div class="w-9 h-9 rounded-lg bg-navy-950 border border-white/20 shadow-md overflow-hidden flex items-center justify-center p-1.5 absolute top-2.5 left-2.5 z-20">
-            <img
-              src="${srv.iconImg}"
-              alt=""
-              class="w-full h-full object-contain rounded-md"
-            />
-          </div>
-          <div class="h-40 w-full overflow-hidden bg-navy-850">
-            <img
-              src="${srv.image}"
-              onerror="this.onerror=null;this.src='${srv.fallback}';"
-              alt="${srv.title}"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-          <div class="bg-navy-950 px-3.5 py-3 border-t border-white/10 text-center">
-            <span class="text-white group-hover:text-gold-450 font-semibold text-xs sm:text-[13px] leading-snug block transition-colors">
-              ${srv.title}
-            </span>
-          </div>
-        `;
+  <div class="w-9 h-9 rounded-lg bg-[#0b192c] border border-white/15 shadow-md overflow-hidden flex items-center justify-center p-1 absolute top-2.5 left-2.5 z-20">
+    <img
+      src="${srv.iconImg}"
+      alt=""
+      class="w-full h-full object-contain rounded-md mix-blend-lighten"
+    />
+  </div>
+  <div class="h-40 w-full overflow-hidden bg-navy-850">
+    <img
+      src="${srv.image}"
+      onerror="this.onerror=null;this.src='${srv.fallback}';"
+      alt="${srv.title}"
+      class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+    />
+  </div>
+  <div class="bg-navy-950 px-3.5 py-3 border-t border-white/10 text-center">
+    <span class="text-white group-hover:text-gold-450 font-semibold text-xs sm:text-[13px] leading-snug block transition-colors">
+      ${srv.title}
+    </span>
+  </div>
+`;
 
         card.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -832,12 +832,12 @@
         popupServiceTitle.textContent = service.title;
         popupServiceDesc.textContent = service.desc;
         popupIconBadge.innerHTML = `
-          <img
-            src="${service.iconImg}"
-            alt=""
-            class="w-8 h-8 object-contain rounded-xl"
-          />
-        `;
+  <img
+    src="${service.iconImg}"
+    alt=""
+    class="w-9 h-9 object-contain rounded-xl mix-blend-lighten"
+  />
+`;
         popupServiceImage.onerror = function () {
           this.onerror = null;
           this.src = service.fallback;
