@@ -3,6 +3,53 @@ document.addEventListener('DOMContentLoaded', () => {
   const placeholder = document.getElementById('global-header');
   if (!placeholder) return;
 
+  // Toggle dropdown menus on/off per nav item.
+  // Set `career` or `contact` back to `true` later to re-enable their dropdown panels.
+  const NAV_DROPDOWNS = {
+    home: true,
+    whatwedo: true,
+    sustainability: true,
+    career: false,
+    contact: false,
+  };
+
+  // Direct destination when a nav item's dropdown is disabled
+  const DIRECT_LINKS = {
+    home: 'index.html',
+    whatwedo: 'whatwedo.html',
+    sustainability: 'sustainability.html',
+    career: 'careers.html',
+    contact: 'careers.html',
+  };
+
+  function renderDesktopNavItem(key, label, panelId) {
+    if (NAV_DROPDOWNS[key]) {
+      return `
+        <button
+          type="button"
+          id="${key}Btn"
+          data-nav="${key}"
+          data-panel-trigger="${panelId}"
+          class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
+          aria-expanded="false"
+        >
+          ${label}
+        </button>
+      `;
+    }
+
+    return `
+      <a
+        href="${DIRECT_LINKS[key]}"
+        id="${key}Btn"
+        data-nav="${key}"
+        class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors whitespace-nowrap"
+      >
+        ${label}
+      </a>
+    `;
+  }
+
   placeholder.innerHTML = `
   <div id="siteHeaderWrapper" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
     <header id="mainHeader" class="bg-[#0b192c] border-b border-white/10 transition-all duration-300 relative">
@@ -22,62 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <!-- Right: Desktop Navigation -->
         <nav id="desktopNav" class="hidden lg:flex items-center gap-6 xl:gap-8 shrink-0">
-
-          <button
-            type="button"
-            id="homeMenuBtn"
-            data-nav="home"
-            data-panel-trigger="homeDropdownPanel"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            HOME
-          </button>
-
-          <button
-            type="button"
-            id="whatWeDoBtn"
-            data-nav="whatwedo"
-            data-panel-trigger="whatWeDoMegaMenu"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            WHAT WE DO
-          </button>
-
-          <button
-            type="button"
-            id="sustainabilityBtn"
-            data-nav="sustainability"
-            data-panel-trigger="sustainabilityDropdownPanel"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            SUSTAINABILITY
-          </button>
-
-          <button
-            type="button"
-            id="careerBtn"
-            data-nav="career"
-            data-panel-trigger="careerDropdownPanel"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            CAREER
-          </button>
-
-          <button
-            type="button"
-            id="contactBtn"
-            data-nav="contact"
-            data-panel-trigger="contactDropdownPanel"
-            class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
-            aria-expanded="false"
-          >
-            CONTACT US
-          </button>
-
+          ${renderDesktopNavItem('home', 'HOME', 'homeDropdownPanel')}
+          ${renderDesktopNavItem('whatwedo', 'WHAT WE DO', 'whatWeDoMegaMenu')}
+          ${renderDesktopNavItem('sustainability', 'SUSTAINABILITY', 'sustainabilityDropdownPanel')}
+          ${renderDesktopNavItem('career', 'CAREER', 'careerDropdownPanel')}
+          ${renderDesktopNavItem('contact', 'CONTACT US', 'contactDropdownPanel')}
         </nav>
 
         <!-- Mobile Hamburger Button -->
@@ -255,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
+      ${NAV_DROPDOWNS.career ? `
       <!-- 4. CAREER FULL-WIDTH DROPDOWN PANEL -->
       <div id="careerDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
@@ -303,7 +300,9 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       </div>
+      ` : ''}
 
+      ${NAV_DROPDOWNS.contact ? `
       <!-- 5. CONTACT US FULL-WIDTH DROPDOWN PANEL -->
       <div id="contactDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
         <div class="max-w-7xl mx-auto px-6 lg:px-10 py-8">
@@ -352,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       </div>
+      ` : ''}
 
       <!-- Mobile Accordion Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
@@ -394,27 +394,39 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>CAREER</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="career.html" class="mobile-nav-link block text-gold-400 font-semibold uppercase">CAREER</a>
-            <a href="applications.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">APPLICATIONS</a>
-            <a href="careers-available.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">CAREERS AVAILABLE</a>
-          </div>
+          ${NAV_DROPDOWNS.career ? `
+            <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+              <span>CAREER</span>
+              <span class="text-xs font-sans text-slate-400">+</span>
+            </button>
+            <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+              <a href="career.html" class="mobile-nav-link block text-gold-400 font-semibold uppercase">CAREER</a>
+              <a href="applications.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">APPLICATIONS</a>
+              <a href="careers-available.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">CAREERS AVAILABLE</a>
+            </div>
+          ` : `
+            <a href="${DIRECT_LINKS.career}" class="mobile-nav-link block font-bebas text-white hover:text-gold-400 text-lg tracking-wider uppercase py-1">
+              CAREER
+            </a>
+          `}
         </div>
 
         <div>
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>CONTACT US</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="contact-us.html" class="mobile-nav-link block text-gold-400 font-semibold uppercase">CONTACT US</a>
-            <a href="client-contact.html" class="mobile-nav-link block text-slate-300 hover:text-white">Client Contact / Request</a>
-            <a href="applications.html" class="mobile-nav-link block text-slate-300 hover:text-white">Applications</a>
-          </div>
+          ${NAV_DROPDOWNS.contact ? `
+            <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+              <span>CONTACT US</span>
+              <span class="text-xs font-sans text-slate-400">+</span>
+            </button>
+            <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+              <a href="contact-us.html" class="mobile-nav-link block text-gold-400 font-semibold uppercase">CONTACT US</a>
+              <a href="client-contact.html" class="mobile-nav-link block text-slate-300 hover:text-white">Client Contact / Request</a>
+              <a href="applications.html" class="mobile-nav-link block text-slate-300 hover:text-white">Applications</a>
+            </div>
+          ` : `
+            <a href="${DIRECT_LINKS.contact}" class="mobile-nav-link block font-bebas text-white hover:text-gold-400 text-lg tracking-wider uppercase py-1">
+              CONTACT US
+            </a>
+          `}
         </div>
       </div>
     </header>
@@ -450,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeBtn.classList.remove('text-white');
   }
 
-  // Dropdown panel toggle behavior for all desktop menu buttons
+  // Dropdown panel toggle behavior for all enabled desktop menu buttons
   const panelTriggers = placeholder.querySelectorAll('[data-panel-trigger]');
   const dropdownPanels = placeholder.querySelectorAll('.dropdown-panel');
 
