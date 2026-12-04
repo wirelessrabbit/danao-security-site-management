@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers | Danao Security Services Inc</title>
+  <link rel="icon" type="image/png" href="assets/logodssi1.png" />
+
+  <!-- Google Fonts: Inter & Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0b192c',
+              900: '#0c1b30',
+              850: '#10233d',
+              800: '#152e4f',
+            },
+            gold: {
+              400: '#f0c363',
+              450: '#efc464',
+              500: '#e5b857',
+              600: '#d4a33c',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Bebas Neue"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="assets/header.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b192c;
+      color: #ffffff;
+      overflow-x: hidden;
+      zoom: 1.2;
+    }
+
+    .font-bebas {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* Active Bottom Line Indicator on Header Nav Buttons */
+    .nav-btn {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #efc464;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn.active::after,
+    .nav-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Dropdown & Mega-Menu Reveal Animation */
+    .dropdown-panel {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dropdown-panel.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Clean Underline Inputs matching the reference layout */
+    .line-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.65rem 0.25rem;
+      font-size: 0.85rem;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .line-input::placeholder {
+      color: rgba(203, 213, 225, 0.72);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .line-input:focus {
+      border-bottom-color: #efc464;
+      box-shadow: 0 2px 0 -1px rgba(239, 196, 100, 0.85);
+    }
+
+    .file-line-wrap {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.6rem 0.25rem;
+      transition: border-color 0.2s ease;
+    }
+    .file-line-wrap:focus-within {
+      border-bottom-color: #efc464;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- =====================================================================
+       1. FIXED HEADER ('CAREER' ACTIVE VIA assets/header.js)
+  ====================================================================== -->
+  <div id="global-header"></div>
+
+  <!-- =====================================================================
+       2. SIMPLE CAREERS HEADER & TWO-COLUMN FORMS
+  ====================================================================== -->
+  <main class="pt-24 sm:pt-28 pb-16 sm:pb-20 bg-[#1c283b] min-h-[75vh] flex items-center">
+    <div class="max-w-5xl mx-auto w-full px-5 sm:px-8">
+
+      <!-- Short Intro -->
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="text-gold-450 text-[11px] font-bold uppercase tracking-widest">
+          DANAO SECURITY SERVICES INC
+        </span>
+        <h1 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">
+          CAREERS
+        </h1>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Submit your job application or send a direct inquiry. Submissions are routed to <strong class="text-gold-450 font-semibold">dssiadmin@danaosecurity.com</strong>.
+        </p>
+      </div>
+
+      <!-- Status Banner -->
+      <div id="formStatus" class="hidden mb-8 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
+
+      <!-- Two-Column Layout: Applications (Left) & Contact Us (Right) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
+
+        <!-- LEFT COLUMN: APPLICATIONS -->
+        <section id="applications-form-section" aria-labelledby="applicationsHeading">
+          <h2 id="applicationsHeading" class="text-white font-bold text-lg sm:text-xl text-center tracking-tight mb-6">
+            Applications
+          </h2>
+
+          <!-- FormSubmit sends multipart form data (including file attachment) to dssiadmin@danaosecurity.com -->
+          <form
+            id="applicationForm"
+            action="https://formsubmit.co/dssiadmin@danaosecurity.com"
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-5"
+          >
+            <input type="hidden" name="_subject" value="New Career Application - Danao Security Services Inc" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div>
+              <label for="appName" class="sr-only">Name</label>
+              <input
+                id="appName"
+                name="Name"
+                type="text"
+                required
+                placeholder="NAME*"
+                class="line-input"
+              />
+            </div>
+
+            <div>
+              <label for="appContact" class="sr-only">Contact Number</label>
+              <input
+                id="appContact"
+                name="Contact Number"
+                type="tel"
+                required
+                placeholder="CONTACT NUMBER*"
+                class="line-input"
+              />
+            </div>
+
+            <div>
+              <label for="appEmail" class="sr-only">Email Address</label>
+              <input
+                id="appEmail"
+                name="Email Address"
+                type="email"
+                required
+                placeholder="EMAIL ADDRESS*"
+                class="line-input"
+              />
+            </div>
+
+            <div>
+              <label for="appPosition" class="sr-only">Position Applying For</label>
+              <input
+                id="appPosition"
+                name="Position Applying For"
+                type="text"
+                required
+                placeholder="POSITION APPLYING FOR*"
+                class="line-input"
+              />
+            </div>
+
+            <div class="file-line-wrap flex items-center gap-3">
+              <label
+                for="appResume"
+                class="px-2.5 py-1 rounded bg-white text-slate-900 hover:bg-gold-450 text-xs font-semibold border border-slate-300 cursor-pointer shrink-0 transition-colors"
+              >
+                Choose File
+              </label>
+              <input
+                id="appResume"
+                name="Resume / CV"
+                type="file"
+                accept=".pdf,.doc,.docx"
+                class="sr-only"
+              />
+              <span id="appFileName" class="text-xs text-slate-300 truncate">
+                No file chosen
+              </span>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-gold-450 hover:bg-gold-400 text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Submit Application
+              </button>
+              <a
+                id="appMailtoFallback"
+                href="mailto:dssiadmin@danaosecurity.com?subject=Job%20Application%20-%20Danao%20Security%20Services%20Inc"
+                class="text-[11px] text-slate-300 hover:text-gold-450 underline underline-offset-4 transition-colors"
+              >
+                Send via Email App
+              </a>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT COLUMN: CONTACT US -->
+        <section id="contact-form-section" aria-labelledby="contactHeading">
+          <h2 id="contactHeading" class="text-white font-bold text-lg sm:text-xl text-center tracking-tight mb-6">
+            Contact Us
+          </h2>
+
+          <form
+            id="contactForm"
+            action="https://formsubmit.co/dssiadmin@danaosecurity.com"
+            method="POST"
+            class="space-y-5"
+          >
+            <input type="hidden" name="_subject" value="New Careers Contact Inquiry - Danao Security Services Inc" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div>
+              <label for="conName" class="sr-only">Name</label>
+              <input
+                id="conName"
+                name="Name"
+                type="text"
+                required
+                placeholder="NAME*"
+                class="line-input"
+              />
+            </div>
+
+            <div>
+              <label for="conContact" class="sr-only">Contact Number</label>
+              <input
+                id="conContact"
+                name="Contact Number"
+                type="tel"
+                required
+                placeholder="CONTACT NUMBER*"
+                class="line-input"
+              />
+            </div>
+
+            <div>
+              <label for="conEmail" class="sr-only">Email Address</label>
+              <input
+                id="conEmail"
+                name="Email Address"
+                type="email"
+                required
+                placeholder="EMAIL ADDRESS*"
+                class="line-input"
+              />
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-gold-450 text-white hover:text-navy-950 border border-white/20 hover:border-gold-450 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                Send Inquiry
+              </button>
+              <a
+                id="conMailtoFallback"
+                href="mailto:dssiadmin@danaosecurity.com?subject=Careers%20Inquiry%20-%20Danao%20Security%20Services%20Inc"
+                class="text-[11px] text-slate-300 hover:text-gold-450 underline underline-offset-4 transition-colors"
+              >
+                Send via Email App
+              </a>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       3. FOOTER
+  ====================================================================== -->
+  <footer id="footer-section" class="bg-[#0b192c] border-t border-white/10 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+        <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="flex flex-col items-center">
+            <img
+              src="assets/logodssi1.png"
+              alt="Danao Security Services Inc Logo"
+              class="w-16 h-20 sm:w-20 sm:h-24 object-contain"
+            />
+            <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
+              DANAO SECURITY SERVICES INC
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 text-center">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
+            CONTACTS
+          </h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li>
+              <a href="mailto:dssiadmin@danaosecurity.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <span>dssiadmin@danaosecurity.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <span>danao.main@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+639683226695" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <span>+63 968 322 6695</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 text-center">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
+            LEGAL
+          </h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li>
+              <a href="index.html#terms" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
+                Terms and Condition
+              </a>
+            </li>
+            <li>
+              <a href="index.html#privacy" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
+                Privacy Policy
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. FORM SUBMISSION & MAILTO FORWARDING SCRIPT
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const targetEmail = 'dssiadmin@danaosecurity.com';
+      const statusBox = document.getElementById('formStatus');
+      const fileInput = document.getElementById('appResume');
+      const fileNameLabel = document.getElementById('appFileName');
+      const appForm = document.getElementById('applicationForm');
+      const contactForm = document.getElementById('contactForm');
+      const appMailtoFallback = document.getElementById('appMailtoFallback');
+      const conMailtoFallback = document.getElementById('conMailtoFallback');
+
+      if (fileInput && fileNameLabel) {
+        fileInput.addEventListener('change', () => {
+          fileNameLabel.textContent = fileInput.files && fileInput.files.length
+            ? fileInput.files[0].name
+            : 'No file chosen';
+        });
+      }
+
+      function showStatus(type, message) {
+        if (!statusBox) return;
+        statusBox.classList.remove(
+          'hidden',
+          'bg-emerald-950/80',
+          'border-emerald-400/50',
+          'text-emerald-200',
+          'bg-amber-950/80',
+          'border-gold-450/50',
+          'text-gold-400'
+        );
+        if (type === 'success') {
+          statusBox.classList.add('bg-emerald-950/80', 'border-emerald-400/50', 'text-emerald-200');
+        } else {
+          statusBox.classList.add('bg-amber-950/80', 'border-gold-450/50', 'text-gold-400');
+        }
+        statusBox.textContent = message;
+        statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function buildMailtoUrl(subject, fields) {
+        const body = fields
+          .map(([label, val]) => `${label}: ${val || 'N/A'}`)
+          .join('\n');
+        return `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+
+      if (appMailtoFallback) {
+        appMailtoFallback.addEventListener('click', (e) => {
+          e.preventDefault();
+          const url = buildMailtoUrl('Job Application - Danao Security Services Inc', [
+            ['Name', document.getElementById('appName').value.trim()],
+            ['Contact Number', document.getElementById('appContact').value.trim()],
+            ['Email Address', document.getElementById('appEmail').value.trim()],
+            ['Position Applying For', document.getElementById('appPosition').value.trim()],
+            ['Selected File', fileInput.files[0] ? fileInput.files[0].name : 'Attach CV/Resume before sending']
+          ]);
+          window.location.href = url;
+        });
+      }
+
+      if (conMailtoFallback) {
+        conMailtoFallback.addEventListener('click', (e) => {
+          e.preventDefault();
+          const url = buildMailtoUrl('Careers Inquiry - Danao Security Services Inc', [
+            ['Name', document.getElementById('conName').value.trim()],
+            ['Contact Number', document.getElementById('conContact').value.trim()],
+            ['Email Address', document.getElementById('conEmail').value.trim()]
+          ]);
+          window.location.href = url;
+        });
+      }
+
+      async function handleFormSubmit(form, successText) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const originalLabel = submitBtn ? submitBtn.textContent : '';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+
+          try {
+            const formData = new FormData(form);
+            const response = await fetch(form.action, {
+              method: 'POST',
+              body: formData,
+              headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+              form.reset();
+              if (fileNameLabel) fileNameLabel.textContent = 'No file chosen';
+              showStatus('success', successText);
+            } else {
+              showStatus(
+                'warn',
+                `Could not send automatically. Click "Send via Email App" to forward directly to ${targetEmail}.`
+              );
+            }
+          } catch (_) {
+            showStatus(
+              'warn',
+              `Network/submission blocked in this environment. Click "Send via Email App" to forward directly to ${targetEmail}.`
+            );
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = originalLabel;
+            }
+          }
+        });
+      }
+
+      if (appForm) {
+        handleFormSubmit(
+          appForm,
+          `Your application has been submitted and forwarded to ${targetEmail}.`
+        );
+      }
+      if (contactForm) {
+        handleFormSubmit(
+          contactForm,
+          `Your inquiry has been submitted and forwarded to ${targetEmail}.`
+        );
+      }
+    });
+  </script>
+</body>
+</html>
