@@ -67,7 +67,7 @@
 
     @media (min-width: 768px) {
       body {
-        zoom: 1.2;
+        zoom: 1.15;
       }
     }
 
@@ -164,7 +164,7 @@
       pointer-events: auto;
     }
 
-    /* 3D Scroll Reveal */
+    /* Scroll Reveal */
     .reveal-up,
     .reveal-3d {
       opacity: 0;
@@ -191,7 +191,7 @@
 
     /* Dark Tactical Grid & Cards */
     .bg-dark-tactical {
-      background-color: rgba(9, 12, 18, 0.82);
+      background-color: rgba(9, 12, 18, 0.84);
       background-image:
         radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
@@ -209,21 +209,16 @@
       background-size: 100% 100%, 32px 32px, 32px 32px;
     }
 
+    /* White Display Board for Client Logos */
     .client-card {
-      background-color: rgba(17, 23, 34, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.65);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
-    }
-    @media (min-width: 768px) {
-      .client-card {
-        backdrop-filter: blur(5px);
-      }
+      background-color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.72);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .client-card:hover {
-      background-color: rgba(24, 32, 47, 0.96);
       border-color: #efc464;
-      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 14px 28px -6px rgba(239, 196, 100, 0.35);
     }
 
     /* Accordion Step Strip Style + Hover/Active Photo Reveal */
@@ -301,7 +296,7 @@
       transform: translateY(4px);
     }
 
-    /* Pointer Lines Connecting 4 Cube Parts to Logo Anchor */
+    /* Pointer Lines Connecting 4 Cube Parts to Center Anchor */
     .pointer-line {
       stroke: #efc464;
       stroke-width: 1.75;
@@ -351,99 +346,90 @@
 
   <!-- =====================================================================
        STAGE 2 -> STAGE 3: SCROLL-DRIVEN RUBIK'S CUBE & TITLE POINTERS
+       520vh gives Stages 01..04 full equal scroll room + final break into site.
   ====================================================================== -->
-  <section id="hero-section" class="page-section relative z-[2] h-[420vh]">
+  <section id="hero-section" class="page-section relative z-[2] h-[520vh]">
     <div id="heroStickyFrame" class="sticky top-0 w-full h-screen flex flex-col items-center justify-center overflow-hidden px-4">
 
-      <!-- Glowing Gold Radial Aura Centered Behind Logo & Cube -->
+      <!-- Glowing Gold Radial Aura Centered Behind Cube -->
       <div id="cubeGlowAura" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(239,196,100,0.22)_0%,rgba(212,163,60,0.08)_38%,#06070a_82%)] transition-opacity duration-300"></div>
 
-      <!-- SVG Pointer Lines Connecting the 4 Cube Parts to the Logo Anchor -->
+      <!-- SVG Pointer Lines Connecting the 4 Cube Parts to Center Cube Anchor -->
       <svg id="cubePointerSvg" class="pointer-events-none fixed inset-0 w-screen h-screen z-[6]" viewBox="0 0 1920 1080" preserveAspectRatio="none">
-        <line id="ptrLine0" class="pointer-line" x1="960" y1="360" x2="960" y2="520" />
+        <line id="ptrLine0" class="pointer-line" x1="960" y1="360" x2="960" y2="430" />
         <circle id="ptrDot0" class="pointer-node" cx="960" cy="360" r="4" />
 
-        <line id="ptrLine1" class="pointer-line" x1="1060" y1="400" x2="960" y2="520" />
+        <line id="ptrLine1" class="pointer-line" x1="1060" y1="400" x2="960" y2="430" />
         <circle id="ptrDot1" class="pointer-node" cx="1060" cy="400" r="4" />
 
-        <line id="ptrLine2" class="pointer-line" x1="860" y1="400" x2="960" y2="520" />
+        <line id="ptrLine2" class="pointer-line" x1="860" y1="400" x2="960" y2="430" />
         <circle id="ptrDot2" class="pointer-node" cx="860" cy="400" r="4" />
 
-        <line id="ptrLine3" class="pointer-line" x1="960" y1="310" x2="960" y2="520" />
+        <line id="ptrLine3" class="pointer-line" x1="960" y1="310" x2="960" y2="430" />
         <circle id="ptrDot3" class="pointer-node" cx="960" cy="310" r="4" />
 
-        <circle id="ptrTargetDot" class="pointer-node" cx="960" cy="520" r="5" />
+        <circle id="ptrTargetDot" class="pointer-node" cx="960" cy="430" r="5" />
       </svg>
 
-      <!-- Centered Logo Anchor Point (Cube Centers on This Logo) -->
-      <div id="cubeCenterCrest" class="pointer-events-none fixed top-[37%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[7] flex flex-col items-center justify-center transition-transform duration-150 ease-out">
-        <div class="w-12 h-14 sm:w-16 sm:h-20 rounded-xl bg-navy-950/75 border border-gold-450/55 shadow-[0_0_24px_rgba(239,196,100,0.45)] flex items-center justify-center p-1.5 sm:backdrop-blur-sm">
-          <img src="assets/logodssi1.png" alt="Danao Security Crest" class="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(239,196,100,0.65)]" />
-        </div>
-      </div>
-
-      <!-- STAGE 2 TITLE CALLOUT (Moved Up & Clean Title Only) -->
-      <div id="introTitleStage" class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none select-none flex flex-col items-center justify-end h-full pb-32 sm:pb-36">
-        <div id="titleTargetAnchor" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-950/90 border border-gold-450/50 mb-2 shadow-[0_0_18px_rgba(239,196,100,0.22)]">
+      <!-- STAGE 2 TITLE CALLOUT (Centered & Moved Up, Clean Title Only) -->
+      <div id="introTitleStage" class="relative z-10 max-w-4xl mx-auto px-4 text-center pointer-events-none select-none flex flex-col items-center justify-end h-full pb-36 sm:pb-44">
+        <div id="titleTargetAnchor" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-950/90 border border-gold-450/50 mb-2.5 shadow-[0_0_18px_rgba(239,196,100,0.22)]">
           <span class="w-1.5 h-1.5 rounded-full bg-gold-450 animate-pulse"></span>
-          <span id="stageStepLabel" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-450">
+          <span id="stageStepLabel" class="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-450">
             01 / 04 &bull; CORE ARCHITECTURE
           </span>
         </div>
 
-        <h1 id="dynamicIntroTitle" class="font-bebas text-3xl sm:text-5xl md:text-6xl tracking-wide uppercase leading-none text-gold-450 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] transition-all duration-300">
+        <h1 id="dynamicIntroTitle" class="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-wide uppercase leading-none text-gold-450 drop-shadow-[0_4px_22px_rgba(0,0,0,0.95)] transition-all duration-300">
           INTEGRATING TECHNOLOGY IN SECURITY
         </h1>
 
         <!-- 4-Title Progress Indicators -->
-        <div class="mt-3.5 flex items-center gap-2">
-          <span data-stage-dot="0" class="stage-dot w-6 h-1.5 rounded-full bg-gold-450 transition-all duration-300"></span>
+        <div class="mt-4 flex items-center gap-2.5">
+          <span data-stage-dot="0" class="stage-dot w-7 h-1.5 rounded-full bg-gold-450 transition-all duration-300"></span>
           <span data-stage-dot="1" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
           <span data-stage-dot="2" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
           <span data-stage-dot="3" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
         </div>
       </div>
 
-      <!-- STAGE 3 EXPANDED HERO LAYER (Reveals as Cube Breaks Apart into Website Proper) -->
-      <div id="expandedHeroLayer" class="opacity-0 pointer-events-none absolute inset-0 z-20 flex items-center transition-opacity duration-300">
-        <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-16 sm:pt-20 pb-10">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <!-- STAGE 3 EXPANDED HERO LAYER (Bigger & Full-Framed as Cube Breaks Apart into Website Proper) -->
+      <div id="expandedHeroLayer" class="opacity-0 pointer-events-none absolute inset-0 z-20 flex flex-col justify-between transition-opacity duration-300 pt-16 sm:pt-20">
+        <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 flex-1 flex items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
 
-            <!-- Left Column: Tagline + Subtext -->
-            <div class="lg:col-span-5">
-              <h2 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold leading-[1.08] tracking-tight">
-                <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">Integrating Technology</span>
-                <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">In Security</span>
+            <!-- Left Column: Larger Tagline + Subtext + CTAs -->
+            <div class="lg:col-span-6">
+              <h2 class="text-4xl sm:text-6xl md:text-[62px] font-extrabold leading-[1.05] tracking-tight">
+                <span class="block text-gold-450 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">Integrating Technology</span>
+                <span class="block text-white mt-1.5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">In Security</span>
               </h2>
 
-              <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              <p class="mt-5 text-sm sm:text-base text-slate-200 leading-relaxed font-normal max-w-lg drop-shadow-[0_1px_10px_rgba(0,0,0,0.95)]">
                 Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
               </p>
 
-              <div class="mt-5 flex flex-wrap items-center gap-3">
-                <a href="#services-section" class="px-4 py-2 rounded-full bg-gold-450 text-navy-950 font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
+              <div class="mt-6 flex flex-wrap items-center gap-3.5">
+                <a href="#services-section" class="px-5 py-2.5 rounded-full bg-gold-450 text-navy-950 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
                   Explore Services
                 </a>
-                <a href="#clients-section" class="px-4 py-2 rounded-full bg-navy-950/85 border border-white/20 text-white font-semibold text-xs uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors">
+                <a href="#clients-section" class="px-5 py-2.5 rounded-full bg-navy-950/90 border border-white/25 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors">
                   Our Clients
                 </a>
               </div>
             </div>
 
-            <!-- Center Spacer -->
-            <div class="hidden lg:block lg:col-span-3"></div>
-
-            <!-- Right Column: Stacked "Latest From Us" (Top) & "What we offer" (Bottom) -->
-            <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-5">
+            <!-- Right Column: Larger "Latest From Us" (Top) & "What we offer" (Bottom) -->
+            <div class="lg:col-span-6 flex flex-col items-start lg:items-end gap-5">
 
               <!-- Top Right: Latest From Us -->
-              <div class="w-full max-w-[295px]">
+              <div class="w-full max-w-[380px]">
                 <div class="flex items-center justify-end mb-1.5">
-                  <span class="text-white font-bold text-sm tracking-wide">Latest From Us</span>
+                  <span class="text-white font-bold text-sm sm:text-base tracking-wide">Latest From Us</span>
                 </div>
 
-                <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
-                  <div id="heroSlidesContainer" class="relative h-36 sm:h-40 w-full">
+                <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
+                  <div id="heroSlidesContainer" class="relative h-44 sm:h-48 w-full">
                     <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                       <div id="yt-player-0" class="w-full h-full"></div>
                     </div>
@@ -455,7 +441,7 @@
                     </div>
                   </div>
 
-                  <div class="bg-navy-950 py-1.5 px-3 flex items-center justify-center gap-3 border-t border-white/10">
+                  <div class="bg-navy-950 py-2 px-3 flex items-center justify-center gap-3 border-t border-white/10">
                     <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
                     <div class="flex items-center gap-1.5" id="heroDots">
                       <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
@@ -468,85 +454,85 @@
               </div>
 
               <!-- Bottom Right: What we offer -->
-              <div class="w-full max-w-[295px]">
+              <div class="w-full max-w-[380px]">
                 <div class="flex items-center justify-end mb-1.5">
-                  <a href="whatwedo.html" class="inline-block text-gold-450 text-sm font-bold underline underline-offset-4 hover:text-white transition-colors">
+                  <a href="whatwedo.html" class="inline-block text-gold-450 text-sm sm:text-base font-bold underline underline-offset-4 hover:text-white transition-colors">
                     What we offer
                   </a>
                 </div>
 
-                <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl">
-                  <div id="offerSlidesContainer" class="relative h-28 overflow-hidden">
+                <div class="rounded-xl overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl">
+                  <div id="offerSlidesContainer" class="relative h-32 sm:h-36 overflow-hidden">
                     <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                       <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
                     </a>
 
                     <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
                     </a>
 
                     <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
                     </a>
 
                     <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
                     </a>
 
                     <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
                     </a>
 
                     <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
                     </a>
 
                     <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
                     </a>
 
                     <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
                     </a>
 
                     <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
                     </a>
 
                     <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
                     </a>
 
                     <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
                     </a>
 
                     <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                       <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
                     </a>
                   </div>
 
@@ -570,41 +556,41 @@
             </div>
           </div>
         </div>
+
+        <!-- Moved-Up Bigger Number Banner Anchored at Bottom of Hero Frame -->
+        <div id="site-proper-start" class="w-full bg-[#0b0f17]/95 border-t border-white/15 py-5 sm:py-6 px-3 sm:px-6">
+          <div class="max-w-6xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="50">50</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Years of Collective Experience</p>
+            </div>
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="150">150</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Sites Protected</p>
+            </div>
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="2500">2500</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">International Clients Served</p>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
   </section>
-
-  <!-- Bottom 3-Column Metrics Bar (Marks start of Website Proper) -->
-  <div id="site-proper-start" class="relative z-[2] bg-[#0b0f17]/95 border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
-    <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
-      <div class="py-1 px-2 sm:px-4 reveal-up">
-        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-          <span class="stat-counter" data-target="50">50</span>+
-        </p>
-        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Years of Collective Experience</p>
-      </div>
-      <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 80ms;">
-        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-          <span class="stat-counter" data-target="150">150</span>+
-        </p>
-        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Sites Protected</p>
-      </div>
-      <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 160ms;">
-        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-          <span class="stat-counter" data-target="2500">2500</span>+
-        </p>
-        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">International Clients Served</p>
-      </div>
-    </div>
-  </div>
 
   <!-- =====================================================================
        3. DARK MAIN CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
   ====================================================================== -->
   <main class="relative z-[2] bg-dark-tactical text-slate-100">
 
-    <!-- SECTION A: CLIENTS -->
+    <!-- SECTION A: CLIENTS (White Display Boards) -->
     <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
         <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
@@ -614,69 +600,69 @@
       </div>
 
       <div class="scene-3d mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
-          <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Stronghold Steel</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Stronghold Steel</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
-          <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
-          <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Northstar World Steel</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Northstar World Steel</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
-          <img src="assets/client-pagss.png" alt="PAGSS" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">PAGSS</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-pagss.png" alt="PAGSS" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">PAGSS</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
-          <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Mactan Cebu Airport</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Mactan Cebu Airport</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
-          <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Diamond Bay Tower</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Diamond Bay Tower</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
-          <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Sur Beach Resort Boracay</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Sur Beach Resort Boracay</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
-          <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Lime Hotel Boracay</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Lime Hotel Boracay</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
-          <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">SN Aboitiz Power Group</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">SN Aboitiz Power Group</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
-          <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Global-Estate Resorts</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Global-Estate Resorts</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
-          <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Point Digital Finance</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Point Digital Finance</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
-          <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">El Pueblo Condominium</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">El Pueblo Condominium</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
-          <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">MN Electro Industrial</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">MN Electro Industrial</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
-          <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Monte Cielo</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Monte Cielo</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
-          <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Arden Botanical Estate</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Arden Botanical Estate</span>
         </div>
-        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
-          <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Tierra Bella Subdivision</span>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Tierra Bella Subdivision</span>
         </div>
       </div>
     </section>
@@ -1048,16 +1034,15 @@
 
     /* -------------------------------------------------------------------
        STAGE 2 -> STAGE 3: GLOWING GOLD RUBIK'S CUBE IN THREE.JS
-       - Centered on the logo anchor
-       - Cube pieces break off progressively as user scrolls past each stage
-       - Full 4-part break happens at final stage into website proper
+       - Logo texture mapped directly onto the center piece (0,0,0)
+       - Equal scroll range across Stages 01..04 + final break into site
+       - Pieces peel off progressively as user scrolls, then break wide apart
     -------------------------------------------------------------------- */
     const voxelMount = document.getElementById('siteVoxelMount');
     const heroSection = document.getElementById('hero-section');
     const introTitleStage = document.getElementById('introTitleStage');
     const dynamicIntroTitle = document.getElementById('dynamicIntroTitle');
     const stageStepLabel = document.getElementById('stageStepLabel');
-    const cubeCenterCrest = document.getElementById('cubeCenterCrest');
     const cubePointerSvg = document.getElementById('cubePointerSvg');
     const expandedHeroLayer = document.getElementById('expandedHeroLayer');
     const stageDots = document.querySelectorAll('.stage-dot');
@@ -1102,15 +1087,15 @@
       renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       voxelMount.appendChild(renderer.domElement);
 
-      const ambientLight = new THREE.AmbientLight(0xffdf85, 1.0);
+      const ambientLight = new THREE.AmbientLight(0xffdf85, 1.05);
       scene.add(ambientLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff3c4, 2.1);
+      const keyLight = new THREE.DirectionalLight(0xfff3c4, 2.2);
       keyLight.position.set(3.5, 5.0, 4.5);
       scene.add(keyLight);
 
-      const goldPointLight = new THREE.PointLight(0xefc464, 3.6, 12);
-      goldPointLight.position.set(0, 0.3, 2.5);
+      const goldPointLight = new THREE.PointLight(0xefc464, 3.8, 12);
+      goldPointLight.position.set(0, 0.35, 2.5);
       scene.add(goldPointLight);
 
       const CUBE_CENTER_Y = 0.28;
@@ -1135,7 +1120,23 @@
       const edgeMat = new THREE.LineBasicMaterial({
         color: 0xfde68a,
         transparent: true,
-        opacity: 0.78
+        opacity: 0.8
+      });
+
+      // Load logo texture directly onto the center cube (0,0,0)
+      const texLoader = new THREE.TextureLoader();
+      const logoTex = texLoader.load('assets/logodssi1.png');
+      logoTex.colorSpace = THREE.SRGBColorSpace;
+
+      const logoFaceMat = new THREE.MeshStandardMaterial({
+        map: logoTex,
+        color: 0xffffff,
+        emissive: new THREE.Color(0x3a2a08),
+        emissiveIntensity: 0.25,
+        metalness: 0.2,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 0.98
       });
 
       const subCubes = [];
@@ -1160,8 +1161,9 @@
           for (let gz = -1; gz <= 1; gz++) {
             const pIdx = getPartIndex(gx, gy, gz);
             const isOuter = Math.abs(gx) === 1 || Math.abs(gy) === 1 || Math.abs(gz) === 1;
+            const isCenter = gx === 0 && gy === 0 && gz === 0;
 
-            const mat = new THREE.MeshStandardMaterial({
+            const goldMat = new THREE.MeshStandardMaterial({
               color: isOuter ? 0xe5b857 : 0xd4a33c,
               emissive: new THREE.Color(0xc89228),
               emissiveIntensity: isOuter ? 0.36 : 0.5,
@@ -1171,7 +1173,12 @@
               opacity: 0.94
             });
 
-            const mesh = new THREE.Mesh(subCubeGeo, mat);
+            // Put the DSSI logo on all outer faces of the center sub-cube
+            const materials = isCenter
+              ? [logoFaceMat, logoFaceMat, logoFaceMat, logoFaceMat, logoFaceMat, logoFaceMat]
+              : goldMat;
+
+            const mesh = new THREE.Mesh(subCubeGeo, materials);
             const homePos = new THREE.Vector3(gx * step, gy * step, gz * step);
             mesh.position.copy(homePos);
 
@@ -1182,18 +1189,20 @@
 
             partGroups[pIdx].add(mesh);
 
-            // Normalized peel threshold (0.08 -> 0.74) so individual cube pieces peel off as user scrolls
-            const peelThreshold = 0.08 + ((cubeCounter * 7) % 27) / 27 * 0.64;
+            const peelThreshold = 0.06 + ((cubeCounter * 7) % 27) / 27 * 0.72;
             const outDir = homePos.clone().normalize();
-            if (outDir.lengthSq() < 0.01) outDir.set(0, 1, 0);
+            if (outDir.lengthSq() < 0.01) outDir.set(0, 0.2, 1);
 
             subCubes.push({
               mesh,
-              mat,
+              mat: isCenter ? logoFaceMat : goldMat,
+              isCenter,
               partIndex: pIdx,
               homePos,
               peelThreshold,
-              peelVec: outDir.multiplyScalar(0.55 + (cubeCounter % 5) * 0.14),
+              peelVec: isCenter
+                ? new THREE.Vector3(0, 0, 0.25)
+                : outDir.multiplyScalar(0.55 + (cubeCounter % 5) * 0.14),
               breakVel: new THREE.Vector3(
                 (Math.random() - 0.5) * 7.5,
                 (Math.random() - 0.2) * 7.5,
@@ -1211,7 +1220,6 @@
         }
       }
 
-      // Orbiting tiny accent cubes (lighter count on mobile for smooth FPS)
       const tinyCount = isMobile ? 24 : 68;
       const tinyGeo = new THREE.BoxGeometry(0.085, 0.085, 0.085);
       const tinyMat = new THREE.MeshStandardMaterial({
@@ -1278,9 +1286,9 @@
         stageDots.forEach((dot, i) => {
           if (i === idx) {
             dot.classList.remove('w-2', 'bg-white/25');
-            dot.classList.add('w-6', 'bg-gold-450');
+            dot.classList.add('w-7', 'bg-gold-450');
           } else {
-            dot.classList.remove('w-6', 'bg-gold-450');
+            dot.classList.remove('w-7', 'bg-gold-450');
             dot.classList.add('w-2', 'bg-white/25');
           }
         });
@@ -1291,14 +1299,15 @@
       const targetPos = new THREE.Vector3();
 
       function updatePointerLines(introProgress, breakProgress) {
-        if (!cubePointerSvg || !cubeCenterCrest) return;
+        if (!cubePointerSvg) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
         cubePointerSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-        const crestRect = cubeCenterCrest.getBoundingClientRect();
-        const tx = crestRect.left + crestRect.width * 0.5;
-        const ty = crestRect.top + crestRect.height * 0.5;
+        // Anchor pointer lines directly to the 3D center of the cube/logo
+        projVec.set(0, CUBE_CENTER_Y, 0).project(camera);
+        const tx = (projVec.x * 0.5 + 0.5) * w;
+        const ty = (-projVec.y * 0.5 + 0.5) * h;
 
         const lineAlpha = Math.max(0, Math.min(1, (introProgress - 0.05) * 3.5)) * (1 - breakProgress);
         cubePointerSvg.style.opacity = lineAlpha.toFixed(3);
@@ -1337,31 +1346,33 @@
 
         const maxIntroScroll = heroSection
           ? Math.max(heroSection.offsetHeight - window.innerHeight, 1)
-          : 1200;
+          : 1500;
 
+        // introProgress: 0 -> 1.
+        // 0.00 -> 0.84 covers Stages 0..3 evenly (0.21 each),
+        // 0.84 -> 1.00 breaks the cube wide apart into the website proper.
         const introProgress = Math.max(0, Math.min(1, window.scrollY / maxIntroScroll));
-        const detachPhase = Math.max(0, Math.min(1, introProgress / 0.75));
-        const breakProgress = Math.max(0, Math.min(1, (introProgress - 0.75) / 0.25));
+        const stagesNorm = Math.min(1, introProgress / 0.84);
+        const breakProgress = Math.max(0, Math.min(1, (introProgress - 0.84) / 0.16));
 
-        const stageIdx = Math.min(3, Math.floor(introProgress * 4));
+        const stageIdx = Math.min(3, Math.floor(stagesNorm * 4));
         setTitleStage(stageIdx);
 
         smoothLookX += (pointer.nx - smoothLookX) * 0.07;
         smoothLookY += (pointer.ny - smoothLookY) * 0.07;
 
-        const scrollYaw = introProgress * Math.PI * 1.75 + elapsed * 0.24;
-        const scrollPitch = 0.56 + Math.sin(introProgress * Math.PI * 1.2) * 0.3;
-        const scrollRoll = introProgress * 0.35;
+        const scrollYaw = stagesNorm * Math.PI * 1.75 + elapsed * 0.24;
+        const scrollPitch = 0.56 + Math.sin(stagesNorm * Math.PI * 1.2) * 0.28;
+        const scrollRoll = stagesNorm * 0.35;
 
         rootGroup.rotation.x = scrollPitch + (-smoothLookY * 0.22);
         rootGroup.rotation.y = scrollYaw + (smoothLookX * 0.32);
         rootGroup.rotation.z = scrollRoll;
-        rootGroup.position.y = CUBE_CENTER_Y - breakProgress * 0.4;
+        rootGroup.position.y = CUBE_CENTER_Y - breakProgress * 0.35;
 
-        // 4 main quadrants break wide apart at final stage (breakProgress)
         for (let p = 0; p < 4; p++) {
           const dir = partSpreadDirs[p];
-          const spreadDist = breakProgress * 3.6;
+          const spreadDist = breakProgress * 3.8;
           partGroups[p].position.set(
             dir.x * spreadDist,
             dir.y * spreadDist,
@@ -1370,10 +1381,11 @@
           partGroups[p].rotation.y = breakProgress * (p % 2 === 0 ? 0.55 : -0.55);
         }
 
-        // Individual sub-cubes peel off progressively as user scrolls past each stage
         for (let i = 0; i < subCubes.length; i++) {
           const sc = subCubes[i];
-          const localPeel = Math.max(0, Math.min(1, (introProgress - sc.peelThreshold) / 0.22));
+          const localPeel = sc.isCenter
+            ? 0
+            : Math.max(0, Math.min(1, (stagesNorm - sc.peelThreshold) / 0.2));
 
           targetPos.set(
             sc.homePos.x + sc.peelVec.x * localPeel + sc.breakVel.x * breakProgress * 0.55,
@@ -1382,22 +1394,24 @@
           );
 
           sc.mesh.position.lerp(targetPos, 0.18);
-          const spinAmt = localPeel * 0.55 + breakProgress * 0.65;
-          sc.mesh.rotation.x = sc.spinSpeed.x * spinAmt;
-          sc.mesh.rotation.y = sc.spinSpeed.y * spinAmt;
-          sc.mesh.rotation.z = sc.spinSpeed.z * spinAmt;
+          if (!sc.isCenter) {
+            const spinAmt = localPeel * 0.55 + breakProgress * 0.65;
+            sc.mesh.rotation.x = sc.spinSpeed.x * spinAmt;
+            sc.mesh.rotation.y = sc.spinSpeed.y * spinAmt;
+            sc.mesh.rotation.z = sc.spinSpeed.z * spinAmt;
+          }
 
-          sc.mat.opacity = Math.max(0.16, 0.95 - breakProgress * 0.72);
+          sc.mat.opacity = Math.max(0.16, 0.96 - breakProgress * 0.72);
         }
 
         for (let i = 0; i < tinyCubes.length; i++) {
           const tc = tinyCubes[i];
-          const ang = tc.baseAngle + elapsed * 0.42 + detachPhase * 1.8;
-          const r = tc.baseRadius + detachPhase * 0.85;
+          const ang = tc.baseAngle + elapsed * 0.42 + stagesNorm * 1.8;
+          const r = tc.baseRadius + stagesNorm * 0.85;
 
-          const ox = Math.cos(ang) * r + tc.detachVec.x * detachPhase * 0.55;
-          const oy = CUBE_CENTER_Y + tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.1 + tc.detachVec.y * detachPhase * 0.55;
-          const oz = Math.sin(ang) * r + tc.detachVec.z * detachPhase * 0.55;
+          const ox = Math.cos(ang) * r + tc.detachVec.x * stagesNorm * 0.55;
+          const oy = CUBE_CENTER_Y + tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.1 + tc.detachVec.y * stagesNorm * 0.55;
+          const oz = Math.sin(ang) * r + tc.detachVec.z * stagesNorm * 0.55;
 
           tc.mesh.position.set(
             ox + tc.finalScatter.x * breakProgress,
@@ -1410,12 +1424,6 @@
 
         updatePointerLines(introProgress, breakProgress);
 
-        if (cubeCenterCrest) {
-          const crestAlpha = Math.max(0, 1 - breakProgress * 1.8);
-          cubeCenterCrest.style.opacity = crestAlpha.toFixed(3);
-          cubeCenterCrest.style.transform = `translate(-50%, -50%) scale(${(1 - breakProgress * 0.35).toFixed(3)})`;
-        }
-
         if (introTitleStage) {
           const titleAlpha = Math.max(0, 1 - breakProgress * 2.2);
           introTitleStage.style.opacity = titleAlpha.toFixed(3);
@@ -1423,7 +1431,7 @@
         }
 
         if (expandedHeroLayer) {
-          const heroAlpha = Math.max(0, Math.min(1, (breakProgress - 0.25) / 0.65));
+          const heroAlpha = Math.max(0, Math.min(1, (breakProgress - 0.2) / 0.65));
           expandedHeroLayer.style.opacity = heroAlpha.toFixed(3);
           if (heroAlpha > 0.5) {
             expandedHeroLayer.classList.remove('pointer-events-none');
@@ -1440,7 +1448,7 @@
           globalHeader.style.pointerEvents = navAlpha > 0.4 ? 'auto' : 'none';
         }
 
-        goldPointLight.intensity = 3.6 + Math.sin(elapsed * 2.4) * 0.6;
+        goldPointLight.intensity = 3.8 + Math.sin(elapsed * 2.4) * 0.6;
 
         renderer.render(scene, camera);
         requestAnimationFrame(animateCube);
@@ -1760,17 +1768,23 @@
       );
       counters.forEach((c) => counterObserver.observe(c));
 
+      /* Smart Circle Button: Advances Stage 0 -> 1 -> 2 -> 3 -> 4 (Break Into Site), then Normal Arrow */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
       const heroSec = document.getElementById('hero-section');
       const sections = Array.from(document.querySelectorAll('.page-section'));
 
       function getIntroBreakScrollY() {
-        return heroSec ? Math.max(heroSec.offsetHeight - window.innerHeight, 1) : 1200;
+        return heroSec ? Math.max(heroSec.offsetHeight - window.innerHeight, 1) : 1500;
+      }
+
+      // Stages 01..04 span 0 -> 0.84 of maxIntroScroll; final break is 1.0
+      function getStagesSpan() {
+        return getIntroBreakScrollY() * 0.84;
       }
 
       function isInIntro() {
-        return window.scrollY < getIntroBreakScrollY() - 35;
+        return window.scrollY < getStagesSpan() - 12;
       }
 
       function isAtBottom() {
@@ -1804,10 +1818,13 @@
 
       cycleBtn.addEventListener('click', () => {
         if (isInIntro()) {
-          const totalIntro = getIntroBreakScrollY();
-          const currentStep = Math.floor((window.scrollY / totalIntro) * 4);
-          const nextStep = Math.min(4, currentStep + 1);
-          const targetY = (nextStep / 4) * totalIntro;
+          const stagesSpan = getStagesSpan();
+          const stepSize = stagesSpan / 4;
+          const currentStep = Math.min(3, Math.floor((window.scrollY + 8) / stepSize));
+          const nextStep = currentStep + 1;
+
+          // Step 4 breaks into the full site (100% of intro scroll)
+          const targetY = nextStep >= 4 ? getIntroBreakScrollY() : nextStep * stepSize;
           window.scrollTo({ top: targetY, behavior: 'smooth' });
           return;
         }
