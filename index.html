@@ -25,6 +25,7 @@
               800: '#162030',
             },
             gold: {
+              300: '#fde68a',
               400: '#f0c363',
               450: '#efc464',
               500: '#e5b857',
@@ -59,10 +60,14 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #07080c;
+      background-color: #06070a;
       color: #f8fafc;
       overflow-x: hidden;
       zoom: 1.2;
+    }
+
+    body.is-loading {
+      overflow: hidden;
     }
 
     .font-bebas {
@@ -70,7 +75,48 @@
       letter-spacing: 0.05em;
     }
 
-    /* 3D Perspective & Dropdown Transitions */
+    /* =====================================================================
+       STAGE 1: LOGO STARTUP PRELOADER
+    ====================================================================== */
+    #dssiPreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 48%, #14120c 0%, #050609 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.8s ease;
+    }
+    #dssiPreloader.is-done {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.1); opacity: 0.9; }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loader-halo {
+      animation: pulseHalo 2.4s ease-in-out infinite;
+    }
+    .loader-ring {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    /* =====================================================================
+       3D PERSPECTIVE & NAVIGATION
+    ====================================================================== */
     .scene-3d {
       perspective: 1100px;
       transform-style: preserve-3d;
@@ -113,7 +159,7 @@
       pointer-events: auto;
     }
 
-    /* 3D Scroll Reveal + Voxel Convergence */
+    /* 3D Scroll Reveal */
     .reveal-up,
     .reveal-3d {
       opacity: 0;
@@ -142,17 +188,17 @@
 
     /* Dark Tactical Grid & Cards */
     .bg-dark-tactical {
-      background-color: #090c12;
+      background-color: rgba(9, 12, 18, 0.76);
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(196, 181, 253, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
     .bg-navy-radar-grid {
-      background-color: #0b1019;
+      background-color: rgba(11, 16, 25, 0.9);
       background-image:
         radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -161,18 +207,19 @@
     }
 
     .client-card {
-      background-color: rgba(17, 23, 34, 0.92);
+      background-color: rgba(17, 23, 34, 0.88);
+      backdrop-filter: blur(5px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.65);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .client-card:hover {
-      background-color: rgba(24, 32, 47, 0.98);
+      background-color: rgba(24, 32, 47, 0.96);
       border-color: #efc464;
       box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.85);
     }
 
-    /* Accordion Step Strip Style */
+    /* Accordion Step Strip Style + Hover/Active Photo Reveal */
     .step-strip {
       transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
       min-height: 290px;
@@ -185,6 +232,16 @@
       .step-strip.is-active {
         flex: 2.55 1 0%;
       }
+    }
+
+    .step-strip:hover .step-bg-img,
+    .step-strip.is-active .step-bg-img {
+      opacity: 0.42;
+      transform: scale(1);
+    }
+    .step-strip:hover .step-bg-scrim,
+    .step-strip.is-active .step-bg-scrim {
+      opacity: 1;
     }
 
     .map-pin {
@@ -236,219 +293,317 @@
       opacity: 0.25;
       transform: perspective(900px) rotateY(-5deg) translateY(4px);
     }
+
+    /* Pointer Lines Connecting 4 Cube Groups to Title */
+    .pointer-line {
+      stroke: #efc464;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(239, 196, 100, 0.65));
+    }
+    .pointer-node {
+      fill: #fde68a;
+      filter: drop-shadow(0 0 7px rgba(239, 196, 100, 0.9));
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+<body class="is-loading antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
-       1. GLOBAL HEADER
+       STAGE 1: LOGO STARTUP / LOADING SCREEN
   ====================================================================== -->
-  <div id="global-header"></div>
+  <div id="dssiPreloader" role="status" aria-label="Loading Danao Security Services Inc.">
+    <div class="relative flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44">
+      <div class="loader-halo absolute inset-0 rounded-full bg-gold-450/25 blur-2xl"></div>
+      <div class="loader-ring absolute inset-1 rounded-full border border-dashed border-gold-450/55"></div>
+      <div class="absolute inset-4 rounded-full border border-gold-450/20"></div>
+      <img src="assets/logodssi1.png" alt="Danao Security Services Inc. Logo" class="relative z-10 w-20 h-24 sm:w-24 sm:h-28 object-contain drop-shadow-[0_6px_24px_rgba(239,196,100,0.45)]" />
+    </div>
+
+    <p class="mt-5 font-bebas text-gold-450 text-xl sm:text-2xl tracking-[0.22em] uppercase">
+      DANAO SECURITY SERVICES INC
+    </p>
+
+    <div class="mt-3 w-48 sm:w-56 h-[2px] bg-white/10 rounded-full overflow-hidden">
+      <div id="loaderBar" class="h-full bg-gradient-to-r from-gold-600 via-gold-450 to-gold-300 w-0 transition-all duration-150 ease-out"></div>
+    </div>
+
+    <span id="loaderPercent" class="mt-2.5 text-[11px] font-mono tracking-[0.25em] text-gold-300/80">
+      INITIALIZING // 00%
+    </span>
+  </div>
+
+  <!-- Full-Viewport 3D Glowing Gold Rubik's Cube Layer -->
+  <div id="siteVoxelMount" class="fixed inset-0 z-[1] pointer-events-none"></div>
 
   <!-- =====================================================================
-       2. HERO SECTION (VOXEL BUST + SCROLL MORPH INTO SITE ELEMENTS)
+       GLOBAL HEADER
   ====================================================================== -->
-  <section id="hero-section" class="page-section relative">
-    <div class="relative w-full min-h-[580px] sm:min-h-[630px] md:min-h-[660px] flex items-center overflow-hidden bg-[#06070a]">
-      <!-- Subtle Ambient Glow Matching image_dfb330.png -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(216,180,254,0.11)_0%,rgba(239,196,100,0.06)_42%,#06070a_84%)]"></div>
+  <div id="global-header" class="relative z-30 transition-opacity duration-500"></div>
 
-      <!-- Interactive 3D Voxel Face & Bust Canvas -->
-      <div id="heroVoxelMount" class="absolute inset-0 z-[3]"></div>
+  <!-- =====================================================================
+       STAGE 2 -> STAGE 3: SCROLL-DRIVEN RUBIK'S CUBE BREAKUP & TITLE POINTERS
+       Scroll height spans 4 narrative beats + breakup into website proper.
+  ====================================================================== -->
+  <section id="hero-section" class="page-section relative z-[2] h-[420vh]">
+    <div id="heroStickyFrame" class="sticky top-0 w-full h-screen flex items-center justify-center overflow-hidden">
 
-      <!-- Gentle Edge Vignette -->
-      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#06070a]/80 via-transparent to-[#06070a]/80"></div>
+      <!-- Glowing Gold Radial Aura Behind Cube -->
+      <div id="cubeGlowAura" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(239,196,100,0.22)_0%,rgba(212,163,60,0.08)_38%,#06070a_82%)] transition-opacity duration-300"></div>
 
-      <!-- Hero Grid Content -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16 pointer-events-none">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <!-- SVG Pointer Lines Connecting the 4 Cube Parts to the Active Title Anchor -->
+      <svg id="cubePointerSvg" class="pointer-events-none fixed inset-0 w-screen h-screen z-[6]" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <line id="ptrLine0" class="pointer-line" x1="960" y1="360" x2="960" y2="660" />
+        <circle id="ptrDot0" class="pointer-node" cx="960" cy="360" r="4.5" />
 
-          <!-- Left Column: Tagline + Subtext -->
-          <div class="lg:col-span-5 reveal-up is-visible">
-            <h1 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold leading-[1.08] tracking-tight">
-              <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">Integrating Technology</span>
-              <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">In Security</span>
-            </h1>
+        <line id="ptrLine1" class="pointer-line" x1="1060" y1="410" x2="960" y2="660" />
+        <circle id="ptrDot1" class="pointer-node" cx="1060" cy="410" r="4.5" />
 
-            <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-              Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
-            </p>
-          </div>
+        <line id="ptrLine2" class="pointer-line" x1="860" y1="410" x2="960" y2="660" />
+        <circle id="ptrDot2" class="pointer-node" cx="860" cy="410" r="4.5" />
 
-          <!-- Center Spacer for 3D Voxel Bust -->
-          <div class="hidden lg:block lg:col-span-3"></div>
+        <line id="ptrLine3" class="pointer-line" x1="960" y1="310" x2="960" y2="660" />
+        <circle id="ptrDot3" class="pointer-node" cx="960" cy="310" r="4.5" />
 
-          <!-- Right Column: Stacked "Latest From Us" (Top) & "What we offer" (Bottom) -->
-          <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-5 reveal-up is-visible pointer-events-auto" style="transition-delay: 120ms;">
+        <circle id="ptrTargetDot" class="pointer-node" cx="960" cy="660" r="5.5" />
+      </svg>
 
-            <!-- Top Right: Latest From Us -->
-            <div class="w-full max-w-[295px]">
-              <div class="flex items-center justify-end mb-1.5">
-                <span class="text-white font-bold text-sm tracking-wide">Latest From Us</span>
-              </div>
+      <!-- Floating Crest Emblem Centered Over Front Face of Cube -->
+      <div id="cubeCenterCrest" class="pointer-events-none fixed top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[7] flex flex-col items-center justify-center transition-transform duration-150 ease-out">
+        <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl bg-navy-950/65 border border-gold-450/50 backdrop-blur-sm shadow-[0_0_28px_rgba(239,196,100,0.45)] flex items-center justify-center p-2">
+          <img src="assets/logodssi1.png" alt="Danao Security Crest" class="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(239,196,100,0.65)]" />
+        </div>
+      </div>
 
-              <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15 backdrop-blur-md">
-                <div id="heroSlidesContainer" class="relative h-36 sm:h-40 w-full">
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
-                    <div id="yt-player-0" class="w-full h-full"></div>
-                  </div>
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <div id="yt-player-1" class="w-full h-full"></div>
-                  </div>
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <div id="yt-player-2" class="w-full h-full"></div>
-                  </div>
-                </div>
+      <!-- STAGE 2 DYNAMIC TITLE CALLOUT (Cycles Through the 4 Required Titles as Cube Rotates & Breaks Into 4 Parts) -->
+      <div id="introTitleStage" class="relative z-10 max-w-4xl mx-auto px-6 text-center pointer-events-none select-none flex flex-col items-center justify-end h-full pb-14 sm:pb-20">
+        <div id="titleTargetAnchor" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-950/90 border border-gold-450/50 backdrop-blur-md mb-3 shadow-[0_0_20px_rgba(239,196,100,0.22)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-450 animate-pulse"></span>
+          <span id="stageStepLabel" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-gold-450">
+            01 / 04 &bull; CORE ARCHITECTURE
+          </span>
+        </div>
 
-                <div class="bg-navy-950 py-1.5 px-3 flex items-center justify-center gap-3 border-t border-white/10">
-                  <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
-                  <div class="flex items-center gap-1.5" id="heroDots">
-                    <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  </div>
-                  <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
-                </div>
-              </div>
-            </div>
+        <h1 id="dynamicIntroTitle" class="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-wider uppercase leading-[1.02] text-gold-450 drop-shadow-[0_6px_26px_rgba(0,0,0,0.95)] transition-all duration-300">
+          INTEGRATING TECHNOLOGY IN SECURITY
+        </h1>
 
-            <!-- Bottom Right: What we offer -->
-            <div class="w-full max-w-[295px]">
-              <div class="flex items-center justify-end mb-1.5">
-                <a href="whatwedo.html" class="inline-block text-gold-450 text-sm font-bold underline underline-offset-4 hover:text-white transition-colors">
-                  What we offer
+        <p id="dynamicIntroSub" class="mt-2.5 text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+          Scroll to rotate the gold matrix, split into four tactical units, and break into the full site.
+        </p>
+
+        <!-- 4-Title Progress Indicators -->
+        <div class="mt-4 flex items-center gap-2">
+          <span data-stage-dot="0" class="stage-dot w-6 h-1.5 rounded-full bg-gold-450 transition-all duration-300"></span>
+          <span data-stage-dot="1" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
+          <span data-stage-dot="2" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
+          <span data-stage-dot="3" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
+        </div>
+      </div>
+
+      <!-- STAGE 3 EXPANDED HERO LAYER (Reveals as Cube Breaks Apart into Website Proper) -->
+      <div id="expandedHeroLayer" class="opacity-0 pointer-events-none absolute inset-0 z-20 flex items-center transition-opacity duration-300">
+        <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-16 sm:pt-20 pb-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+
+            <!-- Left Column: Tagline + Subtext -->
+            <div class="lg:col-span-5">
+              <h2 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold leading-[1.08] tracking-tight">
+                <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">Integrating Technology</span>
+                <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">In Security</span>
+              </h2>
+
+              <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+                Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <a href="#services-section" class="px-4 py-2 rounded-full bg-gold-450 text-navy-950 font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
+                  Explore Services
+                </a>
+                <a href="#clients-section" class="px-4 py-2 rounded-full bg-navy-950/85 border border-white/20 text-white font-semibold text-xs uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors backdrop-blur-md">
+                  Our Clients
                 </a>
               </div>
-
-              <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl backdrop-blur-md">
-                <div id="offerSlidesContainer" class="relative h-28 overflow-hidden">
-                  <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
-                    <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
-                  </a>
-
-                  <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                    <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
-                    <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
-                  </a>
-                </div>
-
-                <div class="py-1.5 px-2 flex items-center justify-center flex-wrap gap-1 bg-navy-950 border-t border-white/10" id="offerDots">
-                  <button type="button" data-offer-idx="0" aria-label="Armed & Unarmed Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="1" aria-label="Vehicle Patrol" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="2" aria-label="Emergency Response" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="3" aria-label="Executive Protection" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="4" aria-label="Corporate Facility Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="5" aria-label="Industrial Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="6" aria-label="Guard Force Management" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="7" aria-label="Travel Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="8" aria-label="Search and Rescue" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="9" aria-label="Off-Site Security Supervision & Monitoring" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="10" aria-label="Command Center Operation" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  <button type="button" data-offer-idx="11" aria-label="Security Inspection / Auditing" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                </div>
-              </div>
             </div>
 
+            <!-- Center Spacer -->
+            <div class="hidden lg:block lg:col-span-3"></div>
+
+            <!-- Right Column: Stacked "Latest From Us" (Top) & "What we offer" (Bottom) -->
+            <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-5">
+
+              <!-- Top Right: Latest From Us -->
+              <div class="w-full max-w-[295px]">
+                <div class="flex items-center justify-end mb-1.5">
+                  <span class="text-white font-bold text-sm tracking-wide">Latest From Us</span>
+                </div>
+
+                <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15 backdrop-blur-md">
+                  <div id="heroSlidesContainer" class="relative h-36 sm:h-40 w-full">
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
+                      <div id="yt-player-0" class="w-full h-full"></div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                      <div id="yt-player-1" class="w-full h-full"></div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                      <div id="yt-player-2" class="w-full h-full"></div>
+                    </div>
+                  </div>
+
+                  <div class="bg-navy-950 py-1.5 px-3 flex items-center justify-center gap-3 border-t border-white/10">
+                    <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
+                    <div class="flex items-center gap-1.5" id="heroDots">
+                      <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                      <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                      <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    </div>
+                    <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Right: What we offer -->
+              <div class="w-full max-w-[295px]">
+                <div class="flex items-center justify-end mb-1.5">
+                  <a href="whatwedo.html" class="inline-block text-gold-450 text-sm font-bold underline underline-offset-4 hover:text-white transition-colors">
+                    What we offer
+                  </a>
+                </div>
+
+                <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl backdrop-blur-md">
+                  <div id="offerSlidesContainer" class="relative h-28 overflow-hidden">
+                    <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
+                      <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
+                    </a>
+                  </div>
+
+                  <div class="py-1.5 px-2 flex items-center justify-center flex-wrap gap-1 bg-navy-950 border-t border-white/10" id="offerDots">
+                    <button type="button" data-offer-idx="0" aria-label="Armed & Unarmed Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="1" aria-label="Vehicle Patrol" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="2" aria-label="Emergency Response" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="3" aria-label="Executive Protection" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="4" aria-label="Corporate Facility Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="5" aria-label="Industrial Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="6" aria-label="Guard Force Management" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="7" aria-label="Travel Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="8" aria-label="Search and Rescue" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="9" aria-label="Off-Site Security Supervision & Monitoring" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="10" aria-label="Command Center Operation" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="11" aria-label="Security Inspection / Auditing" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Bottom 3-Column Metrics Bar -->
-    <div class="bg-[#0b0f17] border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
-      <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
-        <div class="py-1 px-2 sm:px-4 reveal-up">
-          <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-            <span class="stat-counter" data-target="50">50</span>+
-          </p>
-          <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Years of Collective Experience</p>
-        </div>
-        <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 80ms;">
-          <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-            <span class="stat-counter" data-target="150">150</span>+
-          </p>
-          <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Sites Protected</p>
-        </div>
-        <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 160ms;">
-          <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
-            <span class="stat-counter" data-target="2500">2500</span>+
-          </p>
-          <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">International Clients Served</p>
-        </div>
-      </div>
     </div>
   </section>
+
+  <!-- Bottom 3-Column Metrics Bar (Marks start of Website Proper) -->
+  <div id="site-proper-start" class="relative z-[2] bg-[#0b0f17]/92 backdrop-blur-md border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
+    <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
+      <div class="py-1 px-2 sm:px-4 reveal-up">
+        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
+          <span class="stat-counter" data-target="50">50</span>+
+        </p>
+        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Years of Collective Experience</p>
+      </div>
+      <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 80ms;">
+        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
+          <span class="stat-counter" data-target="150">150</span>+
+        </p>
+        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">Sites Protected</p>
+      </div>
+      <div class="py-1 px-2 sm:px-4 reveal-up" style="transition-delay: 160ms;">
+        <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
+          <span class="stat-counter" data-target="2500">2500</span>+
+        </p>
+        <p class="text-slate-300 text-[10px] sm:text-sm mt-1 leading-tight">International Clients Served</p>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        3. DARK MAIN CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
   ====================================================================== -->
-  <main class="bg-dark-tactical text-slate-100">
+  <main class="relative z-[2] bg-dark-tactical text-slate-100">
 
     <!-- SECTION A: CLIENTS -->
-    <section id="clients-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
+    <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
         <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
           CLIENTS
@@ -525,7 +680,7 @@
     </section>
 
     <!-- SECTION B: OUR SERVICES -->
-    <section id="services-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+    <section id="services-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="text-center max-w-2xl mx-auto reveal-up">
         <div class="w-10 h-1 bg-gold-500 rounded-full mx-auto mb-2"></div>
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
@@ -542,12 +697,15 @@
       <div id="servicesAccordion" class="mt-10 flex flex-col lg:flex-row gap-3.5 items-stretch reveal-up">
 
         <!-- Strip 01 -->
-        <div data-step-strip class="step-strip relative rounded-3xl bg-[#111622] text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=900&q=80';" alt="Armed & Unarmed Security" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-0 transition-opacity duration-500"></div>
+
           <div class="flex items-start justify-between gap-2 relative z-10">
-            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none">01</span>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none drop-shadow">01</span>
             <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
-              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Armed &amp; Unarmed Security</h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Armed &amp; Unarmed Security</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
                 Disciplined perimeter guarding, high-value asset protection, CCTV operation, and Security Operations Center monitoring.
               </p>
               <a href="whatwedo.html?service=armed-unarmed#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
@@ -557,7 +715,7 @@
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
-            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap">
+            <span class="inline-flex items-center gap-2 bg-navy-950/90 border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
               <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">01</span>
               <span>Armed &amp; Unarmed</span>
             </span>
@@ -565,15 +723,18 @@
         </div>
 
         <!-- Strip 02 -->
-        <div data-step-strip class="step-strip relative rounded-3xl bg-gold-500 text-navy-950 p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between">
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-gold-500 text-navy-950 p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between">
+          <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80';" alt="Vehicle Patrol" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/65 to-navy-950/45 opacity-0 transition-opacity duration-500"></div>
+
           <div class="flex items-start justify-between gap-2 relative z-10">
-            <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none">02</span>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none drop-shadow">02</span>
             <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
-              <h3 class="text-xl sm:text-2xl font-extrabold text-navy-950">Vehicle Patrol</h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-navy-950 font-medium leading-relaxed">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Vehicle Patrol</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed drop-shadow">
                 Randomized mobile patrol routes, alarm response, lock-up/unlock routines, and visible crime deterrence across expansive sites.
               </p>
-              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="inline-block mt-3 text-xs font-extrabold text-navy-950 underline underline-offset-4 hover:text-white">
+              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="inline-block mt-3 text-xs font-extrabold text-gold-450 underline underline-offset-4 hover:text-white">
                 Explore Service &rarr;
               </a>
             </div>
@@ -588,18 +749,21 @@
         </div>
 
         <!-- Strip 03 -->
-        <div data-step-strip class="step-strip is-active relative rounded-3xl bg-[#182132] text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/15">
+        <div data-step-strip class="step-strip is-active group relative rounded-3xl bg-[#182132]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/15">
+          <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=900&q=80';" alt="Emergency Response" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-40 scale-100 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
+
           <div class="flex items-start justify-between gap-4 relative z-10">
             <div data-step-body class="opacity-100 transition-opacity duration-300 max-w-md">
-              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Emergency Response</h3>
-              <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow">Emergency Response</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
                 We deploy rapid incident teams, verify alarms, coordinate fire and medical response, and execute perimeter lockdowns through structured crisis protocols.
               </p>
               <a href="whatwedo.html?service=emergency-response#services-provided" class="inline-block mt-3.5 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
                 Explore Service &rarr;
               </a>
             </div>
-            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/50 select-none shrink-0">03</span>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/75 select-none shrink-0 drop-shadow">03</span>
           </div>
 
           <div class="relative z-10 mt-6 flex items-center justify-between">
@@ -611,12 +775,15 @@
         </div>
 
         <!-- Strip 04 -->
-        <div data-step-strip class="step-strip relative rounded-3xl bg-[#222b3d] text-white p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-[#222b3d]/95 text-white p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80';" alt="Executive Protection" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-0 transition-opacity duration-500"></div>
+
           <div class="flex items-start justify-between gap-2 relative z-10">
-            <span class="font-bebas text-6xl sm:text-7xl leading-none text-slate-300 select-none">04</span>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-slate-300 select-none drop-shadow">04</span>
             <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
-              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Executive Protection</h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Executive Protection</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed drop-shadow">
                 Close personal protection, secure ground transit, advance route reconnaissance, and discreet threat assessment for executives.
               </p>
               <a href="whatwedo.html?service=executive-protection#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
@@ -643,7 +810,7 @@
     </section>
 
     <!-- SECTION C: LOCATIONS -->
-    <section id="locations-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+    <section id="locations-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="reveal-up">
         <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
           LOCATIONS
@@ -704,7 +871,7 @@
           </div>
         </div>
 
-        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622] rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622]/92 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
               <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
@@ -739,8 +906,8 @@
     </section>
 
     <!-- SECTION D: ABOUT US -->
-    <section id="about-us" data-voxel-target class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
-      <div class="bg-[#101622]/95 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
+    <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
+      <div class="bg-[#101622]/88 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
         <div class="pb-5 border-b border-white/10">
           <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
@@ -770,7 +937,7 @@
   <!-- =====================================================================
        4. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" data-voxel-target class="page-section bg-[#06080d] border-t border-white/10 text-slate-200">
+  <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/92 backdrop-blur-sm border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
@@ -839,380 +1006,471 @@
   </button>
 
   <!-- =====================================================================
-       6. THREE.JS VOXEL BUST (image_dfb330.png) + SCROLL MORPH INTO SITE PARTS
+       6. STAGE 1 PRELOADER + STAGE 2/3 GLOWING GOLD RUBIK'S CUBE & POINTERS
   ====================================================================== -->
   <script type="module">
     import * as THREE from 'three';
-    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-    const heroMount = document.getElementById('heroVoxelMount');
+    /* -------------------------------------------------------------------
+       STAGE 1: LOGO STARTUP PRELOADER SEQUENCE
+    -------------------------------------------------------------------- */
+    const preloader = document.getElementById('dssiPreloader');
+    const loaderBar = document.getElementById('loaderBar');
+    const loaderPercent = document.getElementById('loaderPercent');
+    const globalHeader = document.getElementById('global-header');
+
+    if (globalHeader) globalHeader.style.opacity = '0';
+
+    let loadPct = 0;
+    const loadInterval = setInterval(() => {
+      loadPct += Math.floor(Math.random() * 16) + 9;
+      if (loadPct >= 100) {
+        loadPct = 100;
+        clearInterval(loadInterval);
+        if (loaderBar) loaderBar.style.width = '100%';
+        if (loaderPercent) loaderPercent.textContent = 'SYSTEM ONLINE // 100%';
+
+        setTimeout(() => {
+          if (preloader) preloader.classList.add('is-done');
+          document.body.classList.remove('is-loading');
+        }, 280);
+      } else {
+        if (loaderBar) loaderBar.style.width = loadPct + '%';
+        if (loaderPercent) {
+          loaderPercent.textContent = 'INITIALIZING // ' + String(loadPct).padStart(2, '0') + '%';
+        }
+      }
+    }, 50);
+
+    /* -------------------------------------------------------------------
+       STAGE 2 -> STAGE 3: GLOWING GOLD RUBIK'S CUBE IN THREE.JS
+       - Rotates in 3D as user scrolls
+       - Breaks apart into 4 distinct sub-cube clusters + tiny orbit cubes
+       - Draws dynamic gold pointer lines from each of the 4 parts to title
+       - Cycles through all 4 titles, then breaks apart into website proper
+    -------------------------------------------------------------------- */
+    const voxelMount = document.getElementById('siteVoxelMount');
     const heroSection = document.getElementById('hero-section');
+    const introTitleStage = document.getElementById('introTitleStage');
+    const dynamicIntroTitle = document.getElementById('dynamicIntroTitle');
+    const dynamicIntroSub = document.getElementById('dynamicIntroSub');
+    const stageStepLabel = document.getElementById('stageStepLabel');
+    const titleTargetAnchor = document.getElementById('titleTargetAnchor');
+    const cubeCenterCrest = document.getElementById('cubeCenterCrest');
+    const cubePointerSvg = document.getElementById('cubePointerSvg');
+    const expandedHeroLayer = document.getElementById('expandedHeroLayer');
+    const stageDots = document.querySelectorAll('.stage-dot');
 
-    if (heroMount) {
+    const pointerLines = [
+      document.getElementById('ptrLine0'),
+      document.getElementById('ptrLine1'),
+      document.getElementById('ptrLine2'),
+      document.getElementById('ptrLine3')
+    ];
+    const pointerDots = [
+      document.getElementById('ptrDot0'),
+      document.getElementById('ptrDot1'),
+      document.getElementById('ptrDot2'),
+      document.getElementById('ptrDot3')
+    ];
+    const ptrTargetDot = document.getElementById('ptrTargetDot');
+
+    const titleStages = [
+      {
+        badge: '01 / 04 • CORE ARCHITECTURE',
+        title: 'INTEGRATING TECHNOLOGY IN SECURITY',
+        sub: 'Scroll to rotate the gold matrix and split into four tactical units.'
+      },
+      {
+        badge: '02 / 04 • TAILORED OPERATIONS',
+        title: 'WE OFFER SERVICES CATERED TO YOUR NEEDS',
+        sub: 'Custom guarding, mobile patrols, SOC monitoring, and rapid incident response.'
+      },
+      {
+        badge: '03 / 04 • TACTICAL READINESS',
+        title: 'WE ADAPT TO EVERY SITUATION',
+        sub: 'Flexible deployment across corporate towers, industrial sites, resorts, and estates.'
+      },
+      {
+        badge: '04 / 04 • HUMAN-FIRST PROTECTION',
+        title: 'WE CARE FOR YOU AND YOUR PEOPLE',
+        sub: 'Scroll further to break apart the matrix and enter the full site.'
+      }
+    ];
+
+    if (voxelMount) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
-        38,
-        heroMount.clientWidth / Math.max(heroMount.clientHeight, 1),
+        40,
+        voxelMount.clientWidth / Math.max(voxelMount.clientHeight, 1),
         0.1,
         100
       );
-      camera.position.set(0, 0.14, 4.55);
+      camera.position.set(0, 0.15, 4.9);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,
         powerPreference: 'high-performance'
       });
-      renderer.setSize(heroMount.clientWidth, heroMount.clientHeight);
+      renderer.setSize(voxelMount.clientWidth, voxelMount.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      heroMount.appendChild(renderer.domElement);
+      voxelMount.appendChild(renderer.domElement);
 
-      const composer = new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene, camera));
-      const bloomPass = new UnrealBloomPass(
-        new THREE.Vector2(heroMount.clientWidth, heroMount.clientHeight),
-        0.38,
-        0.32,
-        0.88
-      );
-      composer.addPass(bloomPass);
+      // Lighting for rich glowing gold 3D cube facets
+      const ambientLight = new THREE.AmbientLight(0xffdf85, 0.95);
+      scene.add(ambientLight);
 
-      const VOXEL_COUNT = 14000;
-      const basePositions = new Float32Array(VOXEL_COUNT * 3);
-      const morphedPositions = new Float32Array(VOXEL_COUNT * 3);
-      const currentPositions = new Float32Array(VOXEL_COUNT * 3);
-      const velocities = new Float32Array(VOXEL_COUNT * 3);
-      const colors = new Float32Array(VOXEL_COUNT * 3);
+      const keyLight = new THREE.DirectionalLight(0xfff3c4, 2.2);
+      keyLight.position.set(3.5, 5.0, 4.5);
+      scene.add(keyLight);
 
-      let seed = 8821;
-      function rand() {
-        seed = (seed * 16807) % 2147483647;
-        return (seed - 1) / 2147483646;
-      }
+      const goldPointLight = new THREE.PointLight(0xefc464, 3.6, 12);
+      goldPointLight.position.set(0, 0.6, 2.5);
+      scene.add(goldPointLight);
 
-      const colGold = new THREE.Color(0xeab308);
-      const colWarmAmber = new THREE.Color(0xf59e0b);
-      const colWhite = new THREE.Color(0xf8fafc);
-      const colLavender = new THREE.Color(0xd8b4fe);
-      const tempCol = new THREE.Color();
+      const rimLight = new THREE.DirectionalLight(0xd4a33c, 1.3);
+      rimLight.position.set(-4.0, -2.5, -3.0);
+      scene.add(rimLight);
 
-      // Sculpted bust matching image_dfb330.png: fuller upper cranium/hair swept slightly right,
-      // solid rounded face/jaw/chin, distinct nose & brow/eye contours, neck, and sloping shoulders
-      function sampleBustPoint(i) {
-        const pick = rand();
+      const rootGroup = new THREE.Group();
+      rootGroup.position.set(0, 0.42, 0);
+      // Isometric-inspired tilt matching reference cube
+      rootGroup.rotation.set(0.56, 0.72, 0);
+      scene.add(rootGroup);
 
-        if (pick < 0.56) {
-          // Head & hair volume
-          const u = rand() * Math.PI * 2;
-          const v = Math.acos(2 * rand() - 1);
-
-          const ux = Math.sin(v) * Math.cos(u); // -1 left .. +1 right
-          const uy = Math.cos(v);              // -1 chin .. +1 crown
-          const uz = Math.sin(v) * Math.sin(u); // +1 front .. -1 back
-
-          const normY = (uy + 1) * 0.5; // 0 (chin) .. 1 (crown)
-          let y = -0.34 + normY * 1.62;
-
-          // Fuller rounded crown/hair on top & slight right-side hair mass like image_dfb330.png
-          const hairBoost = normY > 0.52
-            ? 1.0 + Math.pow((normY - 0.52) / 0.48, 1.3) * 0.14
-            : 1.0;
-
-          // Jawline tapers smoothly from cheekbones down to a compact chin
-          const jawFactor = uy < 0.08
-            ? 0.54 + 0.46 * Math.pow(Math.max(0, (uy + 1) / 1.08), 0.78)
-            : 1.02;
-
-          let x = ux * 0.76 * jawFactor * hairBoost;
-          let z = uz * 0.84 * (uy < 0 ? 0.75 + 0.25 * (uy + 1) : hairBoost);
-
-          // Slight right-side hair/crown fullness matching image_dfb330.png
-          if (normY > 0.45 && ux > 0.1) {
-            x += ux * 0.08 * ((normY - 0.45) / 0.55);
-            y += 0.04 * ((normY - 0.45) / 0.55);
-          }
-
-          // Front facial relief (brow, recessed eyes, nose bridge/tip, chin)
-          if (z > 0.14) {
-            const frontW = Math.min(1, (z - 0.14) / 0.68);
-
-            // Brow ridge
-            const brow = Math.exp(-Math.pow((y - 0.64) / 0.08, 2)) * 0.09;
-
-            // Eye sockets
-            const eL = Math.exp(-(Math.pow((x + 0.25) / 0.11, 2) + Math.pow((y - 0.48) / 0.065, 2)));
-            const eR = Math.exp(-(Math.pow((x - 0.25) / 0.11, 2) + Math.pow((y - 0.48) / 0.065, 2)));
-            const eyes = -(eL + eR) * 0.14;
-
-            // Nose bridge & tip
-            const noseSpan = (y > 0.18 && y < 0.62) ? Math.sin(((y - 0.18) / 0.44) * Math.PI) : 0;
-            const nose = Math.exp(-Math.pow(x / 0.075, 2)) * noseSpan * 0.21;
-
-            // Subtle chin definition
-            const chin = Math.exp(-Math.pow(x / 0.18, 2)) * Math.exp(-Math.pow((y + 0.24) / 0.09, 2)) * 0.07;
-
-            z += (brow + eyes + nose + chin) * frontW;
-          }
-
-          // Slight organic voxel grain along outer surface
-          const grain = 0.96 + rand() * 0.06;
-          return { x: x * grain, y: y * grain, z: z * grain, region: 'head' };
-        } else if (pick < 0.70) {
-          // Neck column
-          const theta = rand() * Math.PI * 2;
-          const h = rand();
-          const rad = (0.37 - h * 0.03) * (0.95 + rand() * 0.07);
-          return {
-            x: Math.cos(theta) * rad,
-            y: -0.32 - h * 0.46,
-            z: Math.sin(theta) * rad * 0.92 - 0.02,
-            region: 'neck'
-          };
-        } else {
-          // Wide sloping shoulders & chest bust
-          const t = (rand() - 0.5) * 2; // -1 left .. +1 right
-          const depth = (rand() - 0.5) * 2; // -1 back .. +1 front
-          const shoulderX = t * 1.88;
-          const shoulderY = -0.76 - Math.pow(Math.abs(t), 1.38) * 0.34 + (rand() - 0.5) * 0.07;
-          const shoulderZ = depth * 0.44 * Math.sqrt(Math.max(0.15, 1 - t * t * 0.65)) - 0.1;
-
-          // Subtle shirt/collar V-curve near center chest
-          const collarDist = Math.abs(shoulderY - (-0.82 - Math.pow(t * 0.65, 2) * 0.22));
-          const isCollar = collarDist < 0.025 && depth > 0.1 ? 1 : 0;
-
-          return {
-            x: shoulderX,
-            y: shoulderY,
-            z: shoulderZ,
-            region: isCollar ? 'collar' : 'shoulder',
-            sideT: t
-          };
-        }
-      }
-
-      // Build structured "site element" formation for scroll morph (rows/frames aligned with sections below)
-      const siteFrameSlots = [
-        { cx: 0.0, cy: 0.55, w: 2.6, h: 0.32 },  // Clients grid band
-        { cx: 0.0, cy: 0.05, w: 2.9, h: 0.34 },  // Services step-strip band
-        { cx: 0.0, cy: -0.45, w: 2.7, h: 0.32 }, // Locations map & card band
-        { cx: 0.0, cy: -0.92, w: 2.4, h: 0.24 }  // About Us band
+      // Build 4 distinct Rubik sub-assemblies (27 sub-cubes grouped into 4 parts + tiny cubes)
+      const partGroups = [
+        new THREE.Group(),
+        new THREE.Group(),
+        new THREE.Group(),
+        new THREE.Group()
       ];
+      partGroups.forEach((grp) => rootGroup.add(grp));
 
-      for (let i = 0; i < VOXEL_COUNT; i++) {
-        const i3 = i * 3;
-        const pt = sampleBustPoint(i);
-
-        basePositions[i3] = pt.x;
-        basePositions[i3 + 1] = pt.y;
-        basePositions[i3 + 2] = pt.z;
-
-        currentPositions[i3] = pt.x;
-        currentPositions[i3 + 1] = pt.y;
-        currentPositions[i3 + 2] = pt.z;
-
-        // Morph target forms structured architectural site-element strips/frames when scrolling
-        const slot = siteFrameSlots[i % siteFrameSlots.length];
-        const edgePick = rand();
-        let mx = slot.cx;
-        let my = slot.cy;
-        if (edgePick < 0.35) {
-          mx += (rand() - 0.5) * slot.w;
-          my += (rand() < 0.5 ? 1 : -1) * (slot.h * 0.5);
-        } else if (edgePick < 0.65) {
-          mx += (rand() < 0.5 ? 1 : -1) * (slot.w * 0.5);
-          my += (rand() - 0.5) * slot.h;
-        } else {
-          mx += (rand() - 0.5) * slot.w * 0.96;
-          my += (rand() - 0.5) * slot.h * 0.85;
-        }
-        morphedPositions[i3] = mx;
-        morphedPositions[i3 + 1] = my;
-        morphedPositions[i3 + 2] = (rand() - 0.5) * 0.35 - 0.4;
-
-        // Color palette matching image_dfb330.png: white/lavender face & golden-amber right shoulder/lower edge
-        if (pt.region === 'collar') {
-          tempCol.copy(colWhite);
-        } else if (pt.region === 'shoulder' && (pt.sideT > 0.15 || pt.y < -0.92)) {
-          tempCol.copy(colGold).lerp(colWarmAmber, rand() * 0.55);
-        } else if (pt.region === 'neck') {
-          tempCol.copy(colLavender).lerp(colGold, 0.22 + rand() * 0.25);
-        } else {
-          tempCol.copy(colWhite).lerp(colLavender, 0.25 + rand() * 0.35);
-        }
-
-        colors[i3] = tempCol.r;
-        colors[i3 + 1] = tempCol.g;
-        colors[i3 + 2] = tempCol.b;
-      }
-
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
-      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-      const mat = new THREE.PointsMaterial({
-        size: 0.025,
-        vertexColors: true,
+      const subCubeSize = 0.34;
+      const gap = 0.025;
+      const step = subCubeSize + gap;
+      const subCubeGeo = new THREE.BoxGeometry(subCubeSize, subCubeSize, subCubeSize);
+      const edgeGeo = new THREE.EdgesGeometry(subCubeGeo);
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: 0xfde68a,
         transparent: true,
-        opacity: 0.92,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
+        opacity: 0.75
       });
 
-      const bustGroup = new THREE.Group();
-      bustGroup.position.set(0.04, -0.02, 0);
-      const voxelMesh = new THREE.Points(geo, mat);
-      bustGroup.add(voxelMesh);
-      scene.add(bustGroup);
+      const subCubes = [];
 
-      const pointer = { nx: 0, ny: 0, active: false };
+      // Assign each (gx, gy, gz) in {-1, 0, 1}^3 to one of 4 break-apart groups
+      function getPartIndex(gx, gy, gz) {
+        if (gy > 0) return 0; // Part 0: Upper Crown Layer
+        if (gx > 0 && gz >= 0) return 1; // Part 1: Front-Right Quadrant
+        if (gx <= 0 && gz >= 0) return 2; // Part 2: Front-Left Quadrant
+        return 3; // Part 3: Rear / Lower Core Quadrant
+      }
+
+      const partSpreadDirs = [
+        new THREE.Vector3(0.0, 1.05, 0.25),   // Part 0 spreads upward/forward
+        new THREE.Vector3(1.15, 0.15, 0.55),   // Part 1 spreads right/forward
+        new THREE.Vector3(-1.15, 0.15, 0.55),  // Part 2 spreads left/forward
+        new THREE.Vector3(0.0, -0.75, -1.15)   // Part 3 spreads back/down
+      ];
+
+      for (let gx = -1; gx <= 1; gx++) {
+        for (let gy = -1; gy <= 1; gy++) {
+          for (let gz = -1; gz <= 1; gz++) {
+            const pIdx = getPartIndex(gx, gy, gz);
+            const isOuter = Math.abs(gx) === 1 || Math.abs(gy) === 1 || Math.abs(gz) === 1;
+
+            const mat = new THREE.MeshStandardMaterial({
+              color: isOuter ? 0xe5b857 : 0xd4a33c,
+              emissive: new THREE.Color(0xc89228),
+              emissiveIntensity: isOuter ? 0.36 : 0.52,
+              metalness: 0.45,
+              roughness: 0.24,
+              transparent: true,
+              opacity: 0.94
+            });
+
+            const mesh = new THREE.Mesh(subCubeGeo, mat);
+            const homePos = new THREE.Vector3(gx * step, gy * step, gz * step);
+            mesh.position.copy(homePos);
+
+            const wire = new THREE.LineSegments(edgeGeo, edgeMat);
+            mesh.add(wire);
+
+            partGroups[pIdx].add(mesh);
+
+            subCubes.push({
+              mesh,
+              mat,
+              partIndex: pIdx,
+              homePos,
+              localOffset: new THREE.Vector3(
+                (Math.random() - 0.5) * 0.26,
+                (Math.random() - 0.5) * 0.26,
+                (Math.random() - 0.5) * 0.26
+              ),
+              breakVel: new THREE.Vector3(
+                (Math.random() - 0.5) * 7.5,
+                (Math.random() - 0.2) * 7.5,
+                (Math.random() - 0.5) * 7.5
+              ),
+              spinSpeed: new THREE.Vector3(
+                (Math.random() - 0.5) * 4.2,
+                (Math.random() - 0.5) * 4.2,
+                (Math.random() - 0.5) * 4.2
+              ),
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      // Add tiny orbiting accent cubes ("other tiny cubes") that swirl & break out as user scrolls
+      const tinyCount = 68;
+      const tinyGeo = new THREE.BoxGeometry(0.085, 0.085, 0.085);
+      const tinyMat = new THREE.MeshStandardMaterial({
+        color: 0xfde68a,
+        emissive: 0xefc464,
+        emissiveIntensity: 0.55,
+        metalness: 0.5,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.85
+      });
+      const tinyCubes = [];
+
+      for (let i = 0; i < tinyCount; i++) {
+        const tm = new THREE.Mesh(tinyGeo, tinyMat);
+        const angle = (i / tinyCount) * Math.PI * 2 + Math.random() * 0.3;
+        const radius = 0.95 + Math.random() * 0.75;
+        const yOff = (Math.random() - 0.5) * 1.4;
+        const pIdx = i % 4;
+
+        tm.position.set(
+          Math.cos(angle) * radius,
+          yOff,
+          Math.sin(angle) * radius
+        );
+        scene.add(tm);
+
+        tinyCubes.push({
+          mesh: tm,
+          partIndex: pIdx,
+          baseAngle: angle,
+          radius,
+          yOff,
+          scatterDir: new THREE.Vector3(
+            Math.cos(angle) * (2.6 + Math.random() * 2.4),
+            yOff * 2.2 + (Math.random() - 0.5) * 2.2,
+            Math.sin(angle) * (2.6 + Math.random() * 2.4) - 0.6
+          ),
+          rotSpeed: 0.6 + Math.random() * 1.6
+        });
+      }
+
+      const pointer = { nx: 0, ny: 0 };
       let smoothLookX = 0;
       let smoothLookY = 0;
-      let scrollMorphMix = 0;
+      let activeStageIdx = -1;
 
       window.addEventListener('pointermove', (e) => {
         pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
         pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-        pointer.active = true;
       }, { passive: true });
 
-      function getScrollMorphTarget() {
-        if (!heroSection) return 0;
-        const heroHeight = Math.max(heroSection.offsetHeight, 500);
-        return Math.max(0, Math.min(1, window.scrollY / (heroHeight * 0.75)));
-      }
-
-      // Highlight visible site sections as voxels transition into site elements
-      const voxelTargets = Array.from(document.querySelectorAll('[data-voxel-target]'));
-      function updateSiteElementVoxelState(mix) {
-        voxelTargets.forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
-          sec.style.borderColor = (mix > 0.25 && inView) ? 'rgba(239, 196, 100, 0.28)' : '';
+      function setTitleStage(idx) {
+        if (idx === activeStageIdx) return;
+        activeStageIdx = idx;
+        const st = titleStages[idx] || titleStages[0];
+        if (stageStepLabel) stageStepLabel.textContent = st.badge;
+        if (dynamicIntroTitle) dynamicIntroTitle.textContent = st.title;
+        if (dynamicIntroSub) dynamicIntroSub.textContent = st.sub;
+        stageDots.forEach((dot, i) => {
+          if (i === idx) {
+            dot.classList.remove('w-2', 'bg-white/25');
+            dot.classList.add('w-6', 'bg-gold-450');
+          } else {
+            dot.classList.remove('w-6', 'bg-gold-450');
+            dot.classList.add('w-2', 'bg-white/25');
+          }
         });
       }
 
-      const raycaster = new THREE.Raycaster();
-      const pointerNdc = new THREE.Vector2();
-      const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.35);
-      const hitPoint = new THREE.Vector3();
-      const localCursor = new THREE.Vector3();
+      const projVec = new THREE.Vector3();
+      const boxCenter = new THREE.Box3();
+
+      function updatePointerLines(introProgress, shatterProgress) {
+        if (!cubePointerSvg || !titleTargetAnchor) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        cubePointerSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+        const targetRect = titleTargetAnchor.getBoundingClientRect();
+        const tx = targetRect.left + targetRect.width * 0.5;
+        const ty = targetRect.top + targetRect.height * 0.5;
+
+        const lineAlpha = Math.max(0, Math.min(1, (introProgress - 0.08) * 3.5)) * (1 - shatterProgress);
+        cubePointerSvg.style.opacity = lineAlpha.toFixed(3);
+
+        if (ptrTargetDot) {
+          ptrTargetDot.setAttribute('cx', tx.toFixed(1));
+          ptrTargetDot.setAttribute('cy', ty.toFixed(1));
+        }
+
+        for (let p = 0; p < 4; p++) {
+          boxCenter.setFromObject(partGroups[p]);
+          boxCenter.getCenter(projVec);
+          projVec.project(camera);
+
+          const sx = (projVec.x * 0.5 + 0.5) * w;
+          const sy = (-projVec.y * 0.5 + 0.5) * h;
+
+          if (pointerLines[p]) {
+            pointerLines[p].setAttribute('x1', sx.toFixed(1));
+            pointerLines[p].setAttribute('y1', sy.toFixed(1));
+            pointerLines[p].setAttribute('x2', tx.toFixed(1));
+            pointerLines[p].setAttribute('y2', ty.toFixed(1));
+          }
+          if (pointerDots[p]) {
+            pointerDots[p].setAttribute('cx', sx.toFixed(1));
+            pointerDots[p].setAttribute('cy', sy.toFixed(1));
+          }
+        }
+      }
+
       const clock = new THREE.Clock();
 
-      function animateVoxels() {
+      function animateCube() {
         const dt = Math.min(clock.getDelta(), 0.033);
         const elapsed = clock.getElapsedTime();
 
-        const targetMix = getScrollMorphTarget() ?? 0;
-        scrollMorphMix += (targetMix - scrollMorphMix) * 0.085;
-        updateSiteElementVoxelState(scrollMorphMix);
+        const maxIntroScroll = heroSection
+          ? Math.max(heroSection.offsetHeight - window.innerHeight, 1)
+          : 1200;
 
-        const lookWeight = 1.0 - scrollMorphMix * 0.85;
-        smoothLookX += (pointer.nx - smoothLookX) * 0.09;
-        smoothLookY += (pointer.ny - smoothLookY) * 0.09;
+        // introProgress: 0 -> 1 across the sticky intro section
+        const introProgress = Math.max(0, Math.min(1, window.scrollY / maxIntroScroll));
 
-        bustGroup.rotation.y = smoothLookX * 0.55 * lookWeight + Math.sin(elapsed * 0.65) * 0.025;
-        bustGroup.rotation.x = -smoothLookY * 0.34 * lookWeight + Math.cos(elapsed * 0.55) * 0.018;
-        bustGroup.position.y = -0.02 + scrollMorphMix * 0.28 + Math.sin(elapsed * 1.3) * 0.018;
+        // First 76% of intro cycles through the 4 titles & splits into 4 parts;
+        // Final 24% (0.76 -> 1.0) shatters/breaks apart into the website proper.
+        const splitPhase = Math.max(0, Math.min(1, introProgress / 0.76));
+        const shatterProgress = Math.max(0, Math.min(1, (introProgress - 0.76) / 0.24));
 
-        const heroRect = heroSection.getBoundingClientRect();
-        if (heroRect.bottom > 0) {
-          heroMount.style.opacity = String(Math.max(0, 1 - Math.max(0, scrollMorphMix - 0.85) * 6.5));
-        } else {
-          heroMount.style.opacity = '0';
+        // Update active title (0..3)
+        const stageIdx = Math.min(3, Math.floor(splitPhase * 4));
+        setTitleStage(stageIdx);
+
+        // Rotate the Rubik cube smoothly as user scrolls + subtle cursor tilt
+        smoothLookX += (pointer.nx - smoothLookX) * 0.07;
+        smoothLookY += (pointer.ny - smoothLookY) * 0.07;
+
+        const scrollYaw = splitPhase * Math.PI * 1.65 + elapsed * 0.28;
+        const scrollPitch = 0.56 + Math.sin(splitPhase * Math.PI * 1.2) * 0.35;
+        const scrollRoll = splitPhase * 0.45;
+
+        rootGroup.rotation.x = scrollPitch + (-smoothLookY * 0.25);
+        rootGroup.rotation.y = scrollYaw + (smoothLookX * 0.35);
+        rootGroup.rotation.z = scrollRoll;
+        rootGroup.position.y = 0.42 - shatterProgress * 0.45;
+
+        // Break into 4 distinct parts along spread vectors
+        const splitAmount = Math.sin(splitPhase * Math.PI * 0.5) * 0.68;
+        for (let p = 0; p < 4; p++) {
+          const dir = partSpreadDirs[p];
+          const extraShatter = shatterProgress * 3.2;
+          partGroups[p].position.set(
+            dir.x * (splitAmount + extraShatter),
+            dir.y * (splitAmount + extraShatter),
+            dir.z * (splitAmount + extraShatter)
+          );
+          partGroups[p].rotation.y = splitPhase * (p % 2 === 0 ? 0.45 : -0.45);
         }
 
-        let hasCursorHit = false;
-        if (pointer.active) {
-          pointerNdc.set(pointer.nx, -pointer.ny);
-          raycaster.setFromCamera(pointerNdc, camera);
-          if (raycaster.ray.intersectPlane(hitPlane, hitPoint)) {
-            localCursor.copy(hitPoint);
-            bustGroup.worldToLocal(localCursor);
-            hasCursorHit = true;
+        // Individual sub-cubes separate slightly inside each of the 4 parts and scatter on break
+        for (let i = 0; i < subCubes.length; i++) {
+          const sc = subCubes[i];
+          const localSplit = splitPhase * 0.42;
+          const tx = sc.homePos.x + sc.localOffset.x * localSplit + sc.breakVel.x * shatterProgress * 0.65;
+          const ty = sc.homePos.y + sc.localOffset.y * localSplit + sc.breakVel.y * shatterProgress * 0.65;
+          const tz = sc.homePos.z + sc.localOffset.z * localSplit + sc.breakVel.z * shatterProgress * 0.65;
+
+          sc.mesh.position.lerp(new THREE.Vector3(tx, ty, tz), 0.16);
+          sc.mesh.rotation.x = sc.spinSpeed.x * splitPhase * 0.65;
+          sc.mesh.rotation.y = sc.spinSpeed.y * splitPhase * 0.65;
+          sc.mesh.rotation.z = sc.spinSpeed.z * splitPhase * 0.65;
+
+          // Keep subtle ambient golden presence in website proper after shattering
+          sc.mat.opacity = Math.max(0.16, 0.95 - shatterProgress * 0.72);
+        }
+
+        // Tiny orbiting cubes swirl around and scatter out into site background
+        for (let i = 0; i < tinyCubes.length; i++) {
+          const tc = tinyCubes[i];
+          const ang = tc.baseAngle + elapsed * 0.45 + splitPhase * 2.2;
+          const r = tc.radius + splitPhase * 0.65;
+          const ox = Math.cos(ang) * r;
+          const oy = tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.12;
+          const oz = Math.sin(ang) * r;
+
+          tc.mesh.position.set(
+            ox + tc.scatterDir.x * shatterProgress,
+            oy + tc.scatterDir.y * shatterProgress,
+            oz + tc.scatterDir.z * shatterProgress
+          );
+          tc.mesh.rotation.x += tc.rotSpeed * dt;
+          tc.mesh.rotation.y += tc.rotSpeed * dt;
+        }
+
+        // Update SVG pointer lines connecting each of the 4 cube parts to the title
+        updatePointerLines(introProgress, shatterProgress);
+
+        // Crest emblem & title stage fade out as cube shatters into website proper
+        if (cubeCenterCrest) {
+          const crestAlpha = Math.max(0, 1 - shatterProgress * 1.8) * (1 - splitPhase * 0.25);
+          cubeCenterCrest.style.opacity = crestAlpha.toFixed(3);
+          cubeCenterCrest.style.transform = `translate(-50%, -50%) scale(${(1 - shatterProgress * 0.4).toFixed(3)})`;
+        }
+
+        if (introTitleStage) {
+          const titleAlpha = Math.max(0, 1 - shatterProgress * 2.2);
+          introTitleStage.style.opacity = titleAlpha.toFixed(3);
+          introTitleStage.style.transform = `translate3d(0, ${(-shatterProgress * 36).toFixed(1)}px, 0)`;
+        }
+
+        if (expandedHeroLayer) {
+          const heroAlpha = Math.max(0, Math.min(1, (shatterProgress - 0.25) / 0.65));
+          expandedHeroLayer.style.opacity = heroAlpha.toFixed(3);
+          if (heroAlpha > 0.5) {
+            expandedHeroLayer.classList.remove('pointer-events-none');
+            expandedHeroLayer.classList.add('pointer-events-auto');
+          } else {
+            expandedHeroLayer.classList.add('pointer-events-none');
+            expandedHeroLayer.classList.remove('pointer-events-auto');
           }
         }
 
-        const posAttr = geo.getAttribute('position');
-        const arr = posAttr.array;
-
-        const blastRadius = 0.92;
-        const blastRadiusSq = blastRadius * blastRadius;
-        const easeMix = scrollMorphMix * scrollMorphMix * (3 - 2 * scrollMorphMix);
-
-        for (let i = 0; i < VOXEL_COUNT; i++) {
-          const i3 = i * 3;
-
-          const tx = basePositions[i3] + (morphedPositions[i3] - basePositions[i3]) * easeMix;
-          const ty = basePositions[i3 + 1] + (morphedPositions[i3 + 1] - basePositions[i3 + 1]) * easeMix;
-          const tz = basePositions[i3 + 2] + (morphedPositions[i3 + 2] - basePositions[i3 + 2]) * easeMix;
-
-          let px = arr[i3];
-          let py = arr[i3 + 1];
-          let pz = arr[i3 + 2];
-
-          let vx = velocities[i3];
-          let vy = velocities[i3 + 1];
-          let vz = velocities[i3 + 2];
-
-          if (hasCursorHit) {
-            const dx = px - localCursor.x;
-            const dy = py - localCursor.y;
-            const dz = pz - localCursor.z;
-            const distSq = dx * dx + dy * dy + dz * dz;
-
-            if (distSq < blastRadiusSq && distSq > 0.00001) {
-              const dist = Math.sqrt(distSq);
-              const falloff = Math.pow(1.0 - dist / blastRadius, 1.55);
-              const invDist = 1.0 / dist;
-
-              const outwardImpulse = falloff * 14.0 * dt;
-              const vortexImpulse = falloff * 8.5 * dt;
-
-              vx += (dx * invDist * outwardImpulse) + (-dy * invDist * vortexImpulse);
-              vy += (dy * invDist * outwardImpulse) + (dx * invDist * vortexImpulse);
-              vz += (dz * invDist * outwardImpulse * 0.75) + (falloff * 4.0 * dt);
-            }
-          }
-
-          const springPull = 12.0;
-          vx += (tx - px) * springPull * dt;
-          vy += (ty - py) * springPull * dt;
-          vz += (tz - pz) * springPull * dt;
-
-          const drag = Math.exp(-5.4 * dt);
-          vx *= drag;
-          vy *= drag;
-          vz *= drag;
-
-          px += vx * dt;
-          py += vy * dt;
-          pz += vz * dt;
-
-          arr[i3] = px;
-          arr[i3 + 1] = py;
-          arr[i3 + 2] = pz;
-
-          velocities[i3] = vx;
-          velocities[i3 + 1] = vy;
-          velocities[i3 + 2] = vz;
+        if (globalHeader) {
+          const navAlpha = Math.max(0, Math.min(1, (shatterProgress - 0.15) / 0.6));
+          globalHeader.style.opacity = navAlpha.toFixed(3);
+          globalHeader.style.pointerEvents = navAlpha > 0.4 ? 'auto' : 'none';
         }
 
-        posAttr.needsUpdate = true;
-        composer.render();
-        requestAnimationFrame(animateVoxels);
+        goldPointLight.intensity = 3.6 + Math.sin(elapsed * 2.4) * 0.65;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animateCube);
       }
 
-      animateVoxels();
+      animateCube();
 
       window.addEventListener('resize', () => {
-        const w = heroMount.clientWidth;
-        const h = Math.max(heroMount.clientHeight, 1);
+        const w = voxelMount.clientWidth;
+        const h = Math.max(voxelMount.clientHeight, 1);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        composer.setSize(w, h);
       });
     }
   </script>
@@ -1528,6 +1786,7 @@
       /* Floating Next-Section / Back-to-Top Button */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
+      const heroSec = document.getElementById('hero-section');
       const sections = Array.from(document.querySelectorAll('.page-section'));
 
       function isAtBottom() {
@@ -1552,6 +1811,11 @@
       cycleBtn.addEventListener('click', () => {
         if (isAtBottom()) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const introFinish = heroSec ? heroSec.offsetHeight - window.innerHeight : 900;
+        if (heroSec && window.scrollY < introFinish - 40) {
+          window.scrollTo({ top: introFinish, behavior: 'smooth' });
           return;
         }
         const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
