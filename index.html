@@ -40,13 +40,22 @@
     };
   </script>
   <script src="assets/header.js"></script>
+
   <style>
+    :root {
+      --font-sans: 'Inter', sans-serif;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       background-color: #10233d;
       color: #ffffff;
       overflow-x: hidden;
       zoom: 1.2;
+    }
+
+    body.is-preloading {
+      overflow: hidden;
     }
 
     .font-bebas {
@@ -54,7 +63,12 @@
       letter-spacing: 0.05em;
     }
 
-    /* Active Bottom Line Indicator on Header Nav Buttons */
+    /* 3D Perspective & Dropdown Transitions */
+    .scene-3d {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
     .nav-btn {
       position: relative;
       padding-bottom: 4px;
@@ -76,31 +90,115 @@
       transform: scaleX(1);
     }
 
-    /* Dropdown & Mega-Menu Reveal Animation */
     .dropdown-panel {
+      transform-origin: top center;
       opacity: 0;
-      transform: translateY(-8px);
+      transform: perspective(1000px) rotateX(-12deg) translateY(-10px) translateZ(-20px);
       pointer-events: none;
-      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .dropdown-panel.open {
       opacity: 1;
-      transform: translateY(0);
+      transform: perspective(1000px) rotateX(0deg) translateY(0px) translateZ(0px);
       pointer-events: auto;
     }
 
-    /* Scroll Reveal Animations */
-    .reveal-up {
+    /* 3D Scroll Reveal */
+    .reveal-up,
+    .reveal-3d {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: perspective(1000px) translate3d(0, 26px, -32px) rotateX(5deg);
+      transform-origin: center bottom;
+      backface-visibility: hidden;
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-up.is-visible {
+    .reveal-up.is-visible,
+    .reveal-3d.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
     }
 
-    /* Architectural / Tactical Grid Pattern for Clients & Locations */
+    /* 3D Tilt Cards */
+    .tilt-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .tilt-3d.is-tilting {
+      transition: transform 0.06s linear, box-shadow 0.15s ease;
+    }
+
+    /* 3D Preloader & Holographic Infection Overlay */
+    #holoPreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #132b4d 0%, #0b192c 62%, #060e19 100%);
+      perspective: 1200px;
+      overflow: hidden;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #holoPreloader.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #holoStage3D {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #holoStage3D.infecting {
+      transform: perspective(1200px) rotateX(6deg) rotateY(-4deg) scale(1.12) translateZ(90px);
+    }
+    #holoStage3D.expanding {
+      transform: perspective(1200px) scale(2.8) translateZ(260px);
+    }
+
+    #holoCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #holoShockwave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(240, 195, 99, 0.95) 0%, rgba(239, 196, 100, 0.45) 45%, rgba(11, 25, 44, 0) 75%);
+      box-shadow: 0 0 60px rgba(239, 196, 100, 0.85);
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+    }
+    #holoShockwave.burst {
+      opacity: 1;
+      transform: scale(95);
+    }
+
+    /* Hero 3D Holographic Cyborg Face Container */
+    #cyborgFaceStage {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.14s ease-out;
+    }
+
+    /* Tactical Grid & Cards */
     .bg-tactical-grid {
       background-color: #f8fafc;
       background-image:
@@ -118,7 +216,6 @@
       background-size: 100% 100%, 32px 32px, 32px 32px;
     }
 
-    /* Client Logo Pill Card */
     .client-card {
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
@@ -126,21 +223,17 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .client-card:hover {
-      transform: translateY(-3px);
       border-color: #efc464;
       box-shadow: 0 12px 24px -8px rgba(12, 27, 48, 0.14);
     }
 
-    /* Service Card Hover Lift */
     .service-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
     .service-card:hover {
-      transform: translateY(-6px);
       box-shadow: 0 22px 36px -12px rgba(12, 27, 48, 0.42);
     }
 
-    /* Interactive Map Pins over map.png */
     .map-pin {
       position: absolute;
       transform: translate(-50%, -50%);
@@ -179,46 +272,91 @@
     }
 
     @keyframes pulseRing {
-      0% {
-        transform: scale(0.8);
-        opacity: 0.9;
-      }
-      100% {
-        transform: scale(2.3);
-        opacity: 0;
-      }
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.3); opacity: 0; }
     }
 
-    /* Location Detail Panel Transition */
     .location-fade {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .location-fade.switching {
       opacity: 0.25;
-      transform: translateY(4px);
+      transform: perspective(900px) rotateY(-5deg) translateY(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #holoPreloader,
+      #holoStage3D,
+      #holoShockwave,
+      #cyborgFaceStage,
+      .dropdown-panel,
+      .reveal-up,
+      .reveal-3d,
+      .tilt-3d {
+        transition: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+<body class="is-preloading antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
-       1. FIXED COMPACT HEADER WITH VISUAL MEGA-MENU
+       0. 3D HOLOGRAPHIC HAND-TOUCH & INFECTION PRELOADER OVERLAY
+  ====================================================================== -->
+  <div id="holoPreloader" aria-hidden="true">
+    <div id="holoStage3D">
+      <canvas id="holoCanvas"></canvas>
+      <div id="holoShockwave"></div>
+
+      <!-- Center DSSI Emblem & Loading Status -->
+      <div id="holoHud" class="relative z-10 h-full w-full flex flex-col items-center justify-between py-10 px-6 pointer-events-none select-none">
+        <div class="flex items-center gap-2.5 bg-navy-950/70 border border-gold-450/30 px-4 py-1.5 rounded-full backdrop-blur-sm">
+          <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-6 h-8 object-contain" />
+          <span class="font-bebas text-gold-450 text-lg tracking-widest uppercase">DANAO SECURITY SERVICES INC</span>
+        </div>
+
+        <div class="text-center max-w-md bg-navy-950/65 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-md shadow-2xl">
+          <p id="holoPhaseLabel" class="font-bebas text-gold-450 text-xl tracking-widest uppercase">
+            ESTABLISHING HOLOGRAPHIC LINK
+          </p>
+          <div class="mt-2.5 w-56 sm:w-64 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
+            <div id="holoProgressBar" class="h-full w-0 bg-gradient-to-r from-gold-500 via-gold-400 to-white rounded-full transition-all duration-150"></div>
+          </div>
+          <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300 font-medium">
+            <span id="holoSubLabel">Calibrating tactile nodes...</span>
+            <span id="holoPercent" class="text-gold-450 font-bold">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. GLOBAL HEADER
   ====================================================================== -->
   <div id="global-header"></div>
 
   <!-- =====================================================================
-       2. HERO SECTION (VAULT BACKGROUND, LATEST FROM US CAROUSEL & STATS STRIP)
+       2. HERO SECTION (CURSOR-TRACKING 3D CYBORG HOLOGRAPHIC FACE + SLIDESHOWS)
   ====================================================================== -->
   <section id="hero-section" class="page-section relative">
-    <div class="relative w-full min-h-[520px] sm:min-h-[560px] md:min-h-[600px] flex items-center overflow-hidden bg-navy-900">
+    <div class="relative w-full min-h-[540px] sm:min-h-[580px] md:min-h-[620px] flex items-center overflow-hidden bg-[#0b192c]">
+      <!-- Subtle Tactical Vault & Tech Backdrop -->
       <img
         src="assets/bgvault.jpg"
         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1920&q=85';"
-        alt="High-Security Bank Vault Door"
-        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 contrast-105"
+        alt="High-Security Command & Vault Backdrop"
+        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-40 contrast-110 opacity-45"
       />
-      <!-- Gradient Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0b192c]/95 via-[#10233d]/75 to-[#0b192c]/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0b192c] via-[#0d1f38]/85 to-[#0b192c]"></div>
+
+      <!-- Center / Right 3D Cursor-Tracking Cyborg Holographic Face -->
+      <div class="hidden md:flex items-center justify-center absolute inset-y-0 right-[8%] lg:right-[16%] xl:right-[20%] z-[4] pointer-events-none">
+        <div id="cyborgFaceStage" class="relative w-[340px] h-[380px] lg:w-[400px] lg:h-[430px] flex items-center justify-center">
+          <canvas id="cyborgFaceCanvas" width="420" height="450" class="w-full h-full drop-shadow-[0_0_32px_rgba(239,196,100,0.22)]"></canvas>
+        </div>
+      </div>
 
       <!-- Hero Grid Content -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16">
@@ -235,7 +373,7 @@
               Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
             </p>
 
-            <!-- "What we offer" Mini Slideshow (Links to whatwedo.html & individual services) -->
+            <!-- "What we offer" Mini Slideshow -->
             <div class="mt-8 max-w-[260px]">
               <a href="whatwedo.html" class="inline-block text-gold-450 text-xs font-bold underline underline-offset-4 hover:text-white transition-colors mb-2">
                 What we offer
@@ -243,91 +381,77 @@
 
               <div class="rounded-lg overflow-hidden bg-navy-950 border border-white/15 shadow-xl">
                 <div id="offerSlidesContainer" class="relative h-24 overflow-hidden">
-
-                  <!-- 1. Armed & Unarmed Security -->
                   <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                     <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
                   </a>
 
-                  <!-- 2. Vehicle Patrol -->
                   <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
                   </a>
 
-                  <!-- 3. Emergency Response -->
                   <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
                   </a>
 
-                  <!-- 4. Executive Protection -->
                   <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
                   </a>
 
-                  <!-- 5. Corporate Facility Security -->
                   <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
                   </a>
 
-                  <!-- 6. Industrial Security -->
                   <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
                   </a>
 
-                  <!-- 7. Guard Force Management -->
                   <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
                   </a>
 
-                  <!-- 8. Travel Security -->
                   <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
                   </a>
 
-                  <!-- 9. Search and Rescue -->
                   <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
                   </a>
 
-                  <!-- 10. Off-Site Security Supervision & Monitoring -->
                   <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
                   </a>
 
-                  <!-- 11. Command Center Operation -->
                   <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
                   </a>
 
-                  <!-- 12. Security Inspection / Auditing -->
                   <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
                     <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                     <span class="absolute bottom-1.5 left-2.5 right-2.5 text-[11px] font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
                   </a>
-
                 </div>
 
                 <div class="py-1.5 px-2 flex items-center justify-center flex-wrap gap-1 bg-navy-950 border-t border-white/10" id="offerDots">
@@ -355,27 +479,19 @@
                 <span class="text-white font-bold text-sm tracking-wide ml-auto">Latest From Us</span>
               </div>
 
-              <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950 border border-white/15">
+              <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/90 border border-white/15 backdrop-blur-sm">
                 <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
-
-                  <!-- Slide 1 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                     <div id="yt-player-0" class="w-full h-full"></div>
                   </div>
-
-                  <!-- Slide 2 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
                     <div id="yt-player-1" class="w-full h-full"></div>
                   </div>
-
-                  <!-- Slide 3 -->
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
                     <div id="yt-player-2" class="w-full h-full"></div>
                   </div>
-
                 </div>
 
-                <!-- Carousel Controls Bar -->
                 <div class="bg-navy-950 py-2 px-4 flex items-center justify-center gap-3 border-t border-white/10">
                   <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
                   <div class="flex items-center gap-1.5" id="heroDots">
@@ -393,7 +509,7 @@
       </div>
     </div>
 
-    <!-- Bottom 3-Column Metrics Bar with Animated Counters -->
+    <!-- Bottom 3-Column Metrics Bar -->
     <div class="bg-navy-850 border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
       <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/20 text-center">
         <div class="py-1 px-2 sm:px-4 reveal-up">
@@ -423,9 +539,7 @@
   ====================================================================== -->
   <main class="bg-tactical-grid text-slate-800">
 
-    <!-- ===================================================================
-         SECTION A: CLIENTS (ARCHITECTURAL GRID + SOLID WHITE LOGO CARDS)
-    ==================================================================== -->
+    <!-- SECTION A: CLIENTS -->
     <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
@@ -434,101 +548,76 @@
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
       </div>
 
-      <!-- 4x4 Client Logo Grid -->
-      <div class="mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
-
-        <!-- Row 1 -->
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
+      <div class="scene-3d mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Stronghold Steel</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Northstar World Steel</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-pagss.png" alt="PAGSS" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">PAGSS</span>
         </div>
-
-        <!-- Row 2 -->
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Mactan Cebu Airport</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Diamond Bay Tower</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Sur Beach Resort Boracay</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Lime Hotel Boracay</span>
         </div>
-
-        <!-- Row 3 -->
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">SN Aboitiz Power Group</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Global-Estate Resorts</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Point Digital Finance</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">El Pueblo Condominium</span>
         </div>
-
-        <!-- Row 4 -->
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">MN Electro Industrial</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Monte Cielo</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Arden Botanical Estate</span>
         </div>
-
-        <div class="client-card h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Tierra Bella Subdivision</span>
         </div>
-
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION B: OUR SERVICES (DEEP-LINKED READ MORE & OTHER SERVICES)
-    ==================================================================== -->
+    <!-- SECTION B: OUR SERVICES -->
     <section id="services-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
-      <!-- Header -->
       <div class="max-w-2xl reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
           OUR SERVICES
@@ -539,26 +628,16 @@
         </p>
       </div>
 
-      <!-- 4 Service Cards Grid -->
-      <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- Card 1: Armed & Unarmed Security -->
-        <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up">
+      <div class="scene-3d mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/securitycard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';"
-              alt="Armed & Unarmed Security"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
@@ -573,35 +652,23 @@
                 <li>Security Operations Center</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=armed-unarmed#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
+              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
                 Read More
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Card 2: Vehicle Patrol -->
-        <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 80ms;">
+        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 80ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/patrolcarcard.jpeg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';"
-              alt="Vehicle Patrol"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
@@ -616,35 +683,23 @@
                 <li>Perimeter &amp; Hazard Checks</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=vehicle-patrol#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
+              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
                 Read More
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Emergency Response -->
-        <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 160ms;">
+        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 160ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/emergencyresponsecard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';"
-              alt="Emergency Response"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
@@ -659,35 +714,23 @@
                 <li>Post-Incident Reporting</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=emergency-response#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
+              <a href="whatwedo.html?service=emergency-response#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
                 Read More
               </a>
             </div>
           </div>
         </article>
 
-        <!-- Card 4: Executive Protection -->
-        <article class="service-card relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 240ms;">
+        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 240ms;">
           <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
-
           <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img
-              src="assets/execprotectioncard.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';"
-              alt="Executive Protection"
-              class="w-full h-full object-cover object-center"
-            />
+            <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center" />
           </div>
-
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
@@ -702,34 +745,23 @@
                 <li>Discreet Residential Security</li>
               </ul>
             </div>
-
             <div class="mt-6 pt-2 text-center">
-              <a
-                href="whatwedo.html?service=executive-protection#services-provided"
-                class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors"
-              >
+              <a href="whatwedo.html?service=executive-protection#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
                 Read More
               </a>
             </div>
           </div>
         </article>
-
       </div>
 
-      <!-- Redirects to Services Provided section on What We Do page -->
       <div class="mt-10 text-center reveal-up">
-        <a
-          href="whatwedo.html#services-provided"
-          class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors"
-        >
+        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors">
           <span>Other Services</span>
         </a>
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION C: LOCATIONS (MAP.PNG COVERAGE MAP + UNIFIED DETAIL CARD)
-    ==================================================================== -->
+    <!-- SECTION C: LOCATIONS -->
     <section id="locations-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="reveal-up">
         <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
@@ -742,8 +774,6 @@
       </div>
 
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Left Card: Map Image + Interactive Pins + Quick-Select Pills -->
         <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 flex flex-col justify-between reveal-up">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
@@ -755,119 +785,51 @@
             </span>
           </div>
 
-          <!-- Map Image Container with Clickable Region Pins -->
           <div class="my-4 flex items-center justify-center">
             <div class="relative w-full max-w-[290px] rounded-xl overflow-hidden bg-navy-950/70 border border-white/10 shadow-inner">
-              <img
-                src="assets/map.png"
-                onerror="this.onerror=null;this.style.opacity='0.25';"
-                alt="Map of Danao Security Operational Regions across the Philippines"
-                class="w-full h-auto max-h-[340px] object-contain mx-auto select-none block"
-              />
-
-              <!-- Pin: South Luzon -->
-              <button
-                type="button"
-                data-location="south-luzon"
-                aria-label="South Luzon"
-                title="South Luzon"
-                style="top: 35%; left: 42%;"
-                class="map-pin"
-              >
+              <img src="assets/map.png" onerror="this.onerror=null;this.style.opacity='0.25';" alt="Map of Danao Security Operational Regions across the Philippines" class="w-full h-auto max-h-[340px] object-contain mx-auto select-none block" />
+              <button type="button" data-location="south-luzon" aria-label="South Luzon" title="South Luzon" style="top: 35%; left: 42%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Bicol Region -->
-              <button
-                type="button"
-                data-location="bicol"
-                aria-label="Bicol Region"
-                title="Bicol Region"
-                style="top: 41%; left: 60%;"
-                class="map-pin"
-              >
+              <button type="button" data-location="bicol" aria-label="Bicol Region" title="Bicol Region" style="top: 41%; left: 60%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Boracay -->
-              <button
-                type="button"
-                data-location="boracay"
-                aria-label="Boracay"
-                title="Boracay"
-                style="top: 51%; left: 49%;"
-                class="map-pin active"
-              >
+              <button type="button" data-location="boracay" aria-label="Boracay" title="Boracay" style="top: 51%; left: 49%;" class="map-pin active">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
-
-              <!-- Pin: Cebu -->
-              <button
-                type="button"
-                data-location="cebu"
-                aria-label="Cebu"
-                title="Cebu"
-                style="top: 61%; left: 63%;"
-                class="map-pin"
-              >
+              <button type="button" data-location="cebu" aria-label="Cebu" title="Cebu" style="top: 61%; left: 63%;" class="map-pin">
                 <span class="pin-ring"></span>
                 <span class="pin-dot block"></span>
               </button>
             </div>
           </div>
 
-          <!-- Quick-Select Location Pill Buttons -->
           <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 pt-2">
-            <button
-              type="button"
-              data-loc-btn="south-luzon"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
+            <button type="button" data-loc-btn="south-luzon" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
               South Luzon
             </button>
-            <button
-              type="button"
-              data-loc-btn="boracay"
-              class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center"
-            >
+            <button type="button" data-loc-btn="boracay" class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center">
               Boracay
             </button>
-            <button
-              type="button"
-              data-loc-btn="cebu"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
+            <button type="button" data-loc-btn="cebu" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
               Cebu
             </button>
-            <button
-              type="button"
-              data-loc-btn="bicol"
-              class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center"
-            >
+            <button type="button" data-loc-btn="bicol" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
               Bicol Region
             </button>
           </div>
         </div>
 
-        <!-- Right Card: Unified Dark Navy Location Detail Card -->
-        <div id="locationDetailCard" class="lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
-            <!-- Top Landscape Photo -->
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
-              <img
-                id="locImage"
-                src="assets/loc-boracay.jpg"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';"
-                alt="Boracay Deployment Area"
-                class="w-full h-full object-cover object-center transition-transform duration-500"
-              />
+              <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
               <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent"></div>
             </div>
 
-            <!-- Middle Title & Operational Description -->
             <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
               <div>
                 <h3 id="locTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase">
@@ -879,7 +841,6 @@
                 </p>
               </div>
 
-              <!-- Bottom Micro-Proof Strip -->
               <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
                   <span class="block text-slate-400 uppercase tracking-wider text-[10px] font-semibold">Key Sectors</span>
@@ -893,16 +854,12 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION D: ABOUT US
-    ==================================================================== -->
+    <!-- SECTION D: ABOUT US -->
     <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
       <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm reveal-up">
-        <!-- Header Row -->
         <div class="pb-5 border-b border-slate-200">
           <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
@@ -910,13 +867,11 @@
           <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
         </div>
 
-        <!-- Company Narrative -->
         <div class="mt-6 space-y-4">
           <p class="text-xs sm:text-sm md:text-[15px] text-slate-700 leading-relaxed font-normal">
             Registered with the SEC on September 12, 2024 (<strong class="text-navy-900 font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-navy-900 font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
           </p>
 
-          <!-- Core Values Pill Strip -->
           <div class="pt-3 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
             <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
@@ -932,27 +887,20 @@
   </main>
 
   <!-- =====================================================================
-       4. FOOTER (DEEP NAVY WITH LOGO, CONTACTS, LEGAL)
+       4. FOOTER
   ====================================================================== -->
   <footer id="footer-section" class="page-section bg-navy-900 border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-
-        <!-- Left: Emblem + Brand Title -->
         <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
-            <img
-              src="assets/logodssi1.png"
-              alt="Danao Security Services Inc Logo"
-              class="w-16 h-20 sm:w-20 sm:h-24 object-contain"
-            />
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
             </span>
           </div>
         </div>
 
-        <!-- Middle: CONTACTS -->
         <div class="md:col-span-3 text-center">
           <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
             CONTACTS
@@ -979,7 +927,6 @@
           </ul>
         </div>
 
-        <!-- Right: LEGAL -->
         <div class="md:col-span-3 text-center">
           <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
             LEGAL
@@ -997,33 +944,582 @@
             </li>
           </ul>
         </div>
-
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       5. FLOATING ARROW CIRCLE BUTTON (NEXT SECTION / BACK TO TOP)
+       5. FLOATING ARROW CIRCLE BUTTON
   ====================================================================== -->
-  <button
-    id="sectionCycleBtn"
-    type="button"
-    aria-label="Scroll to next section"
-    title="Next Section"
-    class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer"
-  >
+  <button id="sectionCycleBtn" type="button" aria-label="Scroll to next section" title="Next Section" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer">
     <svg id="cycleArrowIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
     </svg>
   </button>
 
   <!-- =====================================================================
-       6. JAVASCRIPT INTERACTIVITY & SCROLL ANIMATIONS
+       6. JAVASCRIPT: 3D HAND INFECTION PRELOADER + CURSOR CYBORG FACE + PAGE UI
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const pointer = { nx: 0, ny: 0 };
+      window.addEventListener('pointermove', (e) => {
+        pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      }, { passive: true });
+
       /* -------------------------------------------------------------------
-         1. "What we offer" Mini Slideshow
+         1. 3D Preloader: Human Hand + Holographic Hand Touch & "Infection"
+      -------------------------------------------------------------------- */
+      const preloader = document.getElementById('holoPreloader');
+      const stage3D = document.getElementById('holoStage3D');
+      const holoCanvas = document.getElementById('holoCanvas');
+      const shockwave = document.getElementById('holoShockwave');
+      const progressBar = document.getElementById('holoProgressBar');
+      const percentText = document.getElementById('holoPercent');
+      const phaseLabel = document.getElementById('holoPhaseLabel');
+      const subLabel = document.getElementById('holoSubLabel');
+
+      let loadProgress = 0;
+      let pageLoaded = false;
+      let transitionStarted = false;
+      let touchTime = null;
+      let holoAnimId = null;
+
+      function resizeHoloCanvas() {
+        if (!holoCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        holoCanvas.width = window.innerWidth * dpr;
+        holoCanvas.height = window.innerHeight * dpr;
+      }
+      resizeHoloCanvas();
+      window.addEventListener('resize', resizeHoloCanvas);
+
+      window.addEventListener('load', () => {
+        pageLoaded = true;
+      });
+
+      // Fallback safety timer in case load fires immediately or slowly
+      setTimeout(() => { pageLoaded = true; }, 1600);
+
+      // Build articulated 3D hand rig (palm + 5 fingers with phalanges)
+      function createHandModel(side) {
+        // side: -1 = left holographic hand reaching right, +1 = right human hand reaching left
+        const palm = [
+          { x: side * 0.25, y: 0.14, z: 0 },
+          { x: side * 0.46, y: 0.10, z: 0.04 },
+          { x: side * 0.44, y: -0.14, z: -0.02 },
+          { x: side * 0.22, y: -0.16, z: -0.05 },
+        ];
+
+        const fingers = [
+          // Index finger (reaches toward center tip)
+          {
+            base: { x: side * 0.45, y: -0.11, z: -0.02 },
+            segs: [
+              { dx: -side * 0.16, dy: 0.02, dz: 0.02 },
+              { dx: -side * 0.14, dy: 0.02, dz: 0.01 },
+              { dx: -side * 0.11, dy: 0.01, dz: 0.00 },
+            ],
+            spread: -0.05
+          },
+          // Middle finger
+          {
+            base: { x: side * 0.46, y: -0.03, z: 0.0 },
+            segs: [
+              { dx: -side * 0.15, dy: 0.02, dz: 0.02 },
+              { dx: -side * 0.13, dy: 0.02, dz: 0.01 },
+              { dx: -side * 0.09, dy: 0.01, dz: 0.00 },
+            ],
+            spread: 0.0
+          },
+          // Ring finger
+          {
+            base: { x: side * 0.45, y: 0.05, z: 0.02 },
+            segs: [
+              { dx: -side * 0.13, dy: 0.03, dz: 0.02 },
+              { dx: -side * 0.11, dy: 0.02, dz: 0.01 },
+              { dx: -side * 0.07, dy: 0.01, dz: 0.00 },
+            ],
+            spread: 0.05
+          },
+          // Pinky
+          {
+            base: { x: side * 0.42, y: 0.12, z: 0.03 },
+            segs: [
+              { dx: -side * 0.10, dy: 0.03, dz: 0.01 },
+              { dx: -side * 0.08, dy: 0.02, dz: 0.01 },
+              { dx: -side * 0.05, dy: 0.01, dz: 0.00 },
+            ],
+            spread: 0.10
+          },
+          // Thumb
+          {
+            base: { x: side * 0.36, y: 0.13, z: 0.08 },
+            segs: [
+              { dx: -side * 0.11, dy: 0.09, dz: 0.05 },
+              { dx: -side * 0.09, dy: 0.07, dz: 0.03 },
+            ],
+            spread: 0.14
+          }
+        ];
+
+        return { side, palm, fingers };
+      }
+
+      const holoHand = createHandModel(-1);
+      const humanHand = createHandModel(1);
+
+      function project3D(pt, rotX, rotY, scale, cx, cy) {
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.z * cosY + pt.x * sinY;
+
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const y2 = pt.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + pt.y * sinX;
+
+        const fov = 1.65;
+        const factor = fov / Math.max(fov + z2, 0.35);
+        return {
+          x: cx + x1 * scale * factor,
+          y: cy + y2 * scale * factor,
+          z: z2,
+          factor
+        };
+      }
+
+      function draw3DHand(ctx, hand, reachT, infectionLevel, time, cx, cy, scale, rotX, rotY) {
+        // reachT: 0 (apart, almost touching) -> 1 (fingertips meet in center)
+        // infectionLevel: 0 (humanHand is organic warm skin) -> 1 (fully converted into golden/cyan holographic mesh)
+        const isHoloBase = hand.side === -1;
+        const holoMix = isHoloBase ? 1 : infectionLevel;
+
+        const gapOffset = (1 - reachT) * 0.17;
+        const shiftX = hand.side * gapOffset;
+        const breathY = Math.sin(time * 2.2 + (isHoloBase ? 0 : 1.4)) * 0.015;
+
+        const palmPts = hand.palm.map((p) =>
+          project3D({ x: p.x + shiftX, y: p.y + breathY, z: p.z }, rotX, rotY, scale, cx, cy)
+        );
+
+        // Draw Palm
+        ctx.save();
+        ctx.beginPath();
+        palmPts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.closePath();
+
+        if (holoMix < 0.5) {
+          const skinGrad = ctx.createLinearGradient(palmPts[0].x, palmPts[0].y, palmPts[2].x, palmPts[2].y);
+          skinGrad.addColorStop(0, 'rgba(214, 152, 122, 0.88)');
+          skinGrad.addColorStop(1, 'rgba(138, 82, 62, 0.92)');
+          ctx.fillStyle = skinGrad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 210, 185, 0.45)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = `rgba(239, 196, 100, ${0.12 + holoMix * 0.14})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(240, 195, 99, ${0.55 + holoMix * 0.35})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // Draw Fingers & Joints
+        hand.fingers.forEach((f, fIdx) => {
+          const curlWave = Math.sin(time * 2.6 + fIdx * 0.6) * 0.012;
+          let curr = {
+            x: f.base.x + shiftX,
+            y: f.base.y + breathY,
+            z: f.base.z
+          };
+          const chain = [project3D(curr, rotX, rotY, scale, cx, cy)];
+
+          f.segs.forEach((seg, sIdx) => {
+            const reachBoost = reachT * 0.035;
+            curr = {
+              x: curr.x + seg.dx + (hand.side === -1 ? reachBoost : -reachBoost),
+              y: curr.y + seg.dy + curlWave * (sIdx + 1),
+              z: curr.z + seg.dz + Math.cos(time * 2 + fIdx) * 0.008
+            };
+            chain.push(project3D(curr, rotX, rotY, scale, cx, cy));
+          });
+
+          // Infection wave front along finger segments (from tip back to base when infecting)
+          const segCount = chain.length - 1;
+          for (let i = 0; i < segCount; i++) {
+            const a = chain[i];
+            const b = chain[i + 1];
+            const thickness = Math.max(3, (14 - i * 2.6) * ((a.factor + b.factor) * 0.5) * (scale / 520));
+
+            // Determine if this segment is infected
+            const segProgressFromTip = (segCount - i) / segCount;
+            const segHolo = isHoloBase ? 1 : (infectionLevel > segProgressFromTip * 0.85 ? 1 : infectionLevel * 0.35);
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.lineCap = 'round';
+
+            if (segHolo < 0.5) {
+              ctx.lineWidth = thickness;
+              ctx.strokeStyle = 'rgba(205, 142, 112, 0.9)';
+              ctx.stroke();
+
+              // Subtle specular highlight
+              ctx.lineWidth = Math.max(1, thickness * 0.3);
+              ctx.strokeStyle = 'rgba(255, 224, 200, 0.35)';
+              ctx.stroke();
+            } else {
+              // Holographic wireframe + glowing energy core
+              ctx.lineWidth = Math.max(2, thickness * 0.72);
+              ctx.strokeStyle = 'rgba(240, 195, 99, 0.22)';
+              ctx.stroke();
+
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = 'rgba(240, 195, 99, 0.92)';
+              ctx.stroke();
+
+              // Holographic scan rings around segment
+              const midX = (a.x + b.x) * 0.5;
+              const midY = (a.y + b.y) * 0.5;
+              ctx.beginPath();
+              ctx.arc(midX, midY, thickness * 0.55, 0, Math.PI * 2);
+              ctx.strokeStyle = 'rgba(255, 240, 190, 0.45)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+
+            // Joint node
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, segHolo >= 0.5 ? 3.2 : 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = segHolo >= 0.5 ? '#f0c363' : 'rgba(245, 196, 168, 0.8)';
+            ctx.fill();
+          }
+        });
+
+        ctx.restore();
+      }
+
+      function renderHoloScene(now) {
+        if (!holoCanvas || !preloader) return;
+        const ctx = holoCanvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = holoCanvas.width / dpr;
+        const h = holoCanvas.height / dpr;
+        const t = now * 0.001;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        // Sleek 3D perspective floor grid
+        ctx.strokeStyle = 'rgba(239, 196, 100, 0.08)';
+        ctx.lineWidth = 1;
+        const horizonY = h * 0.52;
+        for (let i = -10; i <= 10; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + i * 48, horizonY);
+          ctx.lineTo(w * 0.5 + i * 155 + pointer.nx * 35, h);
+          ctx.stroke();
+        }
+        for (let r = 1; r <= 7; r++) {
+          const py = horizonY + Math.pow(r / 7, 1.55) * (h - horizonY);
+          ctx.beginPath();
+          ctx.moveTo(0, py);
+          ctx.lineTo(w, py);
+          ctx.stroke();
+        }
+
+        // Advance loading progress smoothly until loaded
+        if (!transitionStarted) {
+          const target = pageLoaded ? 100 : 88;
+          loadProgress += (target - loadProgress) * 0.045;
+          if (pageLoaded && loadProgress > 98.5) {
+            loadProgress = 100;
+          }
+        }
+
+        const pct = Math.min(100, Math.round(loadProgress));
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (percentText) percentText.textContent = `${pct}%`;
+
+        // Hands approach from almost touching (reachT ~ 0.65) to touching (reachT = 1.0)
+        let reachT = Math.min(1, 0.58 + (pct / 100) * 0.42);
+        let infectionLevel = 0;
+
+        if (pct >= 100 && !transitionStarted) {
+          transitionStarted = true;
+          touchTime = t;
+          if (phaseLabel) phaseLabel.textContent = 'CONTACT ESTABLISHED • HOLOGRAPHIC SYNC';
+          if (subLabel) subLabel.textContent = 'Propagating holographic matrix...';
+        }
+
+        if (transitionStarted && touchTime !== null) {
+          const elapsed = t - touchTime;
+          reachT = 1;
+          infectionLevel = Math.min(1, elapsed / 0.75);
+
+          if (elapsed > 0.35 && stage3D) {
+            stage3D.classList.add('infecting');
+          }
+          if (elapsed > 0.72 && stage3D && shockwave) {
+            if (phaseLabel) phaseLabel.textContent = 'ENTERING DANAO SECURITY';
+            if (subLabel) subLabel.textContent = 'Full-spectrum transition active';
+            stage3D.classList.add('expanding');
+            shockwave.classList.add('burst');
+          }
+          if (elapsed > 1.25 && preloader) {
+            preloader.classList.add('done');
+            document.body.classList.remove('is-preloading');
+            setTimeout(() => {
+              if (preloader && preloader.parentNode) {
+                preloader.remove();
+              }
+            }, 600);
+            cancelAnimationFrame(holoAnimId);
+            ctx.restore();
+            return;
+          }
+        }
+
+        const scale = Math.min(w, h) * 0.82;
+        const rotY = pointer.nx * 0.24 + Math.sin(t * 0.8) * 0.05;
+        const rotX = -pointer.ny * 0.16 + Math.cos(t * 0.7) * 0.03;
+
+        // Draw holographic hand (left) and human hand being infected (right)
+        draw3DHand(ctx, holoHand, reachT, 1, t, w * 0.5, h * 0.5, scale, rotX, rotY);
+        draw3DHand(ctx, humanHand, reachT, infectionLevel, t, w * 0.5, h * 0.5, scale, rotX, rotY);
+
+        // Glowing contact spark / energy bridge when nearly touching or touching
+        const sparkAlpha = reachT > 0.85 ? Math.min(1, (reachT - 0.85) / 0.15) : 0.35;
+        const sparkRadius = (10 + Math.sin(t * 14) * 4) * (1 + infectionLevel * 3.2);
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 1, w * 0.5, h * 0.5, sparkRadius * 2.5);
+        grad.addColorStop(0, `rgba(255, 248, 220, ${sparkAlpha})`);
+        grad.addColorStop(0.45, `rgba(239, 196, 100, ${sparkAlpha * 0.65})`);
+        grad.addColorStop(1, 'rgba(239, 196, 100, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, sparkRadius * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+        holoAnimId = requestAnimationFrame(renderHoloScene);
+      }
+
+      holoAnimId = requestAnimationFrame(renderHoloScene);
+
+      /* -------------------------------------------------------------------
+         2. Hero Cursor-Tracking 3D Cyborg Holographic Face
+      -------------------------------------------------------------------- */
+      const cyborgStage = document.getElementById('cyborgFaceStage');
+      const cyborgCanvas = document.getElementById('cyborgFaceCanvas');
+      const cyborgCtx = cyborgCanvas ? cyborgCanvas.getContext('2d') : null;
+
+      let smoothLookX = 0;
+      let smoothLookY = 0;
+
+      function drawCyborgFace(now) {
+        if (!cyborgCtx || !cyborgCanvas) return;
+        const t = now * 0.001;
+        const w = cyborgCanvas.width;
+        const h = cyborgCanvas.height;
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+
+        // Smooth cursor tracking
+        smoothLookX += (pointer.nx - smoothLookX) * 0.08;
+        smoothLookY += (pointer.ny - smoothLookY) * 0.08;
+
+        if (cyborgStage) {
+          const rotY = smoothLookX * 18;
+          const rotX = -smoothLookY * 14;
+          cyborgStage.style.transform =
+            `perspective(900px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) translate3d(${(smoothLookX * 12).toFixed(1)}px, ${(smoothLookY * 8).toFixed(1)}px, 0)`;
+        }
+
+        cyborgCtx.clearRect(0, 0, w, h);
+
+        // Holographic orbital rings behind head
+        cyborgCtx.save();
+        cyborgCtx.translate(cx, cy - 15);
+        for (let r = 0; r < 2; r++) {
+          cyborgCtx.save();
+          cyborgCtx.rotate(t * (r === 0 ? 0.35 : -0.25) + smoothLookX * 0.25);
+          cyborgCtx.strokeStyle = r === 0 ? 'rgba(239, 196, 100, 0.22)' : 'rgba(125, 211, 252, 0.14)';
+          cyborgCtx.lineWidth = 1.2;
+          cyborgCtx.setLineDash([10, 8]);
+          cyborgCtx.beginPath();
+          cyborgCtx.ellipse(0, 0, 152 + r * 22, 178 + r * 18, 0, 0, Math.PI * 2);
+          cyborgCtx.stroke();
+          cyborgCtx.restore();
+        }
+        cyborgCtx.restore();
+
+        const ox = smoothLookX * 26;
+        const oy = smoothLookY * 18;
+
+        // Neck & Collar Tech Base
+        cyborgCtx.save();
+        const neckGrad = cyborgCtx.createLinearGradient(cx + ox * 0.6, cy + 75, cx + ox * 0.6, cy + 175);
+        neckGrad.addColorStop(0, 'rgba(239, 196, 100, 0.34)');
+        neckGrad.addColorStop(1, 'rgba(11, 25, 44, 0.05)');
+        cyborgCtx.fillStyle = neckGrad;
+        cyborgCtx.beginPath();
+        cyborgCtx.moveTo(cx - 46 + ox * 0.6, cy + 80);
+        cyborgCtx.lineTo(cx + 46 + ox * 0.6, cy + 80);
+        cyborgCtx.lineTo(cx + 95 + ox * 0.4, cy + 185);
+        cyborgCtx.lineTo(cx - 95 + ox * 0.4, cy + 185);
+        cyborgCtx.closePath();
+        cyborgCtx.fill();
+        cyborgCtx.strokeStyle = 'rgba(239, 196, 100, 0.45)';
+        cyborgCtx.lineWidth = 1.2;
+        cyborgCtx.stroke();
+
+        // Cranium / Head Shell (Holographic wireframe + cybernetic plates)
+        const headX = cx + ox;
+        const headY = cy - 22 + oy;
+
+        const headGrad = cyborgCtx.createRadialGradient(
+          headX - smoothLookX * 25,
+          headY - smoothLookY * 25,
+          20,
+          headX,
+          headY,
+          135
+        );
+        headGrad.addColorStop(0, 'rgba(240, 195, 99, 0.22)');
+        headGrad.addColorStop(0.65, 'rgba(21, 46, 79, 0.42)');
+        headGrad.addColorStop(1, 'rgba(11, 25, 44, 0.85)');
+
+        cyborgCtx.beginPath();
+        cyborgCtx.ellipse(headX, headY, 86, 112, smoothLookX * 0.06, 0, Math.PI * 2);
+        cyborgCtx.fillStyle = headGrad;
+        cyborgCtx.fill();
+        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.75)';
+        cyborgCtx.lineWidth = 1.8;
+        cyborgCtx.stroke();
+
+        // Cybernetic facial wireframe meridians & parallels (shift with cursor for 3D parallax)
+        cyborgCtx.strokeStyle = 'rgba(239, 196, 100, 0.24)';
+        cyborgCtx.lineWidth = 1;
+        for (let m = -2; m <= 2; m++) {
+          cyborgCtx.beginPath();
+          cyborgCtx.ellipse(headX + m * 14 + smoothLookX * 8, headY, Math.max(6, 86 - Math.abs(m) * 24), 112, 0, 0, Math.PI * 2);
+          cyborgCtx.stroke();
+        }
+        for (let p = -2; p <= 2; p++) {
+          const py = headY + p * 34;
+          const halfW = Math.sqrt(Math.max(0, 1 - Math.pow(p / 3.2, 2))) * 84;
+          cyborgCtx.beginPath();
+          cyborgCtx.moveTo(headX - halfW, py);
+          cyborgCtx.quadraticCurveTo(headX + smoothLookX * 12, py + 8, headX + halfW, py);
+          cyborgCtx.stroke();
+        }
+
+        // Cybernetic Temple Plate on Right Side
+        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.65)';
+        cyborgCtx.lineWidth = 1.4;
+        cyborgCtx.beginPath();
+        cyborgCtx.moveTo(headX + 42 + smoothLookX * 10, headY - 48);
+        cyborgCtx.lineTo(headX + 76 + smoothLookX * 12, headY - 24);
+        cyborgCtx.lineTo(headX + 74 + smoothLookX * 12, headY + 24);
+        cyborgCtx.lineTo(headX + 44 + smoothLookX * 10, headY + 46);
+        cyborgCtx.stroke();
+
+        // Eyes that track the cursor smoothly
+        const eyeY = headY - 8 + smoothLookY * 6;
+        const leftEyeX = headX - 31 + smoothLookX * 10;
+        const rightEyeX = headX + 31 + smoothLookX * 10;
+        const pupilShiftX = smoothLookX * 6.5;
+        const pupilShiftY = smoothLookY * 4.5;
+
+        [leftEyeX, rightEyeX].forEach((ex, idx) => {
+          // Eye socket / visor frame
+          cyborgCtx.strokeStyle = idx === 1 ? '#f0c363' : 'rgba(255, 255, 255, 0.75)';
+          cyborgCtx.lineWidth = 1.6;
+          cyborgCtx.beginPath();
+          cyborgCtx.ellipse(ex, eyeY, 15, 8.5, 0, 0, Math.PI * 2);
+          cyborgCtx.stroke();
+
+          // Glowing iris / optical lens
+          const px = ex + pupilShiftX;
+          const py = eyeY + pupilShiftY;
+          cyborgCtx.fillStyle = idx === 1 ? '#f0c363' : '#7dd3fc';
+          cyborgCtx.beginPath();
+          cyborgCtx.arc(px, py, 4.5, 0, Math.PI * 2);
+          cyborgCtx.fill();
+
+          cyborgCtx.fillStyle = '#ffffff';
+          cyborgCtx.beginPath();
+          cyborgCtx.arc(px - 1.2, py - 1.2, 1.6, 0, Math.PI * 2);
+          cyborgCtx.fill();
+        });
+
+        // Subtle Nose Ridge & Jawline Accent
+        const noseX = headX + smoothLookX * 14;
+        const noseY = headY + 12 + smoothLookY * 7;
+        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.55)';
+        cyborgCtx.lineWidth = 1.4;
+        cyborgCtx.beginPath();
+        cyborgCtx.moveTo(noseX, noseY - 12);
+        cyborgCtx.lineTo(noseX + smoothLookX * 4, noseY + 14);
+        cyborgCtx.lineTo(noseX + 7, noseY + 18);
+        cyborgCtx.stroke();
+
+        // Mouth / Tactical Comms Line
+        const mouthX = headX + smoothLookX * 11;
+        const mouthY = headY + 52 + smoothLookY * 8;
+        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.65)';
+        cyborgCtx.lineWidth = 1.6;
+        cyborgCtx.beginPath();
+        cyborgCtx.moveTo(mouthX - 22, mouthY);
+        cyborgCtx.quadraticCurveTo(mouthX, mouthY + 5, mouthX + 22, mouthY);
+        cyborgCtx.stroke();
+
+        // Animated Holographic Scanline sweeping down the face
+        const scanY = headY - 110 + ((t * 68) % 220);
+        const scanGrad = cyborgCtx.createLinearGradient(headX, scanY - 10, headX, scanY + 10);
+        scanGrad.addColorStop(0, 'rgba(240, 195, 99, 0)');
+        scanGrad.addColorStop(0.5, 'rgba(240, 195, 99, 0.45)');
+        scanGrad.addColorStop(1, 'rgba(240, 195, 99, 0)');
+        cyborgCtx.fillStyle = scanGrad;
+        cyborgCtx.fillRect(headX - 95, scanY - 8, 190, 16);
+
+        cyborgCtx.restore();
+        requestAnimationFrame(drawCyborgFace);
+      }
+
+      requestAnimationFrame(drawCyborgFace);
+
+      /* -------------------------------------------------------------------
+         3. 3D Tilt on Service & Client Cards
+      -------------------------------------------------------------------- */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.tilt-3d').forEach((card) => {
+          const maxTilt = card.classList.contains('client-card') ? 6 : 8;
+          card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rotateY = (x - 0.5) * (maxTilt * 2);
+            const rotateX = (0.5 - y) * (maxTilt * 2);
+            card.style.transform =
+              `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -4px, 12px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         4. "What we offer" Mini Slideshow
       -------------------------------------------------------------------- */
       const offerSlides = document.querySelectorAll('.offer-slide');
       const offerDots = document.querySelectorAll('.offer-dot');
@@ -1053,7 +1549,6 @@
       }
 
       let offerTimer = setInterval(() => showOfferSlide(offerIndex + 1), 3500);
-
       offerDots.forEach((dot) => {
         dot.addEventListener('click', () => {
           showOfferSlide(parseInt(dot.getAttribute('data-offer-idx'), 10));
@@ -1063,7 +1558,7 @@
       });
 
       /* -------------------------------------------------------------------
-         2. Hero "Latest From Us" Carousel (3 Autoplaying YouTube Videos)
+         5. Hero "Latest From Us" Carousel
       -------------------------------------------------------------------- */
       const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
       const heroSlides = document.querySelectorAll('.hero-slide');
@@ -1078,18 +1573,14 @@
         const player = players[index];
         if (player && typeof player.playVideo === 'function') {
           player.mute();
-          if (restart && typeof player.seekTo === 'function') {
-            player.seekTo(0, true);
-          }
+          if (restart && typeof player.seekTo === 'function') player.seekTo(0, true);
           player.playVideo();
         }
       }
 
       function pausePlayerAt(index) {
         const player = players[index];
-        if (player && typeof player.pauseVideo === 'function') {
-          player.pauseVideo();
-        }
+        if (player && typeof player.pauseVideo === 'function') player.pauseVideo();
       }
 
       function showHeroSlide(idx, autoPlay = true) {
@@ -1118,37 +1609,24 @@
         });
 
         if (ytApiReady) {
-          if (prevIndex !== heroIndex) {
-            pausePlayerAt(prevIndex);
-          }
-          if (autoPlay) {
-            playPlayerAt(heroIndex, true);
-          }
+          if (prevIndex !== heroIndex) pausePlayerAt(prevIndex);
+          if (autoPlay) playPlayerAt(heroIndex, true);
         }
       }
 
       function initYouTubePlayers() {
         if (ytApiReady || !window.YT || !window.YT.Player) return;
         ytApiReady = true;
-
         videoIds.forEach((videoId, i) => {
           players[i] = new window.YT.Player(`yt-player-${i}`, {
             width: '100%',
             height: '100%',
             videoId,
-            playerVars: {
-              autoplay: i === 0 ? 1 : 0,
-              mute: 1,
-              controls: 1,
-              rel: 0,
-              playsinline: 1,
-            },
+            playerVars: { autoplay: i === 0 ? 1 : 0, mute: 1, controls: 1, rel: 0, playsinline: 1 },
             events: {
               onReady: (event) => {
                 event.target.mute();
-                if (i === heroIndex) {
-                  event.target.playVideo();
-                }
+                if (i === heroIndex) event.target.playVideo();
               },
               onStateChange: (event) => {
                 if (event.data === window.YT.PlayerState.ENDED && i === heroIndex) {
@@ -1161,7 +1639,6 @@
       }
 
       window.onYouTubeIframeAPIReady = initYouTubePlayers;
-
       if (window.YT && window.YT.Player) {
         initYouTubePlayers();
       } else {
@@ -1170,26 +1647,14 @@
         document.head.appendChild(ytTag);
       }
 
-      if (heroPrevBtn) {
-        heroPrevBtn.addEventListener('click', () => {
-          showHeroSlide(heroIndex - 1, true);
-        });
-      }
-
-      if (heroNextBtn) {
-        heroNextBtn.addEventListener('click', () => {
-          showHeroSlide(heroIndex + 1, true);
-        });
-      }
-
+      if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1, true));
+      if (heroNextBtn) heroNextBtn.addEventListener('click', () => showHeroSlide(heroIndex + 1, true));
       heroDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true);
-        });
+        dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true));
       });
 
       /* -------------------------------------------------------------------
-         3. Interactive Locations Map & Unified Detail Card
+         6. Interactive Locations Map & Unified Detail Card
       -------------------------------------------------------------------- */
       const locationData = {
         'south-luzon': {
@@ -1251,11 +1716,7 @@
         });
 
         mapPins.forEach((pin) => {
-          if (pin.getAttribute('data-location') === key) {
-            pin.classList.add('active');
-          } else {
-            pin.classList.remove('active');
-          }
+          pin.classList.toggle('active', pin.getAttribute('data-location') === key);
         });
 
         locationContent.classList.add('switching');
@@ -1274,22 +1735,13 @@
         }, 160);
       }
 
-      locPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          selectLocation(pill.getAttribute('data-loc-btn'));
-        });
-      });
-
-      mapPins.forEach((pin) => {
-        pin.addEventListener('click', () => {
-          selectLocation(pin.getAttribute('data-location'));
-        });
-      });
+      locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
+      mapPins.forEach((pin) => pin.addEventListener('click', () => selectLocation(pin.getAttribute('data-location'))));
 
       /* -------------------------------------------------------------------
-         4. Scroll Reveal & Metric Counter Animation
+         7. Scroll Reveal & Metric Counters
       -------------------------------------------------------------------- */
-      const revealEls = document.querySelectorAll('.reveal-up');
+      const revealEls = document.querySelectorAll('.reveal-up, .reveal-3d');
       const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1301,7 +1753,6 @@
         },
         { threshold: 0.12 }
       );
-
       revealEls.forEach((el) => revealObserver.observe(el));
 
       const counters = document.querySelectorAll('.stat-counter');
@@ -1318,11 +1769,8 @@
               const progress = Math.min((now - startTime) / duration, 1);
               const eased = 1 - Math.pow(1 - progress, 3);
               el.textContent = Math.floor(eased * target);
-              if (progress < 1) {
-                requestAnimationFrame(tick);
-              } else {
-                el.textContent = target;
-              }
+              if (progress < 1) requestAnimationFrame(tick);
+              else el.textContent = target;
             }
             requestAnimationFrame(tick);
             counterObserver.unobserve(el);
@@ -1330,11 +1778,10 @@
         },
         { threshold: 0.4 }
       );
-
       counters.forEach((c) => counterObserver.observe(c));
 
       /* -------------------------------------------------------------------
-         5. Floating Next-Section / Back-to-Top Button
+         8. Floating Next-Section / Back-to-Top Button
       -------------------------------------------------------------------- */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
@@ -1364,19 +1811,13 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-
         const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
         const currentScroll = window.scrollY + headerOffset + 15;
         const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
-
-        if (nextSection) {
-          window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (nextSection) window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
   </script>
 </body>
 </html>
-
