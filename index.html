@@ -39,6 +39,17 @@
       }
     };
   </script>
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
   <script src="assets/header.js"></script>
 
   <style>
@@ -48,7 +59,7 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #10233d;
+      background-color: #0b192c;
       color: #ffffff;
       overflow-x: hidden;
       zoom: 1.2;
@@ -133,69 +144,27 @@
       transition: transform 0.06s linear, box-shadow 0.15s ease;
     }
 
-    /* 3D Preloader & Holographic Infection Overlay */
-    #holoPreloader {
+    /* Fullscreen 3D Hand Preloader & Infection Overlay */
+    #threePreloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: radial-gradient(circle at 50% 45%, #132b4d 0%, #0b192c 62%, #060e19 100%);
-      perspective: 1200px;
+      background: #070b10;
       overflow: hidden;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transform-origin: center center;
     }
-    #holoPreloader.done {
+    #threePreloader.infect-surge {
+      transform: scale(1.65);
       opacity: 0;
       pointer-events: none;
     }
 
-    #holoStage3D {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    #holoStage3D.infecting {
-      transform: perspective(1200px) rotateX(6deg) rotateY(-4deg) scale(1.12) translateZ(90px);
-    }
-    #holoStage3D.expanding {
-      transform: perspective(1200px) scale(2.8) translateZ(260px);
-    }
-
-    #holoCanvas {
+    #preloaderMount {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-    }
-
-    #holoShockwave {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(240, 195, 99, 0.95) 0%, rgba(239, 196, 100, 0.45) 45%, rgba(11, 25, 44, 0) 75%);
-      box-shadow: 0 0 60px rgba(239, 196, 100, 0.85);
-      transform: scale(0);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
-    }
-    #holoShockwave.burst {
-      opacity: 1;
-      transform: scale(95);
-    }
-
-    /* Hero 3D Holographic Cyborg Face Container */
-    #cyborgFaceStage {
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.14s ease-out;
     }
 
     /* Tactical Grid & Cards */
@@ -283,50 +252,32 @@
       opacity: 0.25;
       transform: perspective(900px) rotateY(-5deg) translateY(4px);
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      #holoPreloader,
-      #holoStage3D,
-      #holoShockwave,
-      #cyborgFaceStage,
-      .dropdown-panel,
-      .reveal-up,
-      .reveal-3d,
-      .tilt-3d {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
   </style>
 </head>
 <body class="is-preloading antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
-       0. 3D HOLOGRAPHIC HAND-TOUCH & INFECTION PRELOADER OVERLAY
+       0. FULL THREE.JS 3D HAND-TOUCH & HOLOGRAPHIC INFECTION PRELOADER
   ====================================================================== -->
-  <div id="holoPreloader" aria-hidden="true">
-    <div id="holoStage3D">
-      <canvas id="holoCanvas"></canvas>
-      <div id="holoShockwave"></div>
+  <div id="threePreloader" aria-hidden="true">
+    <div id="preloaderMount"></div>
 
-      <!-- Center DSSI Emblem & Loading Status -->
-      <div id="holoHud" class="relative z-10 h-full w-full flex flex-col items-center justify-between py-10 px-6 pointer-events-none select-none">
-        <div class="flex items-center gap-2.5 bg-navy-950/70 border border-gold-450/30 px-4 py-1.5 rounded-full backdrop-blur-sm">
-          <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-6 h-8 object-contain" />
-          <span class="font-bebas text-gold-450 text-lg tracking-widest uppercase">DANAO SECURITY SERVICES INC</span>
+    <div class="relative z-10 h-full w-full flex flex-col items-center justify-between py-9 px-6 pointer-events-none select-none">
+      <div class="flex items-center gap-2.5 bg-black/55 border border-gold-450/35 px-4 py-1.5 rounded-full backdrop-blur-md">
+        <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-6 h-8 object-contain" />
+        <span class="font-bebas text-gold-450 text-lg tracking-widest uppercase">DANAO SECURITY SERVICES INC</span>
+      </div>
+
+      <div class="text-center max-w-sm bg-black/60 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-md shadow-2xl">
+        <p id="loaderStatusTitle" class="font-bebas text-gold-450 text-xl tracking-widest uppercase">
+          SYNCHRONIZING HOLOGRAPHIC LINK
+        </p>
+        <div class="mt-2.5 w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
+          <div id="loaderBar" class="h-full w-0 bg-gradient-to-r from-[#ff6a1a] via-gold-400 to-[#93c5fd] rounded-full transition-all duration-150"></div>
         </div>
-
-        <div class="text-center max-w-md bg-navy-950/65 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-md shadow-2xl">
-          <p id="holoPhaseLabel" class="font-bebas text-gold-450 text-xl tracking-widest uppercase">
-            ESTABLISHING HOLOGRAPHIC LINK
-          </p>
-          <div class="mt-2.5 w-56 sm:w-64 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
-            <div id="holoProgressBar" class="h-full w-0 bg-gradient-to-r from-gold-500 via-gold-400 to-white rounded-full transition-all duration-150"></div>
-          </div>
-          <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300 font-medium">
-            <span id="holoSubLabel">Calibrating tactile nodes...</span>
-            <span id="holoPercent" class="text-gold-450 font-bold">0%</span>
-          </div>
+        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300 font-medium">
+          <span id="loaderStatusSub">Approaching tactile contact...</span>
+          <span id="loaderPct" class="text-gold-450 font-bold">0%</span>
         </div>
       </div>
     </div>
@@ -338,25 +289,18 @@
   <div id="global-header"></div>
 
   <!-- =====================================================================
-       2. HERO SECTION (CURSOR-TRACKING 3D CYBORG HOLOGRAPHIC FACE + SLIDESHOWS)
+       2. HERO SECTION (THREE.JS CUTAWAY CYBORG HOLOGRAPHIC FACE + SLIDESHOWS)
   ====================================================================== -->
   <section id="hero-section" class="page-section relative">
-    <div class="relative w-full min-h-[540px] sm:min-h-[580px] md:min-h-[620px] flex items-center overflow-hidden bg-[#0b192c]">
-      <!-- Subtle Tactical Vault & Tech Backdrop -->
-      <img
-        src="assets/bgvault.jpg"
-        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=1920&q=85';"
-        alt="High-Security Command & Vault Backdrop"
-        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-40 contrast-110 opacity-45"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0b192c] via-[#0d1f38]/85 to-[#0b192c]"></div>
+    <div class="relative w-full min-h-[550px] sm:min-h-[590px] md:min-h-[630px] flex items-center overflow-hidden bg-[#120906]">
+      <!-- Warm Amber + Deep Navy Atmosphere Matching Reference -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_56%_46%,rgba(255,106,26,0.22)_0%,rgba(19,35,61,0.55)_42%,#0b192c_85%)]"></div>
 
-      <!-- Center / Right 3D Cursor-Tracking Cyborg Holographic Face -->
-      <div class="hidden md:flex items-center justify-center absolute inset-y-0 right-[8%] lg:right-[16%] xl:right-[20%] z-[4] pointer-events-none">
-        <div id="cyborgFaceStage" class="relative w-[340px] h-[380px] lg:w-[400px] lg:h-[430px] flex items-center justify-center">
-          <canvas id="cyborgFaceCanvas" width="420" height="450" class="w-full h-full drop-shadow-[0_0_32px_rgba(239,196,100,0.22)]"></canvas>
-        </div>
-      </div>
+      <!-- Full Three.js Cursor-Tracking Cyborg Head Canvas Layer -->
+      <div id="heroCyborgMount" class="absolute inset-0 z-[3] pointer-events-none"></div>
+
+      <!-- Left & Right Vignette Scrims for Crisp Text & Slideshow Readability -->
+      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#0b192c]/95 via-[#0b192c]/35 to-[#0b192c]/85"></div>
 
       <!-- Hero Grid Content -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16">
@@ -379,7 +323,7 @@
                 What we offer
               </a>
 
-              <div class="rounded-lg overflow-hidden bg-navy-950 border border-white/15 shadow-xl">
+              <div class="rounded-lg overflow-hidden bg-navy-950/90 border border-white/15 shadow-xl backdrop-blur-sm">
                 <div id="offerSlidesContainer" class="relative h-24 overflow-hidden">
                   <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                     <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
@@ -479,7 +423,7 @@
                 <span class="text-white font-bold text-sm tracking-wide ml-auto">Latest From Us</span>
               </div>
 
-              <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/90 border border-white/15 backdrop-blur-sm">
+              <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/90 border border-white/15 backdrop-blur-md">
                 <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
                   <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                     <div id="yt-player-0" class="w-full h-full"></div>
@@ -958,546 +902,492 @@
   </button>
 
   <!-- =====================================================================
-       6. JAVASCRIPT: 3D HAND INFECTION PRELOADER + CURSOR CYBORG FACE + PAGE UI
+       6. FULL THREE.JS MODULE: HAND INFECTION PRELOADER + CUTAWAY CYBORG FACE
   ====================================================================== -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const pointer = { nx: 0, ny: 0 };
-      window.addEventListener('pointermove', (e) => {
-        pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-        pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-      }, { passive: true });
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-      /* -------------------------------------------------------------------
-         1. 3D Preloader: Human Hand + Holographic Hand Touch & "Infection"
-      -------------------------------------------------------------------- */
-      const preloader = document.getElementById('holoPreloader');
-      const stage3D = document.getElementById('holoStage3D');
-      const holoCanvas = document.getElementById('holoCanvas');
-      const shockwave = document.getElementById('holoShockwave');
-      const progressBar = document.getElementById('holoProgressBar');
-      const percentText = document.getElementById('holoPercent');
-      const phaseLabel = document.getElementById('holoPhaseLabel');
-      const subLabel = document.getElementById('holoSubLabel');
+    const pointer = { nx: 0, ny: 0 };
+    window.addEventListener('pointermove', (e) => {
+      pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+      pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+    }, { passive: true });
 
-      let loadProgress = 0;
-      let pageLoaded = false;
-      let transitionStarted = false;
-      let touchTime = null;
-      let holoAnimId = null;
+    /* -------------------------------------------------------------------
+       Procedural Circuit & Cutaway Alpha Canvas Texture
+    -------------------------------------------------------------------- */
+    function createCircuitAndCutawayMaps() {
+      const size = 1024;
+      const circuitCanvas = document.createElement('canvas');
+      circuitCanvas.width = size;
+      circuitCanvas.height = size;
+      const cctx = circuitCanvas.getContext('2d');
 
-      function resizeHoloCanvas() {
-        if (!holoCanvas) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        holoCanvas.width = window.innerWidth * dpr;
-        holoCanvas.height = window.innerHeight * dpr;
+      // Base brushed metallic dark slate
+      cctx.fillStyle = '#1b2838';
+      cctx.fillRect(0, 0, size, size);
+
+      // Circuit traces & pads
+      cctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
+      cctx.lineWidth = 2;
+      for (let i = 0; i < 65; i++) {
+        const x = ((i * 97) % (size - 160)) + 80;
+        const y = ((i * 131) % (size - 160)) + 80;
+        const len = 40 + ((i * 29) % 110);
+        cctx.beginPath();
+        cctx.moveTo(x, y);
+        cctx.lineTo(x + len, y);
+        cctx.lineTo(x + len + 26, y + (i % 2 === 0 ? 26 : -26));
+        cctx.stroke();
+
+        cctx.beginPath();
+        cctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        cctx.fillStyle = 'rgba(239, 196, 100, 0.55)';
+        cctx.fill();
       }
-      resizeHoloCanvas();
-      window.addEventListener('resize', resizeHoloCanvas);
 
-      window.addEventListener('load', () => {
-        pageLoaded = true;
+      // Cutaway / Fragmented Hull Alpha Map (white = solid plated shell, black = open cutaway)
+      const alphaCanvas = document.createElement('canvas');
+      alphaCanvas.width = size;
+      alphaCanvas.height = size;
+      const actx = alphaCanvas.getContext('2d');
+
+      actx.fillStyle = '#ffffff';
+      actx.fillRect(0, 0, size, size);
+
+      // Carve sharp angular/geometric cutaway windows like image_ded57c.png
+      actx.fillStyle = '#000000';
+      const cutouts = [
+        [240, 120, 180, 95],
+        [520, 150, 210, 120],
+        [150, 280, 140, 160],
+        [640, 310, 175, 190],
+        [310, 360, 110, 85],
+        [560, 420, 130, 110],
+        [210, 560, 165, 130],
+        [590, 600, 185, 145],
+        [360, 690, 240, 110],
+        [440, 230, 90, 130]
+      ];
+      cutouts.forEach(([x, y, w, h]) => {
+        actx.fillRect(x, y, w, h);
+        actx.clearRect(x + 12, y + 12, Math.max(4, w - 24), Math.max(4, h - 24));
+        actx.fillStyle = '#000000';
+        actx.fillRect(x + 18, y + 18, Math.max(4, w - 36), Math.max(4, h - 36));
       });
 
-      // Fallback safety timer in case load fires immediately or slowly
-      setTimeout(() => { pageLoaded = true; }, 1600);
+      const circuitTex = new THREE.CanvasTexture(circuitCanvas);
+      circuitTex.colorSpace = THREE.SRGBColorSpace;
+      circuitTex.wrapS = circuitTex.wrapT = THREE.RepeatWrapping;
 
-      // Build articulated 3D hand rig (palm + 5 fingers with phalanges)
-      function createHandModel(side) {
-        // side: -1 = left holographic hand reaching right, +1 = right human hand reaching left
-        const palm = [
-          { x: side * 0.25, y: 0.14, z: 0 },
-          { x: side * 0.46, y: 0.10, z: 0.04 },
-          { x: side * 0.44, y: -0.14, z: -0.02 },
-          { x: side * 0.22, y: -0.16, z: -0.05 },
-        ];
+      const alphaTex = new THREE.CanvasTexture(alphaCanvas);
+      alphaTex.wrapS = alphaTex.wrapT = THREE.RepeatWrapping;
 
-        const fingers = [
-          // Index finger (reaches toward center tip)
-          {
-            base: { x: side * 0.45, y: -0.11, z: -0.02 },
-            segs: [
-              { dx: -side * 0.16, dy: 0.02, dz: 0.02 },
-              { dx: -side * 0.14, dy: 0.02, dz: 0.01 },
-              { dx: -side * 0.11, dy: 0.01, dz: 0.00 },
-            ],
-            spread: -0.05
-          },
-          // Middle finger
-          {
-            base: { x: side * 0.46, y: -0.03, z: 0.0 },
-            segs: [
-              { dx: -side * 0.15, dy: 0.02, dz: 0.02 },
-              { dx: -side * 0.13, dy: 0.02, dz: 0.01 },
-              { dx: -side * 0.09, dy: 0.01, dz: 0.00 },
-            ],
-            spread: 0.0
-          },
-          // Ring finger
-          {
-            base: { x: side * 0.45, y: 0.05, z: 0.02 },
-            segs: [
-              { dx: -side * 0.13, dy: 0.03, dz: 0.02 },
-              { dx: -side * 0.11, dy: 0.02, dz: 0.01 },
-              { dx: -side * 0.07, dy: 0.01, dz: 0.00 },
-            ],
-            spread: 0.05
-          },
-          // Pinky
-          {
-            base: { x: side * 0.42, y: 0.12, z: 0.03 },
-            segs: [
-              { dx: -side * 0.10, dy: 0.03, dz: 0.01 },
-              { dx: -side * 0.08, dy: 0.02, dz: 0.01 },
-              { dx: -side * 0.05, dy: 0.01, dz: 0.00 },
-            ],
-            spread: 0.10
-          },
-          // Thumb
-          {
-            base: { x: side * 0.36, y: 0.13, z: 0.08 },
-            segs: [
-              { dx: -side * 0.11, dy: 0.09, dz: 0.05 },
-              { dx: -side * 0.09, dy: 0.07, dz: 0.03 },
-            ],
-            spread: 0.14
-          }
-        ];
+      return { circuitTex, alphaTex };
+    }
 
-        return { side, palm, fingers };
-      }
+    const { circuitTex, alphaTex } = createCircuitAndCutawayMaps();
 
-      const holoHand = createHandModel(-1);
-      const humanHand = createHandModel(1);
+    /* -------------------------------------------------------------------
+       1. FULL THREE.JS 3D HAND-TOUCH & INFECTION PRELOADER
+    -------------------------------------------------------------------- */
+    const preloaderEl = document.getElementById('threePreloader');
+    const mountEl = document.getElementById('preloaderMount');
+    const barEl = document.getElementById('loaderBar');
+    const pctEl = document.getElementById('loaderPct');
+    const titleEl = document.getElementById('loaderStatusTitle');
+    const subEl = document.getElementById('loaderStatusSub');
 
-      function project3D(pt, rotX, rotY, scale, cx, cy) {
-        const cosY = Math.cos(rotY);
-        const sinY = Math.sin(rotY);
-        const x1 = pt.x * cosY - pt.z * sinY;
-        const z1 = pt.z * cosY + pt.x * sinY;
+    if (mountEl && preloaderEl) {
+      const pScene = new THREE.Scene();
+      pScene.background = new THREE.Color('#070b10');
+      pScene.fog = new THREE.FogExp2('#070b10', 0.06);
 
-        const cosX = Math.cos(rotX);
-        const sinX = Math.sin(rotX);
-        const y2 = pt.y * cosX - z1 * sinX;
-        const z2 = z1 * cosX + pt.y * sinX;
+      const pCamera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      pCamera.position.set(0, 0.25, 6.4);
 
-        const fov = 1.65;
-        const factor = fov / Math.max(fov + z2, 0.35);
-        return {
-          x: cx + x1 * scale * factor,
-          y: cy + y2 * scale * factor,
-          z: z2,
-          factor
-        };
-      }
+      const pRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      pRenderer.setSize(window.innerWidth, window.innerHeight);
+      pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      pRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      pRenderer.toneMappingExposure = 1.15;
+      mountEl.appendChild(pRenderer.domElement);
 
-      function draw3DHand(ctx, hand, reachT, infectionLevel, time, cx, cy, scale, rotX, rotY) {
-        // reachT: 0 (apart, almost touching) -> 1 (fingertips meet in center)
-        // infectionLevel: 0 (humanHand is organic warm skin) -> 1 (fully converted into golden/cyan holographic mesh)
-        const isHoloBase = hand.side === -1;
-        const holoMix = isHoloBase ? 1 : infectionLevel;
+      const pComposer = new EffectComposer(pRenderer);
+      pComposer.addPass(new RenderPass(pScene, pCamera));
+      const pBloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.75, 0.4, 0.82);
+      pComposer.addPass(pBloom);
 
-        const gapOffset = (1 - reachT) * 0.17;
-        const shiftX = hand.side * gapOffset;
-        const breathY = Math.sin(time * 2.2 + (isHoloBase ? 0 : 1.4)) * 0.015;
+      // Studio + Holographic Rim Lighting
+      pScene.add(new THREE.AmbientLight(0x1e293b, 1.3));
+      const warmKey = new THREE.PointLight(0xff7b29, 14, 18);
+      warmKey.position.set(3.5, 2.2, 4.0);
+      pScene.add(warmKey);
 
-        const palmPts = hand.palm.map((p) =>
-          project3D({ x: p.x + shiftX, y: p.y + breathY, z: p.z }, rotX, rotY, scale, cx, cy)
-        );
+      const holoLight = new THREE.PointLight(0xefc464, 18, 18);
+      holoLight.position.set(-3.5, 1.8, 4.0);
+      pScene.add(holoLight);
 
-        // Draw Palm
-        ctx.save();
-        ctx.beginPath();
-        palmPts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
-        ctx.closePath();
+      const coolRim = new THREE.DirectionalLight(0x93c5fd, 2.2);
+      coolRim.position.set(0, 4, -3);
+      pScene.add(coolRim);
 
-        if (holoMix < 0.5) {
-          const skinGrad = ctx.createLinearGradient(palmPts[0].x, palmPts[0].y, palmPts[2].x, palmPts[2].y);
-          skinGrad.addColorStop(0, 'rgba(214, 152, 122, 0.88)');
-          skinGrad.addColorStop(1, 'rgba(138, 82, 62, 0.92)');
-          ctx.fillStyle = skinGrad;
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(255, 210, 185, 0.45)';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = `rgba(239, 196, 100, ${0.12 + holoMix * 0.14})`;
-          ctx.fill();
-          ctx.strokeStyle = `rgba(240, 195, 99, ${0.55 + holoMix * 0.35})`;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-        }
+      // Subtle perspective grid floor
+      const grid = new THREE.GridHelper(22, 28, 0xefc464, 0x1e293b);
+      grid.position.y = -1.75;
+      grid.material.opacity = 0.22;
+      grid.material.transparent = true;
+      pScene.add(grid);
 
-        // Draw Fingers & Joints
-        hand.fingers.forEach((f, fIdx) => {
-          const curlWave = Math.sin(time * 2.6 + fIdx * 0.6) * 0.012;
-          let curr = {
-            x: f.base.x + shiftX,
-            y: f.base.y + breathY,
-            z: f.base.z
-          };
-          const chain = [project3D(curr, rotX, rotY, scale, cx, cy)];
+      // Build articulated 3D hand mesh group
+      function buildArticulatedHand(isLeftHolo) {
+        const group = new THREE.Group();
+        const dir = isLeftHolo ? 1 : -1; // Left hand reaches +X, Right hand reaches -X
 
-          f.segs.forEach((seg, sIdx) => {
-            const reachBoost = reachT * 0.035;
-            curr = {
-              x: curr.x + seg.dx + (hand.side === -1 ? reachBoost : -reachBoost),
-              y: curr.y + seg.dy + curlWave * (sIdx + 1),
-              z: curr.z + seg.dz + Math.cos(time * 2 + fIdx) * 0.008
-            };
-            chain.push(project3D(curr, rotX, rotY, scale, cx, cy));
-          });
-
-          // Infection wave front along finger segments (from tip back to base when infecting)
-          const segCount = chain.length - 1;
-          for (let i = 0; i < segCount; i++) {
-            const a = chain[i];
-            const b = chain[i + 1];
-            const thickness = Math.max(3, (14 - i * 2.6) * ((a.factor + b.factor) * 0.5) * (scale / 520));
-
-            // Determine if this segment is infected
-            const segProgressFromTip = (segCount - i) / segCount;
-            const segHolo = isHoloBase ? 1 : (infectionLevel > segProgressFromTip * 0.85 ? 1 : infectionLevel * 0.35);
-
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.lineCap = 'round';
-
-            if (segHolo < 0.5) {
-              ctx.lineWidth = thickness;
-              ctx.strokeStyle = 'rgba(205, 142, 112, 0.9)';
-              ctx.stroke();
-
-              // Subtle specular highlight
-              ctx.lineWidth = Math.max(1, thickness * 0.3);
-              ctx.strokeStyle = 'rgba(255, 224, 200, 0.35)';
-              ctx.stroke();
-            } else {
-              // Holographic wireframe + glowing energy core
-              ctx.lineWidth = Math.max(2, thickness * 0.72);
-              ctx.strokeStyle = 'rgba(240, 195, 99, 0.22)';
-              ctx.stroke();
-
-              ctx.lineWidth = 1.5;
-              ctx.strokeStyle = 'rgba(240, 195, 99, 0.92)';
-              ctx.stroke();
-
-              // Holographic scan rings around segment
-              const midX = (a.x + b.x) * 0.5;
-              const midY = (a.y + b.y) * 0.5;
-              ctx.beginPath();
-              ctx.arc(midX, midY, thickness * 0.55, 0, Math.PI * 2);
-              ctx.strokeStyle = 'rgba(255, 240, 190, 0.45)';
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-
-            // Joint node
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, segHolo >= 0.5 ? 3.2 : 2.2, 0, Math.PI * 2);
-            ctx.fillStyle = segHolo >= 0.5 ? '#f0c363' : 'rgba(245, 196, 168, 0.8)';
-            ctx.fill();
-          }
+        const skinMat = new THREE.MeshStandardMaterial({
+          color: 0xd99b7e,
+          roughness: 0.45,
+          metalness: 0.08
         });
 
-        ctx.restore();
+        const holoMat = new THREE.MeshStandardMaterial({
+          color: 0xefc464,
+          emissive: 0xd4a33c,
+          emissiveIntensity: 0.65,
+          roughness: 0.2,
+          metalness: 0.3,
+          wireframe: isLeftHolo,
+          transparent: true,
+          opacity: 0.92
+        });
+
+        const parts = [];
+
+        // Palm
+        const palmGeo = new THREE.BoxGeometry(1.15, 0.28, 0.95);
+        palmGeo.translate(dir * 0.55, 0, 0);
+        const palmMesh = new THREE.Mesh(palmGeo, isLeftHolo ? holoMat : skinMat.clone());
+        group.add(palmMesh);
+        parts.push({ mesh: palmMesh, skinMat: skinMat.clone(), holoMat: holoMat.clone(), distFromTip: 1.0 });
+
+        // 4 Fingers + Thumb
+        const fingerConfigs = [
+          { z: -0.34, y: -0.02, len: 0.95, r: 0.075, reachExtra: 0.22 }, // Index (touches first)
+          { z: -0.11, y: 0.0, len: 1.05, r: 0.08, reachExtra: 0.08 },
+          { z: 0.12, y: 0.01, len: 0.96, r: 0.075, reachExtra: 0.02 },
+          { z: 0.34, y: 0.02, len: 0.76, r: 0.065, reachExtra: -0.04 },
+          { z: 0.52, y: 0.06, len: 0.68, r: 0.08, reachExtra: 0.05 } // Thumb
+        ];
+
+        fingerConfigs.forEach((cfg, idx) => {
+          const pivot = new THREE.Group();
+          pivot.position.set(dir * 1.1, cfg.y, cfg.z);
+
+          const segGeo = new THREE.CapsuleGeometry(cfg.r, cfg.len, 8, 12);
+          segGeo.rotateZ(Math.PI / 2);
+          segGeo.translate(dir * (cfg.len * 0.5 + cfg.reachExtra * 0.3), 0, 0);
+
+          const segMat = isLeftHolo ? holoMat.clone() : skinMat.clone();
+          const segMesh = new THREE.Mesh(segGeo, segMat);
+          pivot.add(segMesh);
+          group.add(pivot);
+
+          parts.push({
+            mesh: segMesh,
+            pivot,
+            idx,
+            skinMat: skinMat.clone(),
+            holoMat: holoMat.clone(),
+            distFromTip: idx === 0 ? 0.1 : 0.35 + idx * 0.15
+          });
+        });
+
+        return { group, parts };
       }
 
-      function renderHoloScene(now) {
-        if (!holoCanvas || !preloader) return;
-        const ctx = holoCanvas.getContext('2d');
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = holoCanvas.width / dpr;
-        const h = holoCanvas.height / dpr;
-        const t = now * 0.001;
+      const leftHoloHand = buildArticulatedHand(true);
+      leftHoloHand.group.position.set(-2.35, 0.05, 0);
+      leftHoloHand.group.rotation.z = -0.08;
+      pScene.add(leftHoloHand.group);
 
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
+      const rightHumanHand = buildArticulatedHand(false);
+      rightHumanHand.group.position.set(2.35, -0.05, 0);
+      rightHumanHand.group.rotation.z = 0.08;
+      pScene.add(rightHumanHand.group);
 
-        // Sleek 3D perspective floor grid
-        ctx.strokeStyle = 'rgba(239, 196, 100, 0.08)';
-        ctx.lineWidth = 1;
-        const horizonY = h * 0.52;
-        for (let i = -10; i <= 10; i++) {
-          ctx.beginPath();
-          ctx.moveTo(w * 0.5 + i * 48, horizonY);
-          ctx.lineTo(w * 0.5 + i * 155 + pointer.nx * 35, h);
-          ctx.stroke();
-        }
-        for (let r = 1; r <= 7; r++) {
-          const py = horizonY + Math.pow(r / 7, 1.55) * (h - horizonY);
-          ctx.beginPath();
-          ctx.moveTo(0, py);
-          ctx.lineTo(w, py);
-          ctx.stroke();
-        }
+      // Contact energy core at midpoint
+      const sparkGeo = new THREE.SphereGeometry(0.14, 24, 24);
+      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.9 });
+      const sparkMesh = new THREE.Mesh(sparkGeo, sparkMat);
+      sparkMesh.position.set(0, 0, 0.2);
+      pScene.add(sparkMesh);
 
-        // Advance loading progress smoothly until loaded
-        if (!transitionStarted) {
-          const target = pageLoaded ? 100 : 88;
-          loadProgress += (target - loadProgress) * 0.045;
-          if (pageLoaded && loadProgress > 98.5) {
-            loadProgress = 100;
-          }
+      let progress = 0;
+      let loadedFlag = false;
+      let infectStarted = false;
+      let infectStartTime = 0;
+      const clock = new THREE.Clock();
+
+      window.addEventListener('load', () => { loadedFlag = true; });
+      setTimeout(() => { loadedFlag = true; }, 1600);
+
+      function animatePreloader() {
+        const elapsed = clock.getElapsedTime();
+
+        if (!infectStarted) {
+          const target = loadedFlag ? 100 : 88;
+          progress += (target - progress) * 0.045;
+          if (loadedFlag && progress > 98.5) progress = 100;
         }
 
-        const pct = Math.min(100, Math.round(loadProgress));
-        if (progressBar) progressBar.style.width = `${pct}%`;
-        if (percentText) percentText.textContent = `${pct}%`;
+        const pct = Math.round(progress);
+        if (barEl) barEl.style.width = `${pct}%`;
+        if (pctEl) pctEl.textContent = `${pct}%`;
 
-        // Hands approach from almost touching (reachT ~ 0.65) to touching (reachT = 1.0)
-        let reachT = Math.min(1, 0.58 + (pct / 100) * 0.42);
-        let infectionLevel = 0;
+        // Move hands from near-touching to touching as progress reaches 100%
+        const tReach = Math.min(1, 0.55 + (progress / 100) * 0.45);
+        const separation = 1.65 * (1 - tReach);
 
-        if (pct >= 100 && !transitionStarted) {
-          transitionStarted = true;
-          touchTime = t;
-          if (phaseLabel) phaseLabel.textContent = 'CONTACT ESTABLISHED • HOLOGRAPHIC SYNC';
-          if (subLabel) subLabel.textContent = 'Propagating holographic matrix...';
+        leftHoloHand.group.position.x = -0.72 - separation;
+        rightHumanHand.group.position.x = 0.72 + separation;
+
+        leftHoloHand.group.rotation.y = pointer.nx * 0.35 + Math.sin(elapsed * 1.4) * 0.06;
+        leftHoloHand.group.rotation.x = -pointer.ny * 0.22;
+
+        rightHumanHand.group.rotation.y = pointer.nx * 0.35 - Math.sin(elapsed * 1.4) * 0.06;
+        rightHumanHand.group.rotation.x = -pointer.ny * 0.22;
+
+        // Subtle finger articulation
+        leftHoloHand.parts.forEach((p) => {
+          if (p.pivot) p.pivot.rotation.y = Math.sin(elapsed * 2.4 + p.idx) * 0.05;
+        });
+        rightHumanHand.parts.forEach((p) => {
+          if (p.pivot) p.pivot.rotation.y = -Math.sin(elapsed * 2.4 + p.idx) * 0.05;
+        });
+
+        let infectionWave = 0;
+        if (pct >= 100 && !infectStarted) {
+          infectStarted = true;
+          infectStartTime = elapsed;
+          if (titleEl) titleEl.textContent = 'HOLOGRAPHIC INFECTION ACTIVE';
+          if (subEl) subEl.textContent = 'Converting surface to holographic grid...';
         }
 
-        if (transitionStarted && touchTime !== null) {
-          const elapsed = t - touchTime;
-          reachT = 1;
-          infectionLevel = Math.min(1, elapsed / 0.75);
+        if (infectStarted) {
+          const sinceTouch = elapsed - infectStartTime;
+          infectionWave = Math.min(1.2, sinceTouch / 0.75);
 
-          if (elapsed > 0.35 && stage3D) {
-            stage3D.classList.add('infecting');
-          }
-          if (elapsed > 0.72 && stage3D && shockwave) {
-            if (phaseLabel) phaseLabel.textContent = 'ENTERING DANAO SECURITY';
-            if (subLabel) subLabel.textContent = 'Full-spectrum transition active';
-            stage3D.classList.add('expanding');
-            shockwave.classList.add('burst');
-          }
-          if (elapsed > 1.25 && preloader) {
-            preloader.classList.add('done');
+          // Propagate holographic material from fingertip (low distFromTip) back to palm
+          rightHumanHand.parts.forEach((part) => {
+            if (infectionWave > part.distFromTip * 0.85 && part.mesh.material !== part.holoMat) {
+              part.mesh.material = part.holoMat;
+            }
+          });
+
+          const surgeScale = 1 + Math.max(0, sinceTouch - 0.55) * 3.8;
+          leftHoloHand.group.scale.setScalar(surgeScale);
+          rightHumanHand.group.scale.setScalar(surgeScale);
+          sparkMesh.scale.setScalar(1 + sinceTouch * 14);
+
+          if (sinceTouch > 0.85 && preloaderEl) {
+            preloaderEl.classList.add('infect-surge');
             document.body.classList.remove('is-preloading');
             setTimeout(() => {
-              if (preloader && preloader.parentNode) {
-                preloader.remove();
-              }
-            }, 600);
-            cancelAnimationFrame(holoAnimId);
-            ctx.restore();
+              pRenderer.dispose();
+              preloaderEl.remove();
+            }, 680);
             return;
           }
         }
 
-        const scale = Math.min(w, h) * 0.82;
-        const rotY = pointer.nx * 0.24 + Math.sin(t * 0.8) * 0.05;
-        const rotX = -pointer.ny * 0.16 + Math.cos(t * 0.7) * 0.03;
+        const pulse = 0.75 + Math.sin(elapsed * 12) * 0.25;
+        sparkMesh.material.opacity = (tReach > 0.88 ? 0.95 : 0.35) * pulse;
 
-        // Draw holographic hand (left) and human hand being infected (right)
-        draw3DHand(ctx, holoHand, reachT, 1, t, w * 0.5, h * 0.5, scale, rotX, rotY);
-        draw3DHand(ctx, humanHand, reachT, infectionLevel, t, w * 0.5, h * 0.5, scale, rotX, rotY);
-
-        // Glowing contact spark / energy bridge when nearly touching or touching
-        const sparkAlpha = reachT > 0.85 ? Math.min(1, (reachT - 0.85) / 0.15) : 0.35;
-        const sparkRadius = (10 + Math.sin(t * 14) * 4) * (1 + infectionLevel * 3.2);
-        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 1, w * 0.5, h * 0.5, sparkRadius * 2.5);
-        grad.addColorStop(0, `rgba(255, 248, 220, ${sparkAlpha})`);
-        grad.addColorStop(0.45, `rgba(239, 196, 100, ${sparkAlpha * 0.65})`);
-        grad.addColorStop(1, 'rgba(239, 196, 100, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(w * 0.5, h * 0.5, sparkRadius * 2.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-        holoAnimId = requestAnimationFrame(renderHoloScene);
+        pComposer.render();
+        requestAnimationFrame(animatePreloader);
       }
 
-      holoAnimId = requestAnimationFrame(renderHoloScene);
+      animatePreloader();
 
-      /* -------------------------------------------------------------------
-         2. Hero Cursor-Tracking 3D Cyborg Holographic Face
-      -------------------------------------------------------------------- */
-      const cyborgStage = document.getElementById('cyborgFaceStage');
-      const cyborgCanvas = document.getElementById('cyborgFaceCanvas');
-      const cyborgCtx = cyborgCanvas ? cyborgCanvas.getContext('2d') : null;
+      window.addEventListener('resize', () => {
+        if (!preloaderEl || !preloaderEl.parentNode) return;
+        pCamera.aspect = window.innerWidth / window.innerHeight;
+        pCamera.updateProjectionMatrix();
+        pRenderer.setSize(window.innerWidth, window.innerHeight);
+        pComposer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
 
-      let smoothLookX = 0;
-      let smoothLookY = 0;
+    /* -------------------------------------------------------------------
+       2. FULL THREE.JS HERO CYBORG HOLOGRAPHIC FACE (STYLE OF image_ded57c.png)
+    -------------------------------------------------------------------- */
+    const heroMount = document.getElementById('heroCyborgMount');
+    if (heroMount) {
+      const hScene = new THREE.Scene();
+      const hCamera = new THREE.PerspectiveCamera(38, heroMount.clientWidth / Math.max(heroMount.clientHeight, 1), 0.1, 100);
+      hCamera.position.set(0, 0.1, 4.4);
 
-      function drawCyborgFace(now) {
-        if (!cyborgCtx || !cyborgCanvas) return;
-        const t = now * 0.001;
-        const w = cyborgCanvas.width;
-        const h = cyborgCanvas.height;
-        const cx = w * 0.5;
-        const cy = h * 0.52;
+      const hRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      hRenderer.setSize(heroMount.clientWidth, heroMount.clientHeight);
+      hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      hRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      hRenderer.toneMappingExposure = 1.25;
+      heroMount.appendChild(hRenderer.domElement);
 
-        // Smooth cursor tracking
-        smoothLookX += (pointer.nx - smoothLookX) * 0.08;
-        smoothLookY += (pointer.ny - smoothLookY) * 0.08;
+      const hComposer = new EffectComposer(hRenderer);
+      hComposer.addPass(new RenderPass(hScene, hCamera));
+      const hBloom = new UnrealBloomPass(new THREE.Vector2(heroMount.clientWidth, heroMount.clientHeight), 0.52, 0.45, 0.85);
+      hComposer.addPass(hBloom);
 
-        if (cyborgStage) {
-          const rotY = smoothLookX * 18;
-          const rotX = -smoothLookY * 14;
-          cyborgStage.style.transform =
-            `perspective(900px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) translate3d(${(smoothLookX * 12).toFixed(1)}px, ${(smoothLookY * 8).toFixed(1)}px, 0)`;
-        }
+      // Dramatic Warm Orange Rim + Cool Steel-Blue Specular Key (matching image_ded57c.png)
+      hScene.add(new THREE.AmbientLight(0x1e293b, 1.1));
 
-        cyborgCtx.clearRect(0, 0, w, h);
+      const orangeRim = new THREE.PointLight(0xff5a14, 18, 14);
+      orangeRim.position.set(-2.4, 1.3, 1.4);
+      hScene.add(orangeRim);
 
-        // Holographic orbital rings behind head
-        cyborgCtx.save();
-        cyborgCtx.translate(cx, cy - 15);
-        for (let r = 0; r < 2; r++) {
-          cyborgCtx.save();
-          cyborgCtx.rotate(t * (r === 0 ? 0.35 : -0.25) + smoothLookX * 0.25);
-          cyborgCtx.strokeStyle = r === 0 ? 'rgba(239, 196, 100, 0.22)' : 'rgba(125, 211, 252, 0.14)';
-          cyborgCtx.lineWidth = 1.2;
-          cyborgCtx.setLineDash([10, 8]);
-          cyborgCtx.beginPath();
-          cyborgCtx.ellipse(0, 0, 152 + r * 22, 178 + r * 18, 0, 0, Math.PI * 2);
-          cyborgCtx.stroke();
-          cyborgCtx.restore();
-        }
-        cyborgCtx.restore();
+      const steelBlueKey = new THREE.PointLight(0x93c5fd, 16, 14);
+      steelBlueKey.position.set(2.2, 1.5, 3.2);
+      hScene.add(steelBlueKey);
 
-        const ox = smoothLookX * 26;
-        const oy = smoothLookY * 18;
+      const goldAccent = new THREE.PointLight(0xefc464, 9, 12);
+      goldAccent.position.set(0.4, -1.2, 2.8);
+      hScene.add(goldAccent);
 
-        // Neck & Collar Tech Base
-        cyborgCtx.save();
-        const neckGrad = cyborgCtx.createLinearGradient(cx + ox * 0.6, cy + 75, cx + ox * 0.6, cy + 175);
-        neckGrad.addColorStop(0, 'rgba(239, 196, 100, 0.34)');
-        neckGrad.addColorStop(1, 'rgba(11, 25, 44, 0.05)');
-        cyborgCtx.fillStyle = neckGrad;
-        cyborgCtx.beginPath();
-        cyborgCtx.moveTo(cx - 46 + ox * 0.6, cy + 80);
-        cyborgCtx.lineTo(cx + 46 + ox * 0.6, cy + 80);
-        cyborgCtx.lineTo(cx + 95 + ox * 0.4, cy + 185);
-        cyborgCtx.lineTo(cx - 95 + ox * 0.4, cy + 185);
-        cyborgCtx.closePath();
-        cyborgCtx.fill();
-        cyborgCtx.strokeStyle = 'rgba(239, 196, 100, 0.45)';
-        cyborgCtx.lineWidth = 1.2;
-        cyborgCtx.stroke();
+      // Sculpted Cyborg Head Group
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0.18, -0.05, 0);
+      hScene.add(headGroup);
 
-        // Cranium / Head Shell (Holographic wireframe + cybernetic plates)
-        const headX = cx + ox;
-        const headY = cy - 22 + oy;
+      // Inner dark cybernetic core skull
+      const coreGeo = new THREE.SphereGeometry(0.96, 48, 48);
+      coreGeo.scale(0.84, 1.14, 0.92);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x0b131e,
+        roughness: 0.35,
+        metalness: 0.85
+      });
+      const coreSkull = new THREE.Mesh(coreGeo, coreMat);
+      headGroup.add(coreSkull);
 
-        const headGrad = cyborgCtx.createRadialGradient(
-          headX - smoothLookX * 25,
-          headY - smoothLookY * 25,
-          20,
-          headX,
-          headY,
-          135
-        );
-        headGrad.addColorStop(0, 'rgba(240, 195, 99, 0.22)');
-        headGrad.addColorStop(0.65, 'rgba(21, 46, 79, 0.42)');
-        headGrad.addColorStop(1, 'rgba(11, 25, 44, 0.85)');
+      // Outer fragmented circuit-plated shell with cutaway alpha map
+      const shellGeo = new THREE.SphereGeometry(1.01, 64, 64);
+      shellGeo.scale(0.86, 1.16, 0.95);
+      const shellMat = new THREE.MeshStandardMaterial({
+        map: circuitTex,
+        alphaMap: alphaTex,
+        alphaTest: 0.45,
+        side: THREE.DoubleSide,
+        roughness: 0.25,
+        metalness: 0.82
+      });
+      const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+      headGroup.add(shellMesh);
 
-        cyborgCtx.beginPath();
-        cyborgCtx.ellipse(headX, headY, 86, 112, smoothLookX * 0.06, 0, Math.PI * 2);
-        cyborgCtx.fillStyle = headGrad;
-        cyborgCtx.fill();
-        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.75)';
-        cyborgCtx.lineWidth = 1.8;
-        cyborgCtx.stroke();
+      // Holographic wireframe lattice overlay
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xefc464,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.08
+      });
+      headGroup.add(new THREE.Mesh(shellGeo, wireMat));
 
-        // Cybernetic facial wireframe meridians & parallels (shift with cursor for 3D parallax)
-        cyborgCtx.strokeStyle = 'rgba(239, 196, 100, 0.24)';
-        cyborgCtx.lineWidth = 1;
-        for (let m = -2; m <= 2; m++) {
-          cyborgCtx.beginPath();
-          cyborgCtx.ellipse(headX + m * 14 + smoothLookX * 8, headY, Math.max(6, 86 - Math.abs(m) * 24), 112, 0, 0, Math.PI * 2);
-          cyborgCtx.stroke();
-        }
-        for (let p = -2; p <= 2; p++) {
-          const py = headY + p * 34;
-          const halfW = Math.sqrt(Math.max(0, 1 - Math.pow(p / 3.2, 2))) * 84;
-          cyborgCtx.beginPath();
-          cyborgCtx.moveTo(headX - halfW, py);
-          cyborgCtx.quadraticCurveTo(headX + smoothLookX * 12, py + 8, headX + halfW, py);
-          cyborgCtx.stroke();
-        }
+      // Facial feature contours: Brow ridge, nose bridge, jaw/chin, and glowing eyes
+      const eyeGeo = new THREE.SphereGeometry(0.11, 24, 24);
+      eyeGeo.scale(1.35, 0.75, 0.65);
 
-        // Cybernetic Temple Plate on Right Side
-        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.65)';
-        cyborgCtx.lineWidth = 1.4;
-        cyborgCtx.beginPath();
-        cyborgCtx.moveTo(headX + 42 + smoothLookX * 10, headY - 48);
-        cyborgCtx.lineTo(headX + 76 + smoothLookX * 12, headY - 24);
-        cyborgCtx.lineTo(headX + 74 + smoothLookX * 12, headY + 24);
-        cyborgCtx.lineTo(headX + 44 + smoothLookX * 10, headY + 46);
-        cyborgCtx.stroke();
+      const leftEyeMat = new THREE.MeshStandardMaterial({
+        color: 0xdbeafe,
+        emissive: 0x60a5fa,
+        emissiveIntensity: 1.6,
+        roughness: 0.15
+      });
+      const rightEyeMat = new THREE.MeshStandardMaterial({
+        color: 0xffedd5,
+        emissive: 0xf97316,
+        emissiveIntensity: 1.8,
+        roughness: 0.15
+      });
 
-        // Eyes that track the cursor smoothly
-        const eyeY = headY - 8 + smoothLookY * 6;
-        const leftEyeX = headX - 31 + smoothLookX * 10;
-        const rightEyeX = headX + 31 + smoothLookX * 10;
-        const pupilShiftX = smoothLookX * 6.5;
-        const pupilShiftY = smoothLookY * 4.5;
+      const leftEye = new THREE.Mesh(eyeGeo, leftEyeMat);
+      leftEye.position.set(-0.31, 0.08, 0.84);
+      headGroup.add(leftEye);
 
-        [leftEyeX, rightEyeX].forEach((ex, idx) => {
-          // Eye socket / visor frame
-          cyborgCtx.strokeStyle = idx === 1 ? '#f0c363' : 'rgba(255, 255, 255, 0.75)';
-          cyborgCtx.lineWidth = 1.6;
-          cyborgCtx.beginPath();
-          cyborgCtx.ellipse(ex, eyeY, 15, 8.5, 0, 0, Math.PI * 2);
-          cyborgCtx.stroke();
+      const rightEye = new THREE.Mesh(eyeGeo, rightEyeMat);
+      rightEye.position.set(0.31, 0.08, 0.84);
+      headGroup.add(rightEye);
 
-          // Glowing iris / optical lens
-          const px = ex + pupilShiftX;
-          const py = eyeY + pupilShiftY;
-          cyborgCtx.fillStyle = idx === 1 ? '#f0c363' : '#7dd3fc';
-          cyborgCtx.beginPath();
-          cyborgCtx.arc(px, py, 4.5, 0, Math.PI * 2);
-          cyborgCtx.fill();
+      // Nose bridge
+      const noseGeo = new THREE.ConeGeometry(0.12, 0.36, 4);
+      noseGeo.rotateX(0.25);
+      const noseMat = new THREE.MeshStandardMaterial({
+        color: 0x94a3b8,
+        roughness: 0.3,
+        metalness: 0.85
+      });
+      const noseMesh = new THREE.Mesh(noseGeo, noseMat);
+      noseMesh.position.set(0, -0.06, 0.94);
+      headGroup.add(noseMesh);
 
-          cyborgCtx.fillStyle = '#ffffff';
-          cyborgCtx.beginPath();
-          cyborgCtx.arc(px - 1.2, py - 1.2, 1.6, 0, Math.PI * 2);
-          cyborgCtx.fill();
-        });
+      // Neck & Collar structure
+      const neckGeo = new THREE.CylinderGeometry(0.42, 0.56, 0.75, 32);
+      const neckMat = new THREE.MeshStandardMaterial({
+        map: circuitTex,
+        color: 0x334155,
+        roughness: 0.35,
+        metalness: 0.85
+      });
+      const neckMesh = new THREE.Mesh(neckGeo, neckMat);
+      neckMesh.position.set(0, -1.15, -0.06);
+      headGroup.add(neckMesh);
 
-        // Subtle Nose Ridge & Jawline Accent
-        const noseX = headX + smoothLookX * 14;
-        const noseY = headY + 12 + smoothLookY * 7;
-        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.55)';
-        cyborgCtx.lineWidth = 1.4;
-        cyborgCtx.beginPath();
-        cyborgCtx.moveTo(noseX, noseY - 12);
-        cyborgCtx.lineTo(noseX + smoothLookX * 4, noseY + 14);
-        cyborgCtx.lineTo(noseX + 7, noseY + 18);
-        cyborgCtx.stroke();
+      let lookX = 0;
+      let lookY = 0;
+      const hClock = new THREE.Clock();
 
-        // Mouth / Tactical Comms Line
-        const mouthX = headX + smoothLookX * 11;
-        const mouthY = headY + 52 + smoothLookY * 8;
-        cyborgCtx.strokeStyle = 'rgba(240, 195, 99, 0.65)';
-        cyborgCtx.lineWidth = 1.6;
-        cyborgCtx.beginPath();
-        cyborgCtx.moveTo(mouthX - 22, mouthY);
-        cyborgCtx.quadraticCurveTo(mouthX, mouthY + 5, mouthX + 22, mouthY);
-        cyborgCtx.stroke();
+      function animateHeroCyborg() {
+        const t = hClock.getElapsedTime();
 
-        // Animated Holographic Scanline sweeping down the face
-        const scanY = headY - 110 + ((t * 68) % 220);
-        const scanGrad = cyborgCtx.createLinearGradient(headX, scanY - 10, headX, scanY + 10);
-        scanGrad.addColorStop(0, 'rgba(240, 195, 99, 0)');
-        scanGrad.addColorStop(0.5, 'rgba(240, 195, 99, 0.45)');
-        scanGrad.addColorStop(1, 'rgba(240, 195, 99, 0)');
-        cyborgCtx.fillStyle = scanGrad;
-        cyborgCtx.fillRect(headX - 95, scanY - 8, 190, 16);
+        lookX += (pointer.nx - lookX) * 0.075;
+        lookY += (pointer.ny - lookY) * 0.075;
 
-        cyborgCtx.restore();
-        requestAnimationFrame(drawCyborgFace);
+        headGroup.rotation.y = lookX * 0.45 + Math.sin(t * 0.7) * 0.04;
+        headGroup.rotation.x = -lookY * 0.32 + Math.cos(t * 0.6) * 0.025;
+        headGroup.position.y = -0.05 + Math.sin(t * 1.4) * 0.03;
+
+        // Subtle pupil/eye shift toward cursor
+        leftEye.position.x = -0.31 + lookX * 0.04;
+        leftEye.position.y = 0.08 - lookY * 0.03;
+        rightEye.position.x = 0.31 + lookX * 0.04;
+        rightEye.position.y = 0.08 - lookY * 0.03;
+
+        hComposer.render();
+        requestAnimationFrame(animateHeroCyborg);
       }
 
-      requestAnimationFrame(drawCyborgFace);
+      animateHeroCyborg();
 
-      /* -------------------------------------------------------------------
-         3. 3D Tilt on Service & Client Cards
-      -------------------------------------------------------------------- */
+      window.addEventListener('resize', () => {
+        const w = heroMount.clientWidth;
+        const h = Math.max(heroMount.clientHeight, 1);
+        hCamera.aspect = w / h;
+        hCamera.updateProjectionMatrix();
+        hRenderer.setSize(w, h);
+        hComposer.setSize(w, h);
+      });
+    }
+  </script>
+
+  <!-- =====================================================================
+       7. PAGE UI INTERACTIVITY, 3D CARD TILT & SCROLL REVEALS
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* 3D Tilt on Service & Client Cards */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         document.querySelectorAll('.tilt-3d').forEach((card) => {
           const maxTilt = card.classList.contains('client-card') ? 6 : 8;
@@ -1518,9 +1408,7 @@
         });
       }
 
-      /* -------------------------------------------------------------------
-         4. "What we offer" Mini Slideshow
-      -------------------------------------------------------------------- */
+      /* "What we offer" Mini Slideshow */
       const offerSlides = document.querySelectorAll('.offer-slide');
       const offerDots = document.querySelectorAll('.offer-dot');
       let offerIndex = 0;
@@ -1557,9 +1445,7 @@
         });
       });
 
-      /* -------------------------------------------------------------------
-         5. Hero "Latest From Us" Carousel
-      -------------------------------------------------------------------- */
+      /* Hero "Latest From Us" Carousel */
       const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
       const heroSlides = document.querySelectorAll('.hero-slide');
       const heroDots = document.querySelectorAll('.hero-dot');
@@ -1653,9 +1539,7 @@
         dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true));
       });
 
-      /* -------------------------------------------------------------------
-         6. Interactive Locations Map & Unified Detail Card
-      -------------------------------------------------------------------- */
+      /* Interactive Locations Map & Unified Detail Card */
       const locationData = {
         'south-luzon': {
           title: 'SOUTH LUZON',
@@ -1738,9 +1622,7 @@
       locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
       mapPins.forEach((pin) => pin.addEventListener('click', () => selectLocation(pin.getAttribute('data-location'))));
 
-      /* -------------------------------------------------------------------
-         7. Scroll Reveal & Metric Counters
-      -------------------------------------------------------------------- */
+      /* Scroll Reveal & Metric Counters */
       const revealEls = document.querySelectorAll('.reveal-up, .reveal-3d');
       const revealObserver = new IntersectionObserver(
         (entries) => {
@@ -1780,9 +1662,7 @@
       );
       counters.forEach((c) => counterObserver.observe(c));
 
-      /* -------------------------------------------------------------------
-         8. Floating Next-Section / Back-to-Top Button
-      -------------------------------------------------------------------- */
+      /* Floating Next-Section / Back-to-Top Button */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
       const sections = Array.from(document.querySelectorAll('.page-section'));
