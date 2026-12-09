@@ -19,10 +19,10 @@
         extend: {
           colors: {
             navy: {
-              950: '#0b192c',
-              900: '#0c1b30',
-              850: '#10233d',
-              800: '#152e4f',
+              950: '#070b12',
+              900: '#0b1019',
+              850: '#101824',
+              800: '#162030',
             },
             gold: {
               400: '#f0c363',
@@ -59,14 +59,10 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #0b192c;
-      color: #ffffff;
+      background-color: #07080c;
+      color: #f8fafc;
       overflow-x: hidden;
       zoom: 1.2;
-    }
-
-    body.is-preloading {
-      overflow: hidden;
     }
 
     .font-bebas {
@@ -117,11 +113,11 @@
       pointer-events: auto;
     }
 
-    /* 3D Scroll Reveal */
+    /* 3D Scroll Reveal + Voxel Convergence */
     .reveal-up,
     .reveal-3d {
       opacity: 0;
-      transform: perspective(1000px) translate3d(0, 26px, -32px) rotateX(5deg);
+      transform: perspective(1000px) translate3d(0, 26px, -36px) rotateX(6deg) scale(0.985);
       transform-origin: center bottom;
       backface-visibility: hidden;
       transition:
@@ -131,7 +127,7 @@
     .reveal-up.is-visible,
     .reveal-3d.is-visible {
       opacity: 1;
-      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
     }
 
     /* 3D Tilt Cards */
@@ -144,40 +140,19 @@
       transition: transform 0.06s linear, box-shadow 0.15s ease;
     }
 
-    /* Fullscreen 3D Hand-Touch Preloader */
-    #threePreloader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #08090c;
-      overflow: hidden;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-      transform-origin: center center;
-    }
-    #threePreloader.infect-surge {
-      transform: scale(1.55);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #preloaderMount {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    /* Tactical Grid & Cards */
-    .bg-tactical-grid {
-      background-color: #f8fafc;
+    /* Dark Tactical Grid & Cards */
+    .bg-dark-tactical {
+      background-color: #090c12;
       background-image:
-        linear-gradient(to right, rgba(15, 30, 54, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 30, 54, 0.045) 1px, transparent 1px);
-      background-size: 36px 36px;
+        radial-gradient(circle at 50% 18%, rgba(196, 181, 253, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
     .bg-navy-radar-grid {
-      background-color: #0b192c;
+      background-color: #0b1019;
       background-image:
         radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -186,21 +161,30 @@
     }
 
     .client-card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 14px -4px rgba(12, 27, 48, 0.06);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      background-color: rgba(17, 23, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .client-card:hover {
+      background-color: rgba(24, 32, 47, 0.98);
       border-color: #efc464;
-      box-shadow: 0 12px 24px -8px rgba(12, 27, 48, 0.14);
+      box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.85);
     }
 
-    .service-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    /* Accordion Step Strip Style */
+    .step-strip {
+      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      min-height: 290px;
     }
-    .service-card:hover {
-      box-shadow: 0 22px 36px -12px rgba(12, 27, 48, 0.42);
+    @media (min-width: 1024px) {
+      .step-strip {
+        flex: 0.72 1 0%;
+        height: 310px;
+      }
+      .step-strip.is-active {
+        flex: 2.55 1 0%;
+      }
     }
 
     .map-pin {
@@ -217,9 +201,9 @@
       width: 12px;
       height: 12px;
       border-radius: 9999px;
-      background-color: #0b192c;
+      background-color: #070b12;
       border: 2.5px solid #efc464;
-      box-shadow: 0 0 8px rgba(11, 25, 44, 0.8);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
       position: relative;
       z-index: 2;
     }
@@ -254,35 +238,7 @@
     }
   </style>
 </head>
-<body class="is-preloading antialiased selection:bg-gold-500 selection:text-navy-950">
-
-  <!-- =====================================================================
-       0. VOXEL / PIXEL HAND-TOUCH LOADING SCREEN (image_df4cdd.png)
-  ====================================================================== -->
-  <div id="threePreloader" aria-hidden="true">
-    <div id="preloaderMount"></div>
-
-    <div class="relative z-10 h-full w-full flex flex-col items-center justify-between py-8 px-6 pointer-events-none select-none">
-      <div class="flex items-center gap-2.5 bg-black/60 border border-gold-450/35 px-4 py-1.5 rounded-full backdrop-blur-md">
-        <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-6 h-8 object-contain" />
-        <span class="font-bebas text-gold-450 text-lg tracking-widest uppercase">DANAO SECURITY SERVICES INC</span>
-      </div>
-
-      <div class="text-center max-w-sm bg-black/65 border border-white/10 rounded-2xl px-6 py-3.5 backdrop-blur-md shadow-2xl">
-        <p id="loaderStatusTitle" class="font-bebas text-gold-450 text-lg tracking-widest uppercase">
-          SYNCHRONIZING DIGITAL &amp; PHYSICAL SECURITY
-        </p>
-        <div class="mt-2 w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
-          <div id="loaderBar" class="h-full w-0 bg-gradient-to-r from-[#ff6a1a] via-gold-400 to-white rounded-full transition-all duration-150"></div>
-        </div>
-        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-300 font-medium">
-          <span id="loaderStatusSub">Aligning voxel fingertip contact...</span>
-          <span id="loaderPct" class="text-gold-450 font-bold">0%</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
        1. GLOBAL HEADER
@@ -290,36 +246,36 @@
   <div id="global-header"></div>
 
   <!-- =====================================================================
-       2. HERO SECTION (3D PARTICLE FACE + "INTEGRATING TECHNOLOGY IN SECURITY" + RIGHT STACK)
+       2. HERO SECTION (VOXEL BUST + SCROLL MORPH INTO SITE ELEMENTS)
   ====================================================================== -->
   <section id="hero-section" class="page-section relative">
-    <div class="relative w-full min-h-[580px] sm:min-h-[630px] md:min-h-[660px] flex items-center overflow-hidden bg-[#07080b]">
-      <!-- Subtle Ambient Glow Behind Particle Bust -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_52%_52%,rgba(239,196,100,0.12)_0%,rgba(124,92,255,0.08)_38%,#07080b_82%)]"></div>
+    <div class="relative w-full min-h-[580px] sm:min-h-[630px] md:min-h-[660px] flex items-center overflow-hidden bg-[#06070a]">
+      <!-- Subtle Ambient Glow Matching image_dfb330.png -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(216,180,254,0.11)_0%,rgba(239,196,100,0.06)_42%,#06070a_84%)]"></div>
 
-      <!-- Interactive 3D Particle Face & Bust Canvas -->
-      <div id="heroParticleMount" class="absolute inset-0 z-[3]"></div>
+      <!-- Interactive 3D Voxel Face & Bust Canvas -->
+      <div id="heroVoxelMount" class="absolute inset-0 z-[3]"></div>
 
-      <!-- Gentle Edge Vignette (keeps cursor interaction active over the whole hero) -->
-      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#07080b]/85 via-transparent to-[#07080b]/85"></div>
+      <!-- Gentle Edge Vignette -->
+      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#06070a]/80 via-transparent to-[#06070a]/80"></div>
 
-      <!-- Hero Grid Content (Matching image_df3dd7.png Layout) -->
+      <!-- Hero Grid Content -->
       <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16 pointer-events-none">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
           <!-- Left Column: Tagline + Subtext -->
           <div class="lg:col-span-5 reveal-up is-visible">
             <h1 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold leading-[1.08] tracking-tight">
-              <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">Integrating Technology</span>
-              <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">In Security</span>
+              <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">Integrating Technology</span>
+              <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">In Security</span>
             </h1>
 
-            <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
+            <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
             </p>
           </div>
 
-          <!-- Center Spacer for 3D Particle Face / Bust -->
+          <!-- Center Spacer for 3D Voxel Bust -->
           <div class="hidden lg:block lg:col-span-3"></div>
 
           <!-- Right Column: Stacked "Latest From Us" (Top) & "What we offer" (Bottom) -->
@@ -462,8 +418,8 @@
     </div>
 
     <!-- Bottom 3-Column Metrics Bar -->
-    <div class="bg-navy-850 border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
-      <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/20 text-center">
+    <div class="bg-[#0b0f17] border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
+      <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
         <div class="py-1 px-2 sm:px-4 reveal-up">
           <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
             <span class="stat-counter" data-target="50">50</span>+
@@ -487,14 +443,14 @@
   </section>
 
   <!-- =====================================================================
-       3. MAIN LIGHT CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
+       3. DARK MAIN CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
   ====================================================================== -->
-  <main class="bg-tactical-grid text-slate-800">
+  <main class="bg-dark-tactical text-slate-100">
 
     <!-- SECTION A: CLIENTS -->
-    <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
+    <section id="clients-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
           CLIENTS
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
@@ -503,230 +459,203 @@
       <div class="scene-3d mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Stronghold Steel</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Stronghold Steel</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Northstar World Steel</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Northstar World Steel</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-pagss.png" alt="PAGSS" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">PAGSS</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">PAGSS</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Mactan Cebu Airport</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Mactan Cebu Airport</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Diamond Bay Tower</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Diamond Bay Tower</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Sur Beach Resort Boracay</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Sur Beach Resort Boracay</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Lime Hotel Boracay</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Lime Hotel Boracay</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">SN Aboitiz Power Group</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">SN Aboitiz Power Group</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Global-Estate Resorts</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Global-Estate Resorts</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Point Digital Finance</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Point Digital Finance</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">El Pueblo Condominium</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">El Pueblo Condominium</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up">
           <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">MN Electro Industrial</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">MN Electro Industrial</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
           <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Monte Cielo</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Monte Cielo</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
           <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Arden Botanical Estate</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Arden Botanical Estate</span>
         </div>
         <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-2 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
           <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="w-full h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-          <span class="hidden text-center font-bold text-xs text-navy-900 tracking-wide uppercase">Tierra Bella Subdivision</span>
+          <span class="hidden text-center font-bold text-xs text-slate-100 tracking-wide uppercase">Tierra Bella Subdivision</span>
         </div>
       </div>
     </section>
 
     <!-- SECTION B: OUR SERVICES -->
-    <section id="services-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
-      <div class="max-w-2xl reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+    <section id="services-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+      <div class="text-center max-w-2xl mx-auto reveal-up">
+        <div class="w-10 h-1 bg-gold-500 rounded-full mx-auto mb-2"></div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          FROM ASSESSMENT TO DEPLOYMENT
+        </p>
+        <h2 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">
           OUR SERVICES
         </h2>
-        <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
-        <p class="mt-3 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-          Proactive <span class="text-gold-600 font-semibold">protection</span> for businesses, residences, and high-profile individuals. Explore our core <span class="text-gold-600 font-semibold">security</span> services below—built on rapid response, visible deterrence, and uncompromising vigilance.
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+          Click or hover any security pillar below to expand its operational scope. Proactive <span class="text-gold-450 font-semibold">protection</span> for businesses, residences, and high-profile individuals.
         </p>
       </div>
 
-      <div class="scene-3d mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up">
-          <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=600&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Armed &amp; Unarmed Security
-              </h3>
-              <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
-                <li>Protect High Value Assets</li>
-                <li>Safety Concerns</li>
-                <li>Serve as Deterrent</li>
-                <li>CCTV Operation</li>
-                <li>Identify Hazards</li>
-                <li>Security Operations Center</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-2 text-center">
-              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
-                Read More
-              </a>
-            </div>
-          </div>
-        </article>
+      <div id="servicesAccordion" class="mt-10 flex flex-col lg:flex-row gap-3.5 items-stretch reveal-up">
 
-        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 80ms;">
-          <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11m-14 0h14m-14 0v6a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-6" />
-            </svg>
-          </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Vehicle Patrol
-              </h3>
-              <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
-                <li>Randomized Routine Patrols</li>
-                <li>Alarm &amp; Incident Response</li>
-                <li>Lock-Up &amp; Unlock Services</li>
-                <li>Prevent Burglary &amp; Theft</li>
-                <li>Visible Crime Deterrence</li>
-                <li>Perimeter &amp; Hazard Checks</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-2 text-center">
-              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
-                Read More
+        <!-- Strip 01 -->
+        <div data-step-strip class="step-strip relative rounded-3xl bg-[#111622] text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none">01</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Armed &amp; Unarmed Security</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Disciplined perimeter guarding, high-value asset protection, CCTV operation, and Security Operations Center monitoring.
+              </p>
+              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
               </a>
             </div>
           </div>
-        </article>
 
-        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 160ms;">
-          <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
-            </svg>
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">01</span>
+              <span>Armed &amp; Unarmed</span>
+            </span>
           </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=600&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Emergency Response
-              </h3>
-              <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
-                <li>Rapid Incident Deployment</li>
-                <li>Alarm Verification &amp; Dispatch</li>
-                <li>Medical &amp; Fire Coordination</li>
-                <li>Crisis &amp; Crowd Control</li>
-                <li>Perimeter Lockdown</li>
-                <li>Post-Incident Reporting</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-2 text-center">
-              <a href="whatwedo.html?service=emergency-response#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
-                Read More
-              </a>
-            </div>
-          </div>
-        </article>
+        </div>
 
-        <article class="service-card tilt-3d relative bg-navy-900 text-white rounded-2xl overflow-visible shadow-lg flex flex-col reveal-up" style="transition-delay: 240ms;">
-          <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/15 shadow-md flex items-center justify-center absolute -top-3.5 -right-2.5 z-20 text-white">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div class="h-44 w-full overflow-hidden rounded-t-2xl bg-navy-800">
-            <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center" />
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="text-white font-bold text-sm text-center pb-3 border-b border-white/15">
-                Executive Protection
-              </h3>
-              <ul class="mt-3.5 space-y-1.5 text-[11px] text-slate-300 list-disc list-inside">
-                <li>Close Personal Protection</li>
-                <li>Secure Ground Transportation</li>
-                <li>Advance Route Reconnaissance</li>
-                <li>Travel &amp; Event Security</li>
-                <li>Threat &amp; Risk Assessment</li>
-                <li>Discreet Residential Security</li>
-              </ul>
-            </div>
-            <div class="mt-6 pt-2 text-center">
-              <a href="whatwedo.html?service=executive-protection#services-provided" class="text-gold-450 hover:text-white text-xs font-semibold underline underline-offset-4 transition-colors">
-                Read More
+        <!-- Strip 02 -->
+        <div data-step-strip class="step-strip relative rounded-3xl bg-gold-500 text-navy-950 p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none">02</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-navy-950">Vehicle Patrol</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-navy-950 font-medium leading-relaxed">
+                Randomized mobile patrol routes, alarm response, lock-up/unlock routines, and visible crime deterrence across expansive sites.
+              </p>
+              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="inline-block mt-3 text-xs font-extrabold text-navy-950 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
               </a>
             </div>
           </div>
-        </article>
+
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">02</span>
+              <span>Vehicle Patrol</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Strip 03 -->
+        <div data-step-strip class="step-strip is-active relative rounded-3xl bg-[#182132] text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/15">
+          <div class="flex items-start justify-between gap-4 relative z-10">
+            <div data-step-body class="opacity-100 transition-opacity duration-300 max-w-md">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Emergency Response</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                We deploy rapid incident teams, verify alarms, coordinate fire and medical response, and execute perimeter lockdowns through structured crisis protocols.
+              </p>
+              <a href="whatwedo.html?service=emergency-response#services-provided" class="inline-block mt-3.5 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/50 select-none shrink-0">03</span>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 bg-navy-950 border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">03</span>
+              <span>Emergency Response</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Strip 04 -->
+        <div data-step-strip class="step-strip relative rounded-3xl bg-[#222b3d] text-white p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-slate-300 select-none">04</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">Executive Protection</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">
+                Close personal protection, secure ground transit, advance route reconnaissance, and discreet threat assessment for executives.
+              </p>
+              <a href="whatwedo.html?service=executive-protection#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow border border-white/10">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">04</span>
+              <span>Executive Protection</span>
+            </span>
+          </div>
+        </div>
+
       </div>
 
       <div class="mt-10 text-center reveal-up">
-        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-sm underline underline-offset-4 transition-colors">
+        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-gold-450 hover:text-white font-bold text-sm underline underline-offset-4 transition-colors">
           <span>Other Services</span>
         </a>
       </div>
     </section>
 
     <!-- SECTION C: LOCATIONS -->
-    <section id="locations-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+    <section id="locations-section" data-voxel-target class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="reveal-up">
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
           LOCATIONS
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
-        <p class="mt-3 text-xs sm:text-sm text-slate-600 font-medium max-w-xl">
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 font-medium max-w-xl">
           Strategic deployment hubs and active client installations across Luzon and the Visayas. Select a highlighted region or pin to view local operations.
         </p>
       </div>
 
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-navy-800 flex flex-col justify-between reveal-up">
+        <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-white/10 flex flex-col justify-between reveal-up">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
               PHILIPPINES
@@ -775,11 +704,11 @@
           </div>
         </div>
 
-        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622] rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
               <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/20 to-transparent"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#101622] via-[#101622]/25 to-transparent"></div>
             </div>
 
             <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
@@ -810,27 +739,27 @@
     </section>
 
     <!-- SECTION D: ABOUT US -->
-    <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
-      <div class="bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-6 sm:p-10 shadow-sm reveal-up">
-        <div class="pb-5 border-b border-slate-200">
-          <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase">
+    <section id="about-us" data-voxel-target class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
+      <div class="bg-[#101622]/95 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
+        <div class="pb-5 border-b border-white/10">
+          <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
           </h2>
           <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
         </div>
 
         <div class="mt-6 space-y-4">
-          <p class="text-xs sm:text-sm md:text-[15px] text-slate-700 leading-relaxed font-normal">
-            Registered with the SEC on September 12, 2024 (<strong class="text-navy-900 font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-navy-900 font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
+          <p class="text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed font-normal">
+            Registered with the SEC on September 12, 2024 (<strong class="text-white font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-white font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
           </p>
 
           <div class="pt-3 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Professionalism</span>
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Reliability</span>
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-[11px] font-semibold tracking-wide">Excellence</span>
-            <span class="px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[11px] font-semibold tracking-wide">Innovation</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Professionalism</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Reliability</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Excellence</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Innovation</span>
           </div>
         </div>
       </div>
@@ -841,7 +770,7 @@
   <!-- =====================================================================
        4. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" class="page-section bg-navy-900 border-t border-white/10 text-slate-200">
+  <footer id="footer-section" data-voxel-target class="page-section bg-[#06080d] border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
@@ -910,7 +839,7 @@
   </button>
 
   <!-- =====================================================================
-       6. THREE.JS MODULE: WIREFRAME-TO-HUMAN HAND PRELOADER + INTERACTIVE PARTICLE FACE
+       6. THREE.JS VOXEL BUST (image_dfb330.png) + SCROLL MORPH INTO SITE PARTS
   ====================================================================== -->
   <script type="module">
     import * as THREE from 'three';
@@ -918,243 +847,9 @@
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-    const pointer = {
-      nx: 0,
-      ny: 0,
-      worldX: 0,
-      worldY: 0,
-      active: false
-    };
+    const heroMount = document.getElementById('heroVoxelMount');
+    const heroSection = document.getElementById('hero-section');
 
-    window.addEventListener('pointermove', (e) => {
-      pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-      pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-      pointer.active = true;
-    }, { passive: true });
-
-   /* -------------------------------------------------------------------
-       VOXEL / PIXEL HAND-TOUCH PRELOADER (image_df4cdd.png)
-    -------------------------------------------------------------------- */
-    const preloaderEl = document.getElementById('threePreloader');
-    const mountEl = document.getElementById('preloaderMount');
-    const barEl = document.getElementById('loaderBar');
-    const pctEl = document.getElementById('loaderPct');
-    const titleEl = document.getElementById('loaderStatusTitle');
-    const subEl = document.getElementById('loaderStatusSub');
-
-    if (mountEl && preloaderEl) {
-      const pScene = new THREE.Scene();
-      pScene.background = new THREE.Color('#08090c');
-
-      const pCamera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
-      pCamera.position.set(0, 0.15, 5.8);
-
-      const pRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      pRenderer.setSize(window.innerWidth, window.innerHeight);
-      pRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      pRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      pRenderer.toneMappingExposure = 1.15;
-      mountEl.appendChild(pRenderer.domElement);
-
-      const pComposer = new EffectComposer(pRenderer);
-      pComposer.addPass(new RenderPass(pScene, pCamera));
-      const pBloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.52, 0.4, 0.85);
-      pComposer.addPass(pBloom);
-
-      pScene.add(new THREE.AmbientLight(0xffffff, 0.65));
-      const keyLight = new THREE.DirectionalLight(0xfff1e6, 2.2);
-      keyLight.position.set(2.5, 3.5, 4.0);
-      pScene.add(keyLight);
-
-      const wireGlowLight = new THREE.PointLight(0xff6a2b, 8, 12);
-      wireGlowLight.position.set(-2.2, 1.0, 2.5);
-      pScene.add(wireGlowLight);
-
-      // Build voxelized/pixelated hand rig: left = orange voxel-grid hand, right = shaded voxel human hand
-      function buildVoxelHandRig(isLeftOrangeGrid) {
-        const group = new THREE.Group();
-        const dir = isLeftOrangeGrid ? 1 : -1;
-        const voxelSize = 0.068;
-        const voxelGeo = new THREE.BoxGeometry(voxelSize, voxelSize, voxelSize);
-
-        const gridMat = new THREE.MeshBasicMaterial({
-          color: 0xff6d38,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.82
-        });
-
-        const voxelSkinMat = new THREE.MeshStandardMaterial({
-          color: 0xd99b7c,
-          roughness: 0.48,
-          metalness: 0.05,
-          flatShading: true
-        });
-
-        const voxelTransforms = [];
-
-        // Helper to sample voxel blocks along a 3D line segment
-        function addVoxelSegment(p0, p1, radius, step = 0.068, extraScale = 1.0) {
-          const start = new THREE.Vector3(p0[0] * dir, p0[1], p0[2]);
-          const end = new THREE.Vector3(p1[0] * dir, p1[1], p1[2]);
-          const segVec = new THREE.Vector3().subVectors(end, start);
-          const length = segVec.length();
-          const steps = Math.max(1, Math.ceil(length / step));
-
-          for (let i = 0; i <= steps; i++) {
-            const t = i / steps;
-            const center = new THREE.Vector3().lerpVectors(start, end, t);
-            const r = radius * (1.0 - t * 0.16);
-            const ringCount = Math.max(4, Math.ceil((Math.PI * 2 * r) / step));
-
-            for (let a = 0; a < ringCount; a++) {
-              const ang = (a / ringCount) * Math.PI * 2;
-              const vx = center.x + Math.cos(ang) * r * 0.45;
-              const vy = center.y + Math.sin(ang) * r * 0.75;
-              const vz = center.z + Math.sin(ang) * r;
-              voxelTransforms.push({
-                pos: new THREE.Vector3(vx, vy, vz),
-                scale: extraScale
-              });
-            }
-          }
-        }
-
-        // Forearm + wrist voxels
-        addVoxelSegment([2.25, -0.34, 0], [0.92, -0.06, 0], 0.34, voxelSize * 1.05, 1.02);
-
-        // Palm voxels
-        addVoxelSegment([0.92, -0.05, -0.22], [0.35, -0.02, -0.22], 0.24, voxelSize, 1.0);
-        addVoxelSegment([0.92, -0.04,  0.00], [0.35, -0.01,  0.00], 0.25, voxelSize, 1.0);
-        addVoxelSegment([0.92, -0.05,  0.22], [0.35, -0.02,  0.22], 0.22, voxelSize, 1.0);
-
-        // Extended Index Finger reaching directly to center touch point
-        addVoxelSegment([0.36, 0.02, -0.22], [-0.72, 0.06, -0.22], 0.068, voxelSize * 0.92, 1.02);
-
-        // Curled Middle, Ring, and Pinky fingers (matching image_df4cdd.png)
-        addVoxelSegment([0.35,  0.01, -0.04], [-0.02, -0.26, -0.04], 0.066, voxelSize * 0.95, 1.0);
-        addVoxelSegment([0.34,  0.00,  0.14], [ 0.02, -0.28,  0.14], 0.062, voxelSize * 0.95, 1.0);
-        addVoxelSegment([0.32, -0.01,  0.30], [ 0.08, -0.24,  0.30], 0.054, voxelSize * 0.95, 1.0);
-
-        // Thumb voxels
-        addVoxelSegment([0.52, -0.04, -0.28], [0.12, -0.24, -0.44], 0.072, voxelSize * 0.95, 1.0);
-
-        const instanced = new THREE.InstancedMesh(
-          voxelGeo,
-          isLeftOrangeGrid ? gridMat : voxelSkinMat,
-          voxelTransforms.length
-        );
-
-        const dummy = new THREE.Object3D();
-        voxelTransforms.forEach((vt, idx) => {
-          dummy.position.copy(vt.pos);
-          dummy.rotation.set(0, 0, 0);
-          dummy.scale.setScalar(vt.scale);
-          dummy.updateMatrix();
-          instanced.setMatrixAt(idx, dummy.matrix);
-        });
-        instanced.instanceMatrix.needsUpdate = true;
-        group.add(instanced);
-
-        return group;
-      }
-
-      const leftVoxelHand = buildVoxelHandRig(true);
-      leftVoxelHand.position.set(-2.35, 0.25, 0);
-      pScene.add(leftVoxelHand);
-
-      const rightVoxelHand = buildVoxelHandRig(false);
-      rightVoxelHand.position.set(2.35, -0.25, 0);
-      pScene.add(rightVoxelHand);
-
-      // Fingertip touch voxel spark
-      const touchDot = new THREE.Mesh(
-        new THREE.BoxGeometry(0.11, 0.11, 0.11),
-        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 })
-      );
-      touchDot.position.set(0, 0.06, -0.22);
-      pScene.add(touchDot);
-
-      let progress = 0;
-      let loadedFlag = false;
-      let finished = false;
-      let touchTime = 0;
-      const clock = new THREE.Clock();
-
-      window.addEventListener('load', () => { loadedFlag = true; });
-      setTimeout(() => { loadedFlag = true; }, 1400);
-
-      function animatePreloader() {
-        const t = clock.getElapsedTime();
-        if (!finished) {
-          const target = loadedFlag ? 100 : 88;
-          progress += (target - progress) * 0.05;
-          if (loadedFlag && progress > 98.5) progress = 100;
-        }
-
-        const pct = Math.round(progress);
-        if (barEl) barEl.style.width = `${pct}%`;
-        if (pctEl) pctEl.textContent = `${pct}%`;
-
-        // Index fingertips meet right at x = 0 as progress approaches 100%
-        const reach = Math.min(1, 0.45 + (progress / 100) * 0.55);
-        const gap = 1.15 * (1 - reach);
-
-        leftVoxelHand.position.x = -1.90 - gap;
-        leftVoxelHand.position.y = 0.24 * (1 - reach * 0.85) + Math.sin(t * 1.5) * 0.025;
-        leftVoxelHand.rotation.y = pointer.nx * 0.16;
-        leftVoxelHand.rotation.x = -pointer.ny * 0.1;
-
-        rightVoxelHand.position.x = 1.90 + gap;
-        rightVoxelHand.position.y = -0.20 * (1 - reach * 0.85) + Math.cos(t * 1.5) * 0.025;
-        rightVoxelHand.rotation.y = pointer.nx * 0.16;
-        rightVoxelHand.rotation.x = -pointer.ny * 0.1;
-
-        const isTouching = pct >= 100;
-        touchDot.material.opacity = isTouching ? 0.95 : Math.max(0, (reach - 0.85) * 4);
-        touchDot.rotation.set(t * 2.5, t * 3.0, 0);
-
-        if (isTouching && !finished) {
-          finished = true;
-          touchTime = t;
-          if (titleEl) titleEl.textContent = 'CONNECTION ESTABLISHED';
-          if (subEl) subEl.textContent = 'Loading security command interface...';
-        }
-
-        if (finished) {
-          const dt = t - touchTime;
-          touchDot.scale.setScalar(1 + dt * 9);
-          if (dt > 0.45) {
-            preloaderEl.classList.add('infect-surge');
-            document.body.classList.remove('is-preloading');
-            setTimeout(() => {
-              pRenderer.dispose();
-              preloaderEl.remove();
-            }, 680);
-            return;
-          }
-        }
-
-        pComposer.render();
-        requestAnimationFrame(animatePreloader);
-      }
-
-      animatePreloader();
-
-      window.addEventListener('resize', () => {
-        if (!preloaderEl || !preloaderEl.parentNode) return;
-        pCamera.aspect = window.innerWidth / window.innerHeight;
-        pCamera.updateProjectionMatrix();
-        pRenderer.setSize(window.innerWidth, window.innerHeight);
-        pComposer.setSize(window.innerWidth, window.innerHeight);
-      });
-    }
-
-    /* -------------------------------------------------------------------
-       2. HERO: INTERACTIVE 3D PARTICLE FACE & BUST FOLLOWING CURSOR
-          (Inspired by image_df3dd7.png & image_df3e1c.png)
-    -------------------------------------------------------------------- */
-    const heroMount = document.getElementById('heroParticleMount');
     if (heroMount) {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(
@@ -1163,7 +858,7 @@
         0.1,
         100
       );
-      camera.position.set(0, 0.15, 4.6);
+      camera.position.set(0, 0.14, 4.55);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -1178,146 +873,256 @@
       composer.addPass(new RenderPass(scene, camera));
       const bloomPass = new UnrealBloomPass(
         new THREE.Vector2(heroMount.clientWidth, heroMount.clientHeight),
-        0.42,
-        0.35,
-        0.85
+        0.38,
+        0.32,
+        0.88
       );
       composer.addPass(bloomPass);
 
-      // Generate a dense 3D point cloud forming a human head, neck, shoulders & subtle facial contours
-      const PARTICLE_COUNT = 22000;
-      const basePositions = new Float32Array(PARTICLE_COUNT * 3);
-      const currentPositions = new Float32Array(PARTICLE_COUNT * 3);
-      const velocities = new Float32Array(PARTICLE_COUNT * 3);
-      const colors = new Float32Array(PARTICLE_COUNT * 3);
+      const VOXEL_COUNT = 14000;
+      const basePositions = new Float32Array(VOXEL_COUNT * 3);
+      const morphedPositions = new Float32Array(VOXEL_COUNT * 3);
+      const currentPositions = new Float32Array(VOXEL_COUNT * 3);
+      const velocities = new Float32Array(VOXEL_COUNT * 3);
+      const colors = new Float32Array(VOXEL_COUNT * 3);
 
-      // Deterministic pseudo-random helper
-      let seed = 1337;
+      let seed = 8821;
       function rand() {
         seed = (seed * 16807) % 2147483647;
         return (seed - 1) / 2147483646;
       }
 
-      const colGold = new THREE.Color(0xefc464);
+      const colGold = new THREE.Color(0xeab308);
+      const colWarmAmber = new THREE.Color(0xf59e0b);
       const colWhite = new THREE.Color(0xf8fafc);
-      const colSoftViolet = new THREE.Color(0xc4b5fd);
+      const colLavender = new THREE.Color(0xd8b4fe);
       const tempCol = new THREE.Color();
 
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        const i3 = i * 3;
-        let x = 0, y = 0, z = 0;
+      // Sculpted bust matching image_dfb330.png: fuller upper cranium/hair swept slightly right,
+      // solid rounded face/jaw/chin, distinct nose & brow/eye contours, neck, and sloping shoulders
+      function sampleBustPoint(i) {
+        const pick = rand();
 
-        const rPick = rand();
-        if (rPick < 0.62) {
-          // Sculpted head + jawline + brow/nose/eye-socket modulation
+        if (pick < 0.56) {
+          // Head & hair volume
           const u = rand() * Math.PI * 2;
           const v = Math.acos(2 * rand() - 1);
-          const shellJitter = 0.96 + rand() * 0.06;
 
-          let hx = Math.sin(v) * Math.cos(u);
-          let hy = Math.cos(v);
-          let hz = Math.sin(v) * Math.sin(u);
+          const ux = Math.sin(v) * Math.cos(u); // -1 left .. +1 right
+          const uy = Math.cos(v);              // -1 chin .. +1 crown
+          const uz = Math.sin(v) * Math.sin(u); // +1 front .. -1 back
 
-          // Taper lower face into chin/jawline
-          const jawFactor = hy < 0 ? 1.0 - Math.abs(hy) * 0.34 : 1.0 + hy * 0.06;
-          x = hx * 0.78 * jawFactor * shellJitter;
-          y = hy * 1.05 * shellJitter + 0.35;
-          z = hz * 0.84 * jawFactor * shellJitter;
+          const normY = (uy + 1) * 0.5; // 0 (chin) .. 1 (crown)
+          let y = -0.34 + normY * 1.62;
 
-          // Front-facing facial relief (brow ridge, eye sockets, nose bridge, cheekbones)
-          if (hz > 0.15) {
-            const frontWeight = (hz - 0.15) / 0.85;
-            // Brow ridge around y = 0.56
-            const brow = Math.exp(-Math.pow((y - 0.56) / 0.09, 2)) * 0.08;
-            // Eye sockets around x = +-0.27, y = 0.42
-            const eyeL = Math.exp(-(Math.pow((x + 0.27) / 0.12, 2) + Math.pow((y - 0.42) / 0.08, 2))) * -0.14;
-            const eyeR = Math.exp(-(Math.pow((x - 0.27) / 0.12, 2) + Math.pow((y - 0.42) / 0.08, 2))) * -0.14;
-            // Nose bridge along x = 0, y in [0.15..0.52]
-            const nose = Math.exp(-Math.pow(x / 0.085, 2)) *
-              (y > 0.12 && y < 0.54 ? 0.16 * (1 - Math.abs(y - 0.30) / 0.26) : 0);
+          // Fuller rounded crown/hair on top & slight right-side hair mass like image_dfb330.png
+          const hairBoost = normY > 0.52
+            ? 1.0 + Math.pow((normY - 0.52) / 0.48, 1.3) * 0.14
+            : 1.0;
 
-            z += (brow + eyeL + eyeR + nose) * frontWeight;
+          // Jawline tapers smoothly from cheekbones down to a compact chin
+          const jawFactor = uy < 0.08
+            ? 0.54 + 0.46 * Math.pow(Math.max(0, (uy + 1) / 1.08), 0.78)
+            : 1.02;
+
+          let x = ux * 0.76 * jawFactor * hairBoost;
+          let z = uz * 0.84 * (uy < 0 ? 0.75 + 0.25 * (uy + 1) : hairBoost);
+
+          // Slight right-side hair/crown fullness matching image_dfb330.png
+          if (normY > 0.45 && ux > 0.1) {
+            x += ux * 0.08 * ((normY - 0.45) / 0.55);
+            y += 0.04 * ((normY - 0.45) / 0.55);
           }
-        } else if (rPick < 0.76) {
-          // Neck cylinder
+
+          // Front facial relief (brow, recessed eyes, nose bridge/tip, chin)
+          if (z > 0.14) {
+            const frontW = Math.min(1, (z - 0.14) / 0.68);
+
+            // Brow ridge
+            const brow = Math.exp(-Math.pow((y - 0.64) / 0.08, 2)) * 0.09;
+
+            // Eye sockets
+            const eL = Math.exp(-(Math.pow((x + 0.25) / 0.11, 2) + Math.pow((y - 0.48) / 0.065, 2)));
+            const eR = Math.exp(-(Math.pow((x - 0.25) / 0.11, 2) + Math.pow((y - 0.48) / 0.065, 2)));
+            const eyes = -(eL + eR) * 0.14;
+
+            // Nose bridge & tip
+            const noseSpan = (y > 0.18 && y < 0.62) ? Math.sin(((y - 0.18) / 0.44) * Math.PI) : 0;
+            const nose = Math.exp(-Math.pow(x / 0.075, 2)) * noseSpan * 0.21;
+
+            // Subtle chin definition
+            const chin = Math.exp(-Math.pow(x / 0.18, 2)) * Math.exp(-Math.pow((y + 0.24) / 0.09, 2)) * 0.07;
+
+            z += (brow + eyes + nose + chin) * frontW;
+          }
+
+          // Slight organic voxel grain along outer surface
+          const grain = 0.96 + rand() * 0.06;
+          return { x: x * grain, y: y * grain, z: z * grain, region: 'head' };
+        } else if (pick < 0.70) {
+          // Neck column
           const theta = rand() * Math.PI * 2;
           const h = rand();
-          const rad = (0.38 + (1 - h) * 0.07) * (0.94 + rand() * 0.08);
-          x = Math.cos(theta) * rad;
-          y = -0.62 - h * 0.45;
-          z = Math.sin(theta) * rad * 0.92 - 0.04;
+          const rad = (0.37 - h * 0.03) * (0.95 + rand() * 0.07);
+          return {
+            x: Math.cos(theta) * rad,
+            y: -0.32 - h * 0.46,
+            z: Math.sin(theta) * rad * 0.92 - 0.02,
+            region: 'neck'
+          };
         } else {
-          // Shoulders / upper bust sweeping outward
-          const tAngle = (rand() - 0.5) * Math.PI * 0.92;
-          const depthT = (rand() - 0.5) * 0.75;
-          const spread = 1.65;
-          x = Math.sin(tAngle) * spread;
-          y = -1.05 - Math.pow(Math.abs(tAngle), 1.45) * 0.32 + (rand() - 0.5) * 0.08;
-          z = depthT * 0.75 * Math.cos(tAngle * 0.5) - 0.12;
+          // Wide sloping shoulders & chest bust
+          const t = (rand() - 0.5) * 2; // -1 left .. +1 right
+          const depth = (rand() - 0.5) * 2; // -1 back .. +1 front
+          const shoulderX = t * 1.88;
+          const shoulderY = -0.76 - Math.pow(Math.abs(t), 1.38) * 0.34 + (rand() - 0.5) * 0.07;
+          const shoulderZ = depth * 0.44 * Math.sqrt(Math.max(0.15, 1 - t * t * 0.65)) - 0.1;
+
+          // Subtle shirt/collar V-curve near center chest
+          const collarDist = Math.abs(shoulderY - (-0.82 - Math.pow(t * 0.65, 2) * 0.22));
+          const isCollar = collarDist < 0.025 && depth > 0.1 ? 1 : 0;
+
+          return {
+            x: shoulderX,
+            y: shoulderY,
+            z: shoulderZ,
+            region: isCollar ? 'collar' : 'shoulder',
+            sideT: t
+          };
+        }
+      }
+
+      // Build structured "site element" formation for scroll morph (rows/frames aligned with sections below)
+      const siteFrameSlots = [
+        { cx: 0.0, cy: 0.55, w: 2.6, h: 0.32 },  // Clients grid band
+        { cx: 0.0, cy: 0.05, w: 2.9, h: 0.34 },  // Services step-strip band
+        { cx: 0.0, cy: -0.45, w: 2.7, h: 0.32 }, // Locations map & card band
+        { cx: 0.0, cy: -0.92, w: 2.4, h: 0.24 }  // About Us band
+      ];
+
+      for (let i = 0; i < VOXEL_COUNT; i++) {
+        const i3 = i * 3;
+        const pt = sampleBustPoint(i);
+
+        basePositions[i3] = pt.x;
+        basePositions[i3 + 1] = pt.y;
+        basePositions[i3 + 2] = pt.z;
+
+        currentPositions[i3] = pt.x;
+        currentPositions[i3 + 1] = pt.y;
+        currentPositions[i3 + 2] = pt.z;
+
+        // Morph target forms structured architectural site-element strips/frames when scrolling
+        const slot = siteFrameSlots[i % siteFrameSlots.length];
+        const edgePick = rand();
+        let mx = slot.cx;
+        let my = slot.cy;
+        if (edgePick < 0.35) {
+          mx += (rand() - 0.5) * slot.w;
+          my += (rand() < 0.5 ? 1 : -1) * (slot.h * 0.5);
+        } else if (edgePick < 0.65) {
+          mx += (rand() < 0.5 ? 1 : -1) * (slot.w * 0.5);
+          my += (rand() - 0.5) * slot.h;
+        } else {
+          mx += (rand() - 0.5) * slot.w * 0.96;
+          my += (rand() - 0.5) * slot.h * 0.85;
+        }
+        morphedPositions[i3] = mx;
+        morphedPositions[i3 + 1] = my;
+        morphedPositions[i3 + 2] = (rand() - 0.5) * 0.35 - 0.4;
+
+        // Color palette matching image_dfb330.png: white/lavender face & golden-amber right shoulder/lower edge
+        if (pt.region === 'collar') {
+          tempCol.copy(colWhite);
+        } else if (pt.region === 'shoulder' && (pt.sideT > 0.15 || pt.y < -0.92)) {
+          tempCol.copy(colGold).lerp(colWarmAmber, rand() * 0.55);
+        } else if (pt.region === 'neck') {
+          tempCol.copy(colLavender).lerp(colGold, 0.22 + rand() * 0.25);
+        } else {
+          tempCol.copy(colWhite).lerp(colLavender, 0.25 + rand() * 0.35);
         }
 
-        basePositions[i3] = x;
-        basePositions[i3 + 1] = y;
-        basePositions[i3 + 2] = z;
-
-        currentPositions[i3] = x;
-        currentPositions[i3 + 1] = y;
-        currentPositions[i3 + 2] = z;
-
-        // Color blend matching image_df3dd7.png: crisp white/violet upper face & gold lower/edge highlights
-        if (y < -0.55 || rand() < 0.22) {
-          tempCol.copy(colGold).lerp(colWhite, rand() * 0.35);
-        } else {
-          tempCol.copy(colWhite).lerp(colSoftViolet, rand() * 0.32);
-        }
         colors[i3] = tempCol.r;
         colors[i3 + 1] = tempCol.g;
         colors[i3 + 2] = tempCol.b;
       }
 
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
-      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-      const pMat = new THREE.PointsMaterial({
-        size: 0.022,
+      const mat = new THREE.PointsMaterial({
+        size: 0.025,
         vertexColors: true,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.92,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
 
       const bustGroup = new THREE.Group();
-      bustGroup.position.set(0.05, 0.02, 0);
-      const pointsMesh = new THREE.Points(pGeo, pMat);
-      bustGroup.add(pointsMesh);
+      bustGroup.position.set(0.04, -0.02, 0);
+      const voxelMesh = new THREE.Points(geo, mat);
+      bustGroup.add(voxelMesh);
       scene.add(bustGroup);
 
-      // Raycaster to project cursor onto a plane through the face for direct particle repulsion/swirl
+      const pointer = { nx: 0, ny: 0, active: false };
+      let smoothLookX = 0;
+      let smoothLookY = 0;
+      let scrollMorphMix = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+        pointer.active = true;
+      }, { passive: true });
+
+      function getScrollMorphTarget() {
+        if (!heroSection) return 0;
+        const heroHeight = Math.max(heroSection.offsetHeight, 500);
+        return Math.max(0, Math.min(1, window.scrollY / (heroHeight * 0.75)));
+      }
+
+      // Highlight visible site sections as voxels transition into site elements
+      const voxelTargets = Array.from(document.querySelectorAll('[data-voxel-target]'));
+      function updateSiteElementVoxelState(mix) {
+        voxelTargets.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
+          sec.style.borderColor = (mix > 0.25 && inView) ? 'rgba(239, 196, 100, 0.28)' : '';
+        });
+      }
+
       const raycaster = new THREE.Raycaster();
       const pointerNdc = new THREE.Vector2();
       const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.35);
       const hitPoint = new THREE.Vector3();
       const localCursor = new THREE.Vector3();
-
-      let smoothLookX = 0;
-      let smoothLookY = 0;
       const clock = new THREE.Clock();
 
-      function animateParticles() {
+      function animateVoxels() {
         const dt = Math.min(clock.getDelta(), 0.033);
         const elapsed = clock.getElapsedTime();
 
-        // Smoothly turn the 3D particle bust toward cursor
-        smoothLookX += (pointer.nx - smoothLookX) * 0.07;
-        smoothLookY += (pointer.ny - smoothLookY) * 0.07;
+        const targetMix = getScrollMorphTarget() ?? 0;
+        scrollMorphMix += (targetMix - scrollMorphMix) * 0.085;
+        updateSiteElementVoxelState(scrollMorphMix);
 
-        bustGroup.rotation.y = smoothLookX * 0.52 + Math.sin(elapsed * 0.65) * 0.04;
-        bustGroup.rotation.x = -smoothLookY * 0.32 + Math.cos(elapsed * 0.55) * 0.025;
-        bustGroup.position.y = 0.02 + Math.sin(elapsed * 1.3) * 0.025;
+        const lookWeight = 1.0 - scrollMorphMix * 0.85;
+        smoothLookX += (pointer.nx - smoothLookX) * 0.09;
+        smoothLookY += (pointer.ny - smoothLookY) * 0.09;
 
-        // Convert cursor into bustGroup local space for interactive particle scatter & swirl
+        bustGroup.rotation.y = smoothLookX * 0.55 * lookWeight + Math.sin(elapsed * 0.65) * 0.025;
+        bustGroup.rotation.x = -smoothLookY * 0.34 * lookWeight + Math.cos(elapsed * 0.55) * 0.018;
+        bustGroup.position.y = -0.02 + scrollMorphMix * 0.28 + Math.sin(elapsed * 1.3) * 0.018;
+
+        const heroRect = heroSection.getBoundingClientRect();
+        if (heroRect.bottom > 0) {
+          heroMount.style.opacity = String(Math.max(0, 1 - Math.max(0, scrollMorphMix - 0.85) * 6.5));
+        } else {
+          heroMount.style.opacity = '0';
+        }
+
         let hasCursorHit = false;
         if (pointer.active) {
           pointerNdc.set(pointer.nx, -pointer.ny);
@@ -1329,16 +1134,19 @@
           }
         }
 
-        const posAttr = pGeo.getAttribute('position');
+        const posAttr = geo.getAttribute('position');
         const arr = posAttr.array;
-        const interactRadius = 0.68;
-        const interactRadiusSq = interactRadius * interactRadius;
 
-        for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const blastRadius = 0.92;
+        const blastRadiusSq = blastRadius * blastRadius;
+        const easeMix = scrollMorphMix * scrollMorphMix * (3 - 2 * scrollMorphMix);
+
+        for (let i = 0; i < VOXEL_COUNT; i++) {
           const i3 = i * 3;
-          const bx = basePositions[i3];
-          const by = basePositions[i3 + 1];
-          const bz = basePositions[i3 + 2];
+
+          const tx = basePositions[i3] + (morphedPositions[i3] - basePositions[i3]) * easeMix;
+          const ty = basePositions[i3 + 1] + (morphedPositions[i3 + 1] - basePositions[i3 + 1]) * easeMix;
+          const tz = basePositions[i3 + 2] + (morphedPositions[i3 + 2] - basePositions[i3 + 2]) * easeMix;
 
           let px = arr[i3];
           let py = arr[i3 + 1];
@@ -1354,32 +1162,29 @@
             const dz = pz - localCursor.z;
             const distSq = dx * dx + dy * dy + dz * dz;
 
-            if (distSq < interactRadiusSq && distSq > 0.00001) {
+            if (distSq < blastRadiusSq && distSq > 0.00001) {
               const dist = Math.sqrt(distSq);
-              const force = (1.0 - dist / interactRadius);
+              const falloff = Math.pow(1.0 - dist / blastRadius, 1.55);
               const invDist = 1.0 / dist;
 
-              // Repel outward + gentle swirl around cursor
-              const push = force * 2.6 * dt;
-              const swirl = force * 1.4 * dt;
+              const outwardImpulse = falloff * 14.0 * dt;
+              const vortexImpulse = falloff * 8.5 * dt;
 
-              vx += (dx * invDist * push) + (-dy * invDist * swirl);
-              vy += (dy * invDist * push) + (dx * invDist * swirl);
-              vz += (dz * invDist * push) + 0.45 * force * dt;
+              vx += (dx * invDist * outwardImpulse) + (-dy * invDist * vortexImpulse);
+              vy += (dy * invDist * outwardImpulse) + (dx * invDist * vortexImpulse);
+              vz += (dz * invDist * outwardImpulse * 0.75) + (falloff * 4.0 * dt);
             }
           }
 
-          // Spring pull back to sculpted base face position
-          const springK = 14.0;
-          vx += (bx - px) * springK * dt;
-          vy += (by - py) * springK * dt;
-          vz += (bz - pz) * springK * dt;
+          const springPull = 12.0;
+          vx += (tx - px) * springPull * dt;
+          vy += (ty - py) * springPull * dt;
+          vz += (tz - pz) * springPull * dt;
 
-          // Damping
-          const damping = Math.exp(-6.5 * dt);
-          vx *= damping;
-          vy *= damping;
-          vz *= damping;
+          const drag = Math.exp(-5.4 * dt);
+          vx *= drag;
+          vy *= drag;
+          vz *= drag;
 
           px += vx * dt;
           py += vy * dt;
@@ -1396,10 +1201,10 @@
 
         posAttr.needsUpdate = true;
         composer.render();
-        requestAnimationFrame(animateParticles);
+        requestAnimationFrame(animateVoxels);
       }
 
-      animateParticles();
+      animateVoxels();
 
       window.addEventListener('resize', () => {
         const w = heroMount.clientWidth;
@@ -1413,14 +1218,42 @@
   </script>
 
   <!-- =====================================================================
-       7. PAGE UI INTERACTIVITY, 3D CARD TILT & SCROLL REVEALS
+       7. PAGE UI INTERACTIVITY, ACCORDION SERVICES, CARD TILT & SCROLL REVEALS
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* 3D Tilt on Service & Client Cards */
+      /* Expandable Step Strips for "OUR SERVICES" */
+      const strips = document.querySelectorAll('[data-step-strip]');
+      function activateStepStrip(targetStrip) {
+        strips.forEach((strip) => {
+          const isMatch = strip === targetStrip;
+          strip.classList.toggle('is-active', isMatch);
+          const body = strip.querySelector('[data-step-body]');
+          if (body) {
+            if (isMatch) {
+              body.classList.remove('hidden');
+              requestAnimationFrame(() => body.classList.remove('opacity-0'));
+            } else {
+              body.classList.add('opacity-0');
+              body.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      strips.forEach((strip) => {
+        strip.addEventListener('click', () => activateStepStrip(strip));
+        strip.addEventListener('pointerenter', () => {
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            activateStepStrip(strip);
+          }
+        });
+      });
+
+      /* 3D Tilt on Client Cards */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         document.querySelectorAll('.tilt-3d').forEach((card) => {
-          const maxTilt = card.classList.contains('client-card') ? 6 : 8;
+          const maxTilt = 6;
           card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
           card.addEventListener('pointermove', (e) => {
             const rect = card.getBoundingClientRect();
