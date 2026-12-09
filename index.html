@@ -63,7 +63,12 @@
       background-color: #06070a;
       color: #f8fafc;
       overflow-x: hidden;
-      zoom: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        zoom: 1.2;
+      }
     }
 
     body.is-loading {
@@ -88,13 +93,13 @@
       align-items: center;
       justify-content: center;
       transition:
-        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.8s ease;
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.7s ease;
     }
     #dssiPreloader.is-done {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       visibility: hidden;
       pointer-events: none;
     }
@@ -163,17 +168,15 @@
     .reveal-up,
     .reveal-3d {
       opacity: 0;
-      transform: perspective(1000px) translate3d(0, 26px, -36px) rotateX(6deg) scale(0.985);
-      transform-origin: center bottom;
-      backface-visibility: hidden;
+      transform: translate3d(0, 22px, 0);
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-up.is-visible,
     .reveal-3d.is-visible {
       opacity: 1;
-      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
     /* 3D Tilt Cards */
@@ -188,7 +191,7 @@
 
     /* Dark Tactical Grid & Cards */
     .bg-dark-tactical {
-      background-color: rgba(9, 12, 18, 0.76);
+      background-color: rgba(9, 12, 18, 0.82);
       background-image:
         radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
         radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
@@ -198,7 +201,7 @@
     }
 
     .bg-navy-radar-grid {
-      background-color: rgba(11, 16, 25, 0.9);
+      background-color: rgba(11, 16, 25, 0.92);
       background-image:
         radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -207,11 +210,15 @@
     }
 
     .client-card {
-      background-color: rgba(17, 23, 34, 0.88);
-      backdrop-filter: blur(5px);
+      background-color: rgba(17, 23, 34, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.65);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    @media (min-width: 768px) {
+      .client-card {
+        backdrop-filter: blur(5px);
+      }
     }
     .client-card:hover {
       background-color: rgba(24, 32, 47, 0.96);
@@ -222,7 +229,7 @@
     /* Accordion Step Strip Style + Hover/Active Photo Reveal */
     .step-strip {
       transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      min-height: 290px;
+      min-height: 270px;
     }
     @media (min-width: 1024px) {
       .step-strip {
@@ -291,10 +298,10 @@
     }
     .location-fade.switching {
       opacity: 0.25;
-      transform: perspective(900px) rotateY(-5deg) translateY(4px);
+      transform: translateY(4px);
     }
 
-    /* Pointer Lines Connecting 4 Cube Groups to Title */
+    /* Pointer Lines Connecting 4 Cube Parts to Logo Anchor */
     .pointer-line {
       stroke: #efc464;
       stroke-width: 1.75;
@@ -343,58 +350,53 @@
   <div id="global-header" class="relative z-30 transition-opacity duration-500"></div>
 
   <!-- =====================================================================
-       STAGE 2 -> STAGE 3: SCROLL-DRIVEN RUBIK'S CUBE BREAKUP & TITLE POINTERS
-       Scroll height spans 4 narrative beats + breakup into website proper.
+       STAGE 2 -> STAGE 3: SCROLL-DRIVEN RUBIK'S CUBE & TITLE POINTERS
   ====================================================================== -->
   <section id="hero-section" class="page-section relative z-[2] h-[420vh]">
-    <div id="heroStickyFrame" class="sticky top-0 w-full h-screen flex items-center justify-center overflow-hidden">
+    <div id="heroStickyFrame" class="sticky top-0 w-full h-screen flex flex-col items-center justify-center overflow-hidden px-4">
 
-      <!-- Glowing Gold Radial Aura Behind Cube -->
+      <!-- Glowing Gold Radial Aura Centered Behind Logo & Cube -->
       <div id="cubeGlowAura" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(239,196,100,0.22)_0%,rgba(212,163,60,0.08)_38%,#06070a_82%)] transition-opacity duration-300"></div>
 
-      <!-- SVG Pointer Lines Connecting the 4 Cube Parts to the Active Title Anchor -->
+      <!-- SVG Pointer Lines Connecting the 4 Cube Parts to the Logo Anchor -->
       <svg id="cubePointerSvg" class="pointer-events-none fixed inset-0 w-screen h-screen z-[6]" viewBox="0 0 1920 1080" preserveAspectRatio="none">
-        <line id="ptrLine0" class="pointer-line" x1="960" y1="360" x2="960" y2="660" />
-        <circle id="ptrDot0" class="pointer-node" cx="960" cy="360" r="4.5" />
+        <line id="ptrLine0" class="pointer-line" x1="960" y1="360" x2="960" y2="520" />
+        <circle id="ptrDot0" class="pointer-node" cx="960" cy="360" r="4" />
 
-        <line id="ptrLine1" class="pointer-line" x1="1060" y1="410" x2="960" y2="660" />
-        <circle id="ptrDot1" class="pointer-node" cx="1060" cy="410" r="4.5" />
+        <line id="ptrLine1" class="pointer-line" x1="1060" y1="400" x2="960" y2="520" />
+        <circle id="ptrDot1" class="pointer-node" cx="1060" cy="400" r="4" />
 
-        <line id="ptrLine2" class="pointer-line" x1="860" y1="410" x2="960" y2="660" />
-        <circle id="ptrDot2" class="pointer-node" cx="860" cy="410" r="4.5" />
+        <line id="ptrLine2" class="pointer-line" x1="860" y1="400" x2="960" y2="520" />
+        <circle id="ptrDot2" class="pointer-node" cx="860" cy="400" r="4" />
 
-        <line id="ptrLine3" class="pointer-line" x1="960" y1="310" x2="960" y2="660" />
-        <circle id="ptrDot3" class="pointer-node" cx="960" cy="310" r="4.5" />
+        <line id="ptrLine3" class="pointer-line" x1="960" y1="310" x2="960" y2="520" />
+        <circle id="ptrDot3" class="pointer-node" cx="960" cy="310" r="4" />
 
-        <circle id="ptrTargetDot" class="pointer-node" cx="960" cy="660" r="5.5" />
+        <circle id="ptrTargetDot" class="pointer-node" cx="960" cy="520" r="5" />
       </svg>
 
-      <!-- Floating Crest Emblem Centered Over Front Face of Cube -->
-      <div id="cubeCenterCrest" class="pointer-events-none fixed top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[7] flex flex-col items-center justify-center transition-transform duration-150 ease-out">
-        <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-2xl bg-navy-950/65 border border-gold-450/50 backdrop-blur-sm shadow-[0_0_28px_rgba(239,196,100,0.45)] flex items-center justify-center p-2">
+      <!-- Centered Logo Anchor Point (Cube Centers on This Logo) -->
+      <div id="cubeCenterCrest" class="pointer-events-none fixed top-[37%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-[7] flex flex-col items-center justify-center transition-transform duration-150 ease-out">
+        <div class="w-12 h-14 sm:w-16 sm:h-20 rounded-xl bg-navy-950/75 border border-gold-450/55 shadow-[0_0_24px_rgba(239,196,100,0.45)] flex items-center justify-center p-1.5 sm:backdrop-blur-sm">
           <img src="assets/logodssi1.png" alt="Danao Security Crest" class="w-full h-full object-contain drop-shadow-[0_2px_10px_rgba(239,196,100,0.65)]" />
         </div>
       </div>
 
-      <!-- STAGE 2 DYNAMIC TITLE CALLOUT (Cycles Through the 4 Required Titles as Cube Rotates & Breaks Into 4 Parts) -->
-      <div id="introTitleStage" class="relative z-10 max-w-4xl mx-auto px-6 text-center pointer-events-none select-none flex flex-col items-center justify-end h-full pb-14 sm:pb-20">
-        <div id="titleTargetAnchor" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-950/90 border border-gold-450/50 backdrop-blur-md mb-3 shadow-[0_0_20px_rgba(239,196,100,0.22)]">
+      <!-- STAGE 2 TITLE CALLOUT (Moved Up & Clean Title Only) -->
+      <div id="introTitleStage" class="relative z-10 max-w-3xl mx-auto px-4 text-center pointer-events-none select-none flex flex-col items-center justify-end h-full pb-32 sm:pb-36">
+        <div id="titleTargetAnchor" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-950/90 border border-gold-450/50 mb-2 shadow-[0_0_18px_rgba(239,196,100,0.22)]">
           <span class="w-1.5 h-1.5 rounded-full bg-gold-450 animate-pulse"></span>
-          <span id="stageStepLabel" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-gold-450">
+          <span id="stageStepLabel" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-450">
             01 / 04 &bull; CORE ARCHITECTURE
           </span>
         </div>
 
-        <h1 id="dynamicIntroTitle" class="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-wider uppercase leading-[1.02] text-gold-450 drop-shadow-[0_6px_26px_rgba(0,0,0,0.95)] transition-all duration-300">
+        <h1 id="dynamicIntroTitle" class="font-bebas text-3xl sm:text-5xl md:text-6xl tracking-wide uppercase leading-none text-gold-450 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] transition-all duration-300">
           INTEGRATING TECHNOLOGY IN SECURITY
         </h1>
 
-        <p id="dynamicIntroSub" class="mt-2.5 text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
-          Scroll to rotate the gold matrix, split into four tactical units, and break into the full site.
-        </p>
-
         <!-- 4-Title Progress Indicators -->
-        <div class="mt-4 flex items-center gap-2">
+        <div class="mt-3.5 flex items-center gap-2">
           <span data-stage-dot="0" class="stage-dot w-6 h-1.5 rounded-full bg-gold-450 transition-all duration-300"></span>
           <span data-stage-dot="1" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
           <span data-stage-dot="2" class="stage-dot w-2 h-1.5 rounded-full bg-white/25 transition-all duration-300"></span>
@@ -422,7 +424,7 @@
                 <a href="#services-section" class="px-4 py-2 rounded-full bg-gold-450 text-navy-950 font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
                   Explore Services
                 </a>
-                <a href="#clients-section" class="px-4 py-2 rounded-full bg-navy-950/85 border border-white/20 text-white font-semibold text-xs uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors backdrop-blur-md">
+                <a href="#clients-section" class="px-4 py-2 rounded-full bg-navy-950/85 border border-white/20 text-white font-semibold text-xs uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors">
                   Our Clients
                 </a>
               </div>
@@ -440,7 +442,7 @@
                   <span class="text-white font-bold text-sm tracking-wide">Latest From Us</span>
                 </div>
 
-                <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15 backdrop-blur-md">
+                <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
                   <div id="heroSlidesContainer" class="relative h-36 sm:h-40 w-full">
                     <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
                       <div id="yt-player-0" class="w-full h-full"></div>
@@ -473,7 +475,7 @@
                   </a>
                 </div>
 
-                <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl backdrop-blur-md">
+                <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl">
                   <div id="offerSlidesContainer" class="relative h-28 overflow-hidden">
                     <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                       <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
@@ -574,7 +576,7 @@
   </section>
 
   <!-- Bottom 3-Column Metrics Bar (Marks start of Website Proper) -->
-  <div id="site-proper-start" class="relative z-[2] bg-[#0b0f17]/92 backdrop-blur-md border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
+  <div id="site-proper-start" class="relative z-[2] bg-[#0b0f17]/95 border-t border-white/10 py-6 sm:py-9 px-2 sm:px-4">
     <div class="max-w-5xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
       <div class="py-1 px-2 sm:px-4 reveal-up">
         <p class="text-white font-bold text-base sm:text-2xl tracking-tight">
@@ -871,7 +873,7 @@
           </div>
         </div>
 
-        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622]/92 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622]/92 rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
           <div id="locationContent" class="location-fade flex-1 flex flex-col">
             <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
               <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
@@ -907,7 +909,7 @@
 
     <!-- SECTION D: ABOUT US -->
     <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
-      <div class="bg-[#101622]/88 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
+      <div class="bg-[#101622]/90 border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
         <div class="pb-5 border-b border-white/10">
           <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
             ABOUT US
@@ -937,7 +939,7 @@
   <!-- =====================================================================
        4. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/92 backdrop-blur-sm border-t border-white/10 text-slate-200">
+  <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/95 border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
@@ -997,10 +999,10 @@
   </footer>
 
   <!-- =====================================================================
-       5. FLOATING ARROW CIRCLE BUTTON
+       5. FLOATING CIRCLE BUTTON (NEXT TITLE DURING INTRO -> NORMAL ARROW AFTER BREAK)
   ====================================================================== -->
-  <button id="sectionCycleBtn" type="button" aria-label="Scroll to next section" title="Next Section" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-navy-950 shadow-xl border border-slate-200 hover:bg-gold-450 hover:border-gold-450 flex items-center justify-center transition-all duration-300 cursor-pointer">
-    <svg id="cycleArrowIcon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+  <button id="sectionCycleBtn" type="button" aria-label="Next Title" title="Next Title" class="fixed bottom-6 right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold-450 text-navy-950 shadow-xl border border-gold-300/60 hover:bg-white hover:border-white flex items-center justify-center transition-all duration-300 cursor-pointer">
+    <svg id="cycleArrowIcon" class="w-5 h-5 transition-transform duration-300 -rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
     </svg>
   </button>
@@ -1010,6 +1012,8 @@
   ====================================================================== -->
   <script type="module">
     import * as THREE from 'three';
+
+    const isMobile = window.matchMedia('(max-width: 767px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
     /* -------------------------------------------------------------------
        STAGE 1: LOGO STARTUP PRELOADER SEQUENCE
@@ -1023,7 +1027,7 @@
 
     let loadPct = 0;
     const loadInterval = setInterval(() => {
-      loadPct += Math.floor(Math.random() * 16) + 9;
+      loadPct += Math.floor(Math.random() * 18) + 12;
       if (loadPct >= 100) {
         loadPct = 100;
         clearInterval(loadInterval);
@@ -1033,29 +1037,26 @@
         setTimeout(() => {
           if (preloader) preloader.classList.add('is-done');
           document.body.classList.remove('is-loading');
-        }, 280);
+        }, 220);
       } else {
         if (loaderBar) loaderBar.style.width = loadPct + '%';
         if (loaderPercent) {
           loaderPercent.textContent = 'INITIALIZING // ' + String(loadPct).padStart(2, '0') + '%';
         }
       }
-    }, 50);
+    }, 45);
 
     /* -------------------------------------------------------------------
        STAGE 2 -> STAGE 3: GLOWING GOLD RUBIK'S CUBE IN THREE.JS
-       - Rotates in 3D as user scrolls
-       - Breaks apart into 4 distinct sub-cube clusters + tiny orbit cubes
-       - Draws dynamic gold pointer lines from each of the 4 parts to title
-       - Cycles through all 4 titles, then breaks apart into website proper
+       - Centered on the logo anchor
+       - Cube pieces break off progressively as user scrolls past each stage
+       - Full 4-part break happens at final stage into website proper
     -------------------------------------------------------------------- */
     const voxelMount = document.getElementById('siteVoxelMount');
     const heroSection = document.getElementById('hero-section');
     const introTitleStage = document.getElementById('introTitleStage');
     const dynamicIntroTitle = document.getElementById('dynamicIntroTitle');
-    const dynamicIntroSub = document.getElementById('dynamicIntroSub');
     const stageStepLabel = document.getElementById('stageStepLabel');
-    const titleTargetAnchor = document.getElementById('titleTargetAnchor');
     const cubeCenterCrest = document.getElementById('cubeCenterCrest');
     const cubePointerSvg = document.getElementById('cubePointerSvg');
     const expandedHeroLayer = document.getElementById('expandedHeroLayer');
@@ -1076,26 +1077,10 @@
     const ptrTargetDot = document.getElementById('ptrTargetDot');
 
     const titleStages = [
-      {
-        badge: '01 / 04 • CORE ARCHITECTURE',
-        title: 'INTEGRATING TECHNOLOGY IN SECURITY',
-        sub: 'Scroll to rotate the gold matrix and split into four tactical units.'
-      },
-      {
-        badge: '02 / 04 • TAILORED OPERATIONS',
-        title: 'WE OFFER SERVICES CATERED TO YOUR NEEDS',
-        sub: 'Custom guarding, mobile patrols, SOC monitoring, and rapid incident response.'
-      },
-      {
-        badge: '03 / 04 • TACTICAL READINESS',
-        title: 'WE ADAPT TO EVERY SITUATION',
-        sub: 'Flexible deployment across corporate towers, industrial sites, resorts, and estates.'
-      },
-      {
-        badge: '04 / 04 • HUMAN-FIRST PROTECTION',
-        title: 'WE CARE FOR YOU AND YOUR PEOPLE',
-        sub: 'Scroll further to break apart the matrix and enter the full site.'
-      }
+      { badge: '01 / 04 • CORE ARCHITECTURE', title: 'INTEGRATING TECHNOLOGY IN SECURITY' },
+      { badge: '02 / 04 • TAILORED OPERATIONS', title: 'WE OFFER SERVICES CATERED TO YOUR NEEDS' },
+      { badge: '03 / 04 • TACTICAL READINESS', title: 'WE ADAPT TO EVERY SITUATION' },
+      { badge: '04 / 04 • HUMAN-FIRST PROTECTION', title: 'WE CARE FOR YOU AND YOUR PEOPLE' }
     ];
 
     if (voxelMount) {
@@ -1106,40 +1091,34 @@
         0.1,
         100
       );
-      camera.position.set(0, 0.15, 4.9);
+      camera.position.set(0, 0.08, isMobile ? 5.6 : 4.9);
 
       const renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
-        powerPreference: 'high-performance'
+        powerPreference: isMobile ? 'low-power' : 'high-performance'
       });
       renderer.setSize(voxelMount.clientWidth, voxelMount.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       voxelMount.appendChild(renderer.domElement);
 
-      // Lighting for rich glowing gold 3D cube facets
-      const ambientLight = new THREE.AmbientLight(0xffdf85, 0.95);
+      const ambientLight = new THREE.AmbientLight(0xffdf85, 1.0);
       scene.add(ambientLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff3c4, 2.2);
+      const keyLight = new THREE.DirectionalLight(0xfff3c4, 2.1);
       keyLight.position.set(3.5, 5.0, 4.5);
       scene.add(keyLight);
 
       const goldPointLight = new THREE.PointLight(0xefc464, 3.6, 12);
-      goldPointLight.position.set(0, 0.6, 2.5);
+      goldPointLight.position.set(0, 0.3, 2.5);
       scene.add(goldPointLight);
 
-      const rimLight = new THREE.DirectionalLight(0xd4a33c, 1.3);
-      rimLight.position.set(-4.0, -2.5, -3.0);
-      scene.add(rimLight);
-
+      const CUBE_CENTER_Y = 0.28;
       const rootGroup = new THREE.Group();
-      rootGroup.position.set(0, 0.42, 0);
-      // Isometric-inspired tilt matching reference cube
+      rootGroup.position.set(0, CUBE_CENTER_Y, 0);
       rootGroup.rotation.set(0.56, 0.72, 0);
       scene.add(rootGroup);
 
-      // Build 4 distinct Rubik sub-assemblies (27 sub-cubes grouped into 4 parts + tiny cubes)
       const partGroups = [
         new THREE.Group(),
         new THREE.Group(),
@@ -1156,24 +1135,24 @@
       const edgeMat = new THREE.LineBasicMaterial({
         color: 0xfde68a,
         transparent: true,
-        opacity: 0.75
+        opacity: 0.78
       });
 
       const subCubes = [];
+      let cubeCounter = 0;
 
-      // Assign each (gx, gy, gz) in {-1, 0, 1}^3 to one of 4 break-apart groups
       function getPartIndex(gx, gy, gz) {
-        if (gy > 0) return 0; // Part 0: Upper Crown Layer
-        if (gx > 0 && gz >= 0) return 1; // Part 1: Front-Right Quadrant
-        if (gx <= 0 && gz >= 0) return 2; // Part 2: Front-Left Quadrant
-        return 3; // Part 3: Rear / Lower Core Quadrant
+        if (gy > 0) return 0;
+        if (gx > 0 && gz >= 0) return 1;
+        if (gx <= 0 && gz >= 0) return 2;
+        return 3;
       }
 
       const partSpreadDirs = [
-        new THREE.Vector3(0.0, 1.05, 0.25),   // Part 0 spreads upward/forward
-        new THREE.Vector3(1.15, 0.15, 0.55),   // Part 1 spreads right/forward
-        new THREE.Vector3(-1.15, 0.15, 0.55),  // Part 2 spreads left/forward
-        new THREE.Vector3(0.0, -0.75, -1.15)   // Part 3 spreads back/down
+        new THREE.Vector3(0.0, 1.15, 0.3),
+        new THREE.Vector3(1.25, 0.2, 0.6),
+        new THREE.Vector3(-1.25, 0.2, 0.6),
+        new THREE.Vector3(0.0, -0.85, -1.25)
       ];
 
       for (let gx = -1; gx <= 1; gx++) {
@@ -1185,9 +1164,9 @@
             const mat = new THREE.MeshStandardMaterial({
               color: isOuter ? 0xe5b857 : 0xd4a33c,
               emissive: new THREE.Color(0xc89228),
-              emissiveIntensity: isOuter ? 0.36 : 0.52,
-              metalness: 0.45,
-              roughness: 0.24,
+              emissiveIntensity: isOuter ? 0.36 : 0.5,
+              metalness: 0.42,
+              roughness: 0.26,
               transparent: true,
               opacity: 0.94
             });
@@ -1196,77 +1175,85 @@
             const homePos = new THREE.Vector3(gx * step, gy * step, gz * step);
             mesh.position.copy(homePos);
 
-            const wire = new THREE.LineSegments(edgeGeo, edgeMat);
-            mesh.add(wire);
+            if (!isMobile) {
+              const wire = new THREE.LineSegments(edgeGeo, edgeMat);
+              mesh.add(wire);
+            }
 
             partGroups[pIdx].add(mesh);
+
+            // Normalized peel threshold (0.08 -> 0.74) so individual cube pieces peel off as user scrolls
+            const peelThreshold = 0.08 + ((cubeCounter * 7) % 27) / 27 * 0.64;
+            const outDir = homePos.clone().normalize();
+            if (outDir.lengthSq() < 0.01) outDir.set(0, 1, 0);
 
             subCubes.push({
               mesh,
               mat,
               partIndex: pIdx,
               homePos,
-              localOffset: new THREE.Vector3(
-                (Math.random() - 0.5) * 0.26,
-                (Math.random() - 0.5) * 0.26,
-                (Math.random() - 0.5) * 0.26
-              ),
+              peelThreshold,
+              peelVec: outDir.multiplyScalar(0.55 + (cubeCounter % 5) * 0.14),
               breakVel: new THREE.Vector3(
                 (Math.random() - 0.5) * 7.5,
                 (Math.random() - 0.2) * 7.5,
                 (Math.random() - 0.5) * 7.5
               ),
               spinSpeed: new THREE.Vector3(
-                (Math.random() - 0.5) * 4.2,
-                (Math.random() - 0.5) * 4.2,
-                (Math.random() - 0.5) * 4.2
-              ),
-              phase: Math.random() * Math.PI * 2
+                (Math.random() - 0.5) * 4.0,
+                (Math.random() - 0.5) * 4.0,
+                (Math.random() - 0.5) * 4.0
+              )
             });
+
+            cubeCounter++;
           }
         }
       }
 
-      // Add tiny orbiting accent cubes ("other tiny cubes") that swirl & break out as user scrolls
-      const tinyCount = 68;
+      // Orbiting tiny accent cubes (lighter count on mobile for smooth FPS)
+      const tinyCount = isMobile ? 24 : 68;
       const tinyGeo = new THREE.BoxGeometry(0.085, 0.085, 0.085);
       const tinyMat = new THREE.MeshStandardMaterial({
         color: 0xfde68a,
         emissive: 0xefc464,
         emissiveIntensity: 0.55,
-        metalness: 0.5,
-        roughness: 0.2,
+        metalness: 0.45,
+        roughness: 0.22,
         transparent: true,
-        opacity: 0.85
+        opacity: 0.88
       });
       const tinyCubes = [];
 
       for (let i = 0; i < tinyCount; i++) {
         const tm = new THREE.Mesh(tinyGeo, tinyMat);
-        const angle = (i / tinyCount) * Math.PI * 2 + Math.random() * 0.3;
-        const radius = 0.95 + Math.random() * 0.75;
-        const yOff = (Math.random() - 0.5) * 1.4;
-        const pIdx = i % 4;
+        const angle = (i / tinyCount) * Math.PI * 2 + Math.random() * 0.25;
+        const radius = 0.72 + Math.random() * 0.45;
+        const yOff = (Math.random() - 0.5) * 1.1;
 
         tm.position.set(
           Math.cos(angle) * radius,
-          yOff,
+          CUBE_CENTER_Y + yOff,
           Math.sin(angle) * radius
         );
         scene.add(tm);
 
         tinyCubes.push({
           mesh: tm,
-          partIndex: pIdx,
           baseAngle: angle,
-          radius,
+          baseRadius: radius,
           yOff,
-          scatterDir: new THREE.Vector3(
-            Math.cos(angle) * (2.6 + Math.random() * 2.4),
-            yOff * 2.2 + (Math.random() - 0.5) * 2.2,
-            Math.sin(angle) * (2.6 + Math.random() * 2.4) - 0.6
+          detachVec: new THREE.Vector3(
+            Math.cos(angle) * (1.2 + Math.random() * 1.0),
+            yOff * 1.5 + (Math.random() - 0.5) * 0.8,
+            Math.sin(angle) * (1.2 + Math.random() * 1.0)
           ),
-          rotSpeed: 0.6 + Math.random() * 1.6
+          finalScatter: new THREE.Vector3(
+            Math.cos(angle) * (2.6 + Math.random() * 2.2),
+            yOff * 2.2 + (Math.random() - 0.5) * 2.0,
+            Math.sin(angle) * (2.6 + Math.random() * 2.2) - 0.6
+          ),
+          rotSpeed: 0.7 + Math.random() * 1.5
         });
       }
 
@@ -1275,10 +1262,12 @@
       let smoothLookY = 0;
       let activeStageIdx = -1;
 
-      window.addEventListener('pointermove', (e) => {
-        pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
-        pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
-      }, { passive: true });
+      if (!isMobile) {
+        window.addEventListener('pointermove', (e) => {
+          pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+          pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+        }, { passive: true });
+      }
 
       function setTitleStage(idx) {
         if (idx === activeStageIdx) return;
@@ -1286,7 +1275,6 @@
         const st = titleStages[idx] || titleStages[0];
         if (stageStepLabel) stageStepLabel.textContent = st.badge;
         if (dynamicIntroTitle) dynamicIntroTitle.textContent = st.title;
-        if (dynamicIntroSub) dynamicIntroSub.textContent = st.sub;
         stageDots.forEach((dot, i) => {
           if (i === idx) {
             dot.classList.remove('w-2', 'bg-white/25');
@@ -1300,18 +1288,19 @@
 
       const projVec = new THREE.Vector3();
       const boxCenter = new THREE.Box3();
+      const targetPos = new THREE.Vector3();
 
-      function updatePointerLines(introProgress, shatterProgress) {
-        if (!cubePointerSvg || !titleTargetAnchor) return;
+      function updatePointerLines(introProgress, breakProgress) {
+        if (!cubePointerSvg || !cubeCenterCrest) return;
         const w = window.innerWidth;
         const h = window.innerHeight;
         cubePointerSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-        const targetRect = titleTargetAnchor.getBoundingClientRect();
-        const tx = targetRect.left + targetRect.width * 0.5;
-        const ty = targetRect.top + targetRect.height * 0.5;
+        const crestRect = cubeCenterCrest.getBoundingClientRect();
+        const tx = crestRect.left + crestRect.width * 0.5;
+        const ty = crestRect.top + crestRect.height * 0.5;
 
-        const lineAlpha = Math.max(0, Math.min(1, (introProgress - 0.08) * 3.5)) * (1 - shatterProgress);
+        const lineAlpha = Math.max(0, Math.min(1, (introProgress - 0.05) * 3.5)) * (1 - breakProgress);
         cubePointerSvg.style.opacity = lineAlpha.toFixed(3);
 
         if (ptrTargetDot) {
@@ -1350,97 +1339,91 @@
           ? Math.max(heroSection.offsetHeight - window.innerHeight, 1)
           : 1200;
 
-        // introProgress: 0 -> 1 across the sticky intro section
         const introProgress = Math.max(0, Math.min(1, window.scrollY / maxIntroScroll));
+        const detachPhase = Math.max(0, Math.min(1, introProgress / 0.75));
+        const breakProgress = Math.max(0, Math.min(1, (introProgress - 0.75) / 0.25));
 
-        // First 76% of intro cycles through the 4 titles & splits into 4 parts;
-        // Final 24% (0.76 -> 1.0) shatters/breaks apart into the website proper.
-        const splitPhase = Math.max(0, Math.min(1, introProgress / 0.76));
-        const shatterProgress = Math.max(0, Math.min(1, (introProgress - 0.76) / 0.24));
-
-        // Update active title (0..3)
-        const stageIdx = Math.min(3, Math.floor(splitPhase * 4));
+        const stageIdx = Math.min(3, Math.floor(introProgress * 4));
         setTitleStage(stageIdx);
 
-        // Rotate the Rubik cube smoothly as user scrolls + subtle cursor tilt
         smoothLookX += (pointer.nx - smoothLookX) * 0.07;
         smoothLookY += (pointer.ny - smoothLookY) * 0.07;
 
-        const scrollYaw = splitPhase * Math.PI * 1.65 + elapsed * 0.28;
-        const scrollPitch = 0.56 + Math.sin(splitPhase * Math.PI * 1.2) * 0.35;
-        const scrollRoll = splitPhase * 0.45;
+        const scrollYaw = introProgress * Math.PI * 1.75 + elapsed * 0.24;
+        const scrollPitch = 0.56 + Math.sin(introProgress * Math.PI * 1.2) * 0.3;
+        const scrollRoll = introProgress * 0.35;
 
-        rootGroup.rotation.x = scrollPitch + (-smoothLookY * 0.25);
-        rootGroup.rotation.y = scrollYaw + (smoothLookX * 0.35);
+        rootGroup.rotation.x = scrollPitch + (-smoothLookY * 0.22);
+        rootGroup.rotation.y = scrollYaw + (smoothLookX * 0.32);
         rootGroup.rotation.z = scrollRoll;
-        rootGroup.position.y = 0.42 - shatterProgress * 0.45;
+        rootGroup.position.y = CUBE_CENTER_Y - breakProgress * 0.4;
 
-        // Break into 4 distinct parts along spread vectors
-        const splitAmount = Math.sin(splitPhase * Math.PI * 0.5) * 0.68;
+        // 4 main quadrants break wide apart at final stage (breakProgress)
         for (let p = 0; p < 4; p++) {
           const dir = partSpreadDirs[p];
-          const extraShatter = shatterProgress * 3.2;
+          const spreadDist = breakProgress * 3.6;
           partGroups[p].position.set(
-            dir.x * (splitAmount + extraShatter),
-            dir.y * (splitAmount + extraShatter),
-            dir.z * (splitAmount + extraShatter)
+            dir.x * spreadDist,
+            dir.y * spreadDist,
+            dir.z * spreadDist
           );
-          partGroups[p].rotation.y = splitPhase * (p % 2 === 0 ? 0.45 : -0.45);
+          partGroups[p].rotation.y = breakProgress * (p % 2 === 0 ? 0.55 : -0.55);
         }
 
-        // Individual sub-cubes separate slightly inside each of the 4 parts and scatter on break
+        // Individual sub-cubes peel off progressively as user scrolls past each stage
         for (let i = 0; i < subCubes.length; i++) {
           const sc = subCubes[i];
-          const localSplit = splitPhase * 0.42;
-          const tx = sc.homePos.x + sc.localOffset.x * localSplit + sc.breakVel.x * shatterProgress * 0.65;
-          const ty = sc.homePos.y + sc.localOffset.y * localSplit + sc.breakVel.y * shatterProgress * 0.65;
-          const tz = sc.homePos.z + sc.localOffset.z * localSplit + sc.breakVel.z * shatterProgress * 0.65;
+          const localPeel = Math.max(0, Math.min(1, (introProgress - sc.peelThreshold) / 0.22));
 
-          sc.mesh.position.lerp(new THREE.Vector3(tx, ty, tz), 0.16);
-          sc.mesh.rotation.x = sc.spinSpeed.x * splitPhase * 0.65;
-          sc.mesh.rotation.y = sc.spinSpeed.y * splitPhase * 0.65;
-          sc.mesh.rotation.z = sc.spinSpeed.z * splitPhase * 0.65;
+          targetPos.set(
+            sc.homePos.x + sc.peelVec.x * localPeel + sc.breakVel.x * breakProgress * 0.55,
+            sc.homePos.y + sc.peelVec.y * localPeel + sc.breakVel.y * breakProgress * 0.55,
+            sc.homePos.z + sc.peelVec.z * localPeel + sc.breakVel.z * breakProgress * 0.55
+          );
 
-          // Keep subtle ambient golden presence in website proper after shattering
-          sc.mat.opacity = Math.max(0.16, 0.95 - shatterProgress * 0.72);
+          sc.mesh.position.lerp(targetPos, 0.18);
+          const spinAmt = localPeel * 0.55 + breakProgress * 0.65;
+          sc.mesh.rotation.x = sc.spinSpeed.x * spinAmt;
+          sc.mesh.rotation.y = sc.spinSpeed.y * spinAmt;
+          sc.mesh.rotation.z = sc.spinSpeed.z * spinAmt;
+
+          sc.mat.opacity = Math.max(0.16, 0.95 - breakProgress * 0.72);
         }
 
-        // Tiny orbiting cubes swirl around and scatter out into site background
         for (let i = 0; i < tinyCubes.length; i++) {
           const tc = tinyCubes[i];
-          const ang = tc.baseAngle + elapsed * 0.45 + splitPhase * 2.2;
-          const r = tc.radius + splitPhase * 0.65;
-          const ox = Math.cos(ang) * r;
-          const oy = tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.12;
-          const oz = Math.sin(ang) * r;
+          const ang = tc.baseAngle + elapsed * 0.42 + detachPhase * 1.8;
+          const r = tc.baseRadius + detachPhase * 0.85;
+
+          const ox = Math.cos(ang) * r + tc.detachVec.x * detachPhase * 0.55;
+          const oy = CUBE_CENTER_Y + tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.1 + tc.detachVec.y * detachPhase * 0.55;
+          const oz = Math.sin(ang) * r + tc.detachVec.z * detachPhase * 0.55;
 
           tc.mesh.position.set(
-            ox + tc.scatterDir.x * shatterProgress,
-            oy + tc.scatterDir.y * shatterProgress,
-            oz + tc.scatterDir.z * shatterProgress
+            ox + tc.finalScatter.x * breakProgress,
+            oy + tc.finalScatter.y * breakProgress,
+            oz + tc.finalScatter.z * breakProgress
           );
           tc.mesh.rotation.x += tc.rotSpeed * dt;
           tc.mesh.rotation.y += tc.rotSpeed * dt;
         }
 
-        // Update SVG pointer lines connecting each of the 4 cube parts to the title
-        updatePointerLines(introProgress, shatterProgress);
+        updatePointerLines(introProgress, breakProgress);
 
-        // Crest emblem & title stage fade out as cube shatters into website proper
         if (cubeCenterCrest) {
-          const crestAlpha = Math.max(0, 1 - shatterProgress * 1.8) * (1 - splitPhase * 0.25);
+          const crestAlpha = Math.max(0, 1 - breakProgress * 1.8);
           cubeCenterCrest.style.opacity = crestAlpha.toFixed(3);
-          cubeCenterCrest.style.transform = `translate(-50%, -50%) scale(${(1 - shatterProgress * 0.4).toFixed(3)})`;
+          cubeCenterCrest.style.transform = `translate(-50%, -50%) scale(${(1 - breakProgress * 0.35).toFixed(3)})`;
         }
 
         if (introTitleStage) {
-          const titleAlpha = Math.max(0, 1 - shatterProgress * 2.2);
+          const titleAlpha = Math.max(0, 1 - breakProgress * 2.2);
           introTitleStage.style.opacity = titleAlpha.toFixed(3);
-          introTitleStage.style.transform = `translate3d(0, ${(-shatterProgress * 36).toFixed(1)}px, 0)`;
+          introTitleStage.style.transform = `translate3d(0, ${(-breakProgress * 30).toFixed(1)}px, 0)`;
         }
 
         if (expandedHeroLayer) {
-          const heroAlpha = Math.max(0, Math.min(1, (shatterProgress - 0.25) / 0.65));
+          const heroAlpha = Math.max(0, Math.min(1, (breakProgress - 0.25) / 0.65));
           expandedHeroLayer.style.opacity = heroAlpha.toFixed(3);
           if (heroAlpha > 0.5) {
             expandedHeroLayer.classList.remove('pointer-events-none');
@@ -1452,12 +1435,12 @@
         }
 
         if (globalHeader) {
-          const navAlpha = Math.max(0, Math.min(1, (shatterProgress - 0.15) / 0.6));
+          const navAlpha = Math.max(0, Math.min(1, (breakProgress - 0.15) / 0.6));
           globalHeader.style.opacity = navAlpha.toFixed(3);
           globalHeader.style.pointerEvents = navAlpha > 0.4 ? 'auto' : 'none';
         }
 
-        goldPointLight.intensity = 3.6 + Math.sin(elapsed * 2.4) * 0.65;
+        goldPointLight.intensity = 3.6 + Math.sin(elapsed * 2.4) * 0.6;
 
         renderer.render(scene, camera);
         requestAnimationFrame(animateCube);
@@ -1480,7 +1463,6 @@
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* Expandable Step Strips for "OUR SERVICES" */
       const strips = document.querySelectorAll('[data-step-strip]');
       function activateStepStrip(targetStrip) {
         strips.forEach((strip) => {
@@ -1508,7 +1490,6 @@
         });
       });
 
-      /* 3D Tilt on Client Cards */
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         document.querySelectorAll('.tilt-3d').forEach((card) => {
           const maxTilt = 6;
@@ -1529,7 +1510,6 @@
         });
       }
 
-      /* "What we offer" Mini Slideshow */
       const offerSlides = document.querySelectorAll('.offer-slide');
       const offerDots = document.querySelectorAll('.offer-dot');
       let offerIndex = 0;
@@ -1566,7 +1546,6 @@
         });
       });
 
-      /* Hero "Latest From Us" Carousel */
       const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
       const heroSlides = document.querySelectorAll('.hero-slide');
       const heroDots = document.querySelectorAll('.hero-dot');
@@ -1660,7 +1639,6 @@
         dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true));
       });
 
-      /* Interactive Locations Map & Unified Detail Card */
       const locationData = {
         'south-luzon': {
           title: 'SOUTH LUZON',
@@ -1743,7 +1721,6 @@
       locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
       mapPins.forEach((pin) => pin.addEventListener('click', () => selectLocation(pin.getAttribute('data-location'))));
 
-      /* Scroll Reveal & Metric Counters */
       const revealEls = document.querySelectorAll('.reveal-up, .reveal-3d');
       const revealObserver = new IntersectionObserver(
         (entries) => {
@@ -1754,7 +1731,7 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
       revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -1779,26 +1756,43 @@
             counterObserver.unobserve(el);
           });
         },
-        { threshold: 0.4 }
+        { threshold: 0.35 }
       );
       counters.forEach((c) => counterObserver.observe(c));
 
-      /* Floating Next-Section / Back-to-Top Button */
       const cycleBtn = document.getElementById('sectionCycleBtn');
       const cycleIcon = document.getElementById('cycleArrowIcon');
       const heroSec = document.getElementById('hero-section');
       const sections = Array.from(document.querySelectorAll('.page-section'));
+
+      function getIntroBreakScrollY() {
+        return heroSec ? Math.max(heroSec.offsetHeight - window.innerHeight, 1) : 1200;
+      }
+
+      function isInIntro() {
+        return window.scrollY < getIntroBreakScrollY() - 35;
+      }
 
       function isAtBottom() {
         return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
       }
 
       function updateCycleButtonState() {
-        if (isAtBottom()) {
+        if (isInIntro()) {
+          cycleBtn.classList.add('bg-gold-450', 'text-navy-950', 'border-gold-300/60');
+          cycleBtn.classList.remove('bg-white', 'text-navy-950', 'border-slate-200');
+          cycleIcon.style.transform = 'rotate(-90deg)';
+          cycleBtn.title = 'Next Title';
+          cycleBtn.setAttribute('aria-label', 'Next Title');
+        } else if (isAtBottom()) {
+          cycleBtn.classList.remove('bg-gold-450', 'border-gold-300/60');
+          cycleBtn.classList.add('bg-white', 'text-navy-950', 'border-slate-200');
           cycleIcon.style.transform = 'rotate(180deg)';
           cycleBtn.title = 'Back to Top';
           cycleBtn.setAttribute('aria-label', 'Back to top');
         } else {
+          cycleBtn.classList.remove('bg-gold-450', 'border-gold-300/60');
+          cycleBtn.classList.add('bg-white', 'text-navy-950', 'border-slate-200');
           cycleIcon.style.transform = 'rotate(0deg)';
           cycleBtn.title = 'Next Section';
           cycleBtn.setAttribute('aria-label', 'Scroll to next section');
@@ -1809,15 +1803,20 @@
       updateCycleButtonState();
 
       cycleBtn.addEventListener('click', () => {
+        if (isInIntro()) {
+          const totalIntro = getIntroBreakScrollY();
+          const currentStep = Math.floor((window.scrollY / totalIntro) * 4);
+          const nextStep = Math.min(4, currentStep + 1);
+          const targetY = (nextStep / 4) * totalIntro;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          return;
+        }
+
         if (isAtBottom()) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
-        const introFinish = heroSec ? heroSec.offsetHeight - window.innerHeight : 900;
-        if (heroSec && window.scrollY < introFinish - 40) {
-          window.scrollTo({ top: introFinish, behavior: 'smooth' });
-          return;
-        }
+
         const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
         const currentScroll = window.scrollY + headerOffset + 15;
         const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
