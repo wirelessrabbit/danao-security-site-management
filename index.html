@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danao Security Services Inc | Safeguarding Assets, Empowering Operations</title>
+  <title>Danao Security Services Inc | Integrating Technology In Security</title>
   <link rel="icon" type="image/png" href="assets/logodssi1.png" />
 
   <!-- Google Fonts: Inter & Bebas Neue -->
@@ -144,18 +144,18 @@
       transition: transform 0.06s linear, box-shadow 0.15s ease;
     }
 
-    /* Fullscreen 3D Hand Preloader & Infection Overlay */
+    /* Fullscreen 3D Hand-Touch Preloader */
     #threePreloader {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #070b10;
+      background: #08090c;
       overflow: hidden;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
       transform-origin: center center;
     }
     #threePreloader.infect-surge {
-      transform: scale(1.65);
+      transform: scale(1.55);
       opacity: 0;
       pointer-events: none;
     }
@@ -257,31 +257,32 @@
 <body class="is-preloading antialiased selection:bg-gold-500 selection:text-navy-950">
 
   <!-- =====================================================================
-       0. FULL THREE.JS 3D HAND-TOUCH & HOLOGRAPHIC INFECTION PRELOADER
+       0. VOXEL / PIXEL HAND-TOUCH LOADING SCREEN (image_df4cdd.png)
   ====================================================================== -->
   <div id="threePreloader" aria-hidden="true">
     <div id="preloaderMount"></div>
 
-    <div class="relative z-10 h-full w-full flex flex-col items-center justify-between py-9 px-6 pointer-events-none select-none">
-      <div class="flex items-center gap-2.5 bg-black/55 border border-gold-450/35 px-4 py-1.5 rounded-full backdrop-blur-md">
+    <div class="relative z-10 h-full w-full flex flex-col items-center justify-between py-8 px-6 pointer-events-none select-none">
+      <div class="flex items-center gap-2.5 bg-black/60 border border-gold-450/35 px-4 py-1.5 rounded-full backdrop-blur-md">
         <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-6 h-8 object-contain" />
         <span class="font-bebas text-gold-450 text-lg tracking-widest uppercase">DANAO SECURITY SERVICES INC</span>
       </div>
 
-      <div class="text-center max-w-sm bg-black/60 border border-white/10 rounded-2xl px-6 py-4 backdrop-blur-md shadow-2xl">
-        <p id="loaderStatusTitle" class="font-bebas text-gold-450 text-xl tracking-widest uppercase">
-          SYNCHRONIZING HOLOGRAPHIC LINK
+      <div class="text-center max-w-sm bg-black/65 border border-white/10 rounded-2xl px-6 py-3.5 backdrop-blur-md shadow-2xl">
+        <p id="loaderStatusTitle" class="font-bebas text-gold-450 text-lg tracking-widest uppercase">
+          SYNCHRONIZING DIGITAL &amp; PHYSICAL SECURITY
         </p>
-        <div class="mt-2.5 w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
-          <div id="loaderBar" class="h-full w-0 bg-gradient-to-r from-[#ff6a1a] via-gold-400 to-[#93c5fd] rounded-full transition-all duration-150"></div>
+        <div class="mt-2 w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mx-auto">
+          <div id="loaderBar" class="h-full w-0 bg-gradient-to-r from-[#ff6a1a] via-gold-400 to-white rounded-full transition-all duration-150"></div>
         </div>
-        <div class="mt-2 flex items-center justify-between text-[11px] text-slate-300 font-medium">
-          <span id="loaderStatusSub">Approaching tactile contact...</span>
+        <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-300 font-medium">
+          <span id="loaderStatusSub">Aligning voxel fingertip contact...</span>
           <span id="loaderPct" class="text-gold-450 font-bold">0%</span>
         </div>
       </div>
     </div>
   </div>
+
 
   <!-- =====================================================================
        1. GLOBAL HEADER
@@ -289,42 +290,82 @@
   <div id="global-header"></div>
 
   <!-- =====================================================================
-       2. HERO SECTION (THREE.JS CUTAWAY CYBORG HOLOGRAPHIC FACE + SLIDESHOWS)
+       2. HERO SECTION (3D PARTICLE FACE + "INTEGRATING TECHNOLOGY IN SECURITY" + RIGHT STACK)
   ====================================================================== -->
   <section id="hero-section" class="page-section relative">
-    <div class="relative w-full min-h-[550px] sm:min-h-[590px] md:min-h-[630px] flex items-center overflow-hidden bg-[#120906]">
-      <!-- Warm Amber + Deep Navy Atmosphere Matching Reference -->
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_56%_46%,rgba(255,106,26,0.22)_0%,rgba(19,35,61,0.55)_42%,#0b192c_85%)]"></div>
+    <div class="relative w-full min-h-[580px] sm:min-h-[630px] md:min-h-[660px] flex items-center overflow-hidden bg-[#07080b]">
+      <!-- Subtle Ambient Glow Behind Particle Bust -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_52%_52%,rgba(239,196,100,0.12)_0%,rgba(124,92,255,0.08)_38%,#07080b_82%)]"></div>
 
-      <!-- Full Three.js Cursor-Tracking Cyborg Head Canvas Layer -->
-      <div id="heroCyborgMount" class="absolute inset-0 z-[3] pointer-events-none"></div>
+      <!-- Interactive 3D Particle Face & Bust Canvas -->
+      <div id="heroParticleMount" class="absolute inset-0 z-[3]"></div>
 
-      <!-- Left & Right Vignette Scrims for Crisp Text & Slideshow Readability -->
-      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#0b192c]/95 via-[#0b192c]/35 to-[#0b192c]/85"></div>
+      <!-- Gentle Edge Vignette (keeps cursor interaction active over the whole hero) -->
+      <div class="absolute inset-0 z-[4] pointer-events-none bg-gradient-to-r from-[#07080b]/85 via-transparent to-[#07080b]/85"></div>
 
-      <!-- Hero Grid Content -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Hero Grid Content (Matching image_df3dd7.png Layout) -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-16 pointer-events-none">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
 
-          <!-- Left Column: Headline + "What we offer" Mini Slideshow -->
-          <div class="lg:col-span-6 reveal-up is-visible">
-            <h1 class="text-3xl sm:text-4xl md:text-[44px] font-bold leading-tight tracking-tight">
-              <span class="block text-gold-450">Safeguarding Assets</span>
-              <span class="block text-white mt-0.5">Empowering Operations</span>
+          <!-- Left Column: Tagline + Subtext -->
+          <div class="lg:col-span-5 reveal-up is-visible">
+            <h1 class="text-4xl sm:text-5xl md:text-[52px] font-extrabold leading-[1.08] tracking-tight">
+              <span class="block text-gold-450 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">Integrating Technology</span>
+              <span class="block text-white mt-1 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">In Security</span>
             </h1>
 
-            <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-md">
+            <p class="mt-4 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-sm drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
               Providing trusted security and protection services to ensure the safety of our clients, their personnel, assets, and operations.
             </p>
+          </div>
 
-            <!-- "What we offer" Mini Slideshow -->
-            <div class="mt-8 max-w-[260px]">
-              <a href="whatwedo.html" class="inline-block text-gold-450 text-xs font-bold underline underline-offset-4 hover:text-white transition-colors mb-2">
-                What we offer
-              </a>
+          <!-- Center Spacer for 3D Particle Face / Bust -->
+          <div class="hidden lg:block lg:col-span-3"></div>
 
-              <div class="rounded-lg overflow-hidden bg-navy-950/90 border border-white/15 shadow-xl backdrop-blur-sm">
-                <div id="offerSlidesContainer" class="relative h-24 overflow-hidden">
+          <!-- Right Column: Stacked "Latest From Us" (Top) & "What we offer" (Bottom) -->
+          <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-5 reveal-up is-visible pointer-events-auto" style="transition-delay: 120ms;">
+
+            <!-- Top Right: Latest From Us -->
+            <div class="w-full max-w-[295px]">
+              <div class="flex items-center justify-end mb-1.5">
+                <span class="text-white font-bold text-sm tracking-wide">Latest From Us</span>
+              </div>
+
+              <div class="relative rounded-lg overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15 backdrop-blur-md">
+                <div id="heroSlidesContainer" class="relative h-36 sm:h-40 w-full">
+                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
+                    <div id="yt-player-0" class="w-full h-full"></div>
+                  </div>
+                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div id="yt-player-1" class="w-full h-full"></div>
+                  </div>
+                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                    <div id="yt-player-2" class="w-full h-full"></div>
+                  </div>
+                </div>
+
+                <div class="bg-navy-950 py-1.5 px-3 flex items-center justify-center gap-3 border-t border-white/10">
+                  <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
+                  <div class="flex items-center gap-1.5" id="heroDots">
+                    <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                  </div>
+                  <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Right: What we offer -->
+            <div class="w-full max-w-[295px]">
+              <div class="flex items-center justify-end mb-1.5">
+                <a href="whatwedo.html" class="inline-block text-gold-450 text-sm font-bold underline underline-offset-4 hover:text-white transition-colors">
+                  What we offer
+                </a>
+              </div>
+
+              <div class="rounded-lg overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl backdrop-blur-md">
+                <div id="offerSlidesContainer" class="relative h-28 overflow-hidden">
                   <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
                     <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
@@ -414,41 +455,8 @@
                 </div>
               </div>
             </div>
+
           </div>
-
-          <!-- Right Column: "Latest From Us" Showcase Carousel -->
-          <div class="lg:col-span-6 reveal-up is-visible" style="transition-delay: 120ms;">
-            <div class="max-w-md lg:ml-auto">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-white font-bold text-sm tracking-wide ml-auto">Latest From Us</span>
-              </div>
-
-              <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/90 border border-white/15 backdrop-blur-md">
-                <div id="heroSlidesContainer" class="relative h-52 sm:h-60 w-full">
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
-                    <div id="yt-player-0" class="w-full h-full"></div>
-                  </div>
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <div id="yt-player-1" class="w-full h-full"></div>
-                  </div>
-                  <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                    <div id="yt-player-2" class="w-full h-full"></div>
-                  </div>
-                </div>
-
-                <div class="bg-navy-950 py-2 px-4 flex items-center justify-center gap-3 border-t border-white/10">
-                  <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
-                  <div class="flex items-center gap-1.5" id="heroDots">
-                    <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                    <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                  </div>
-                  <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
@@ -902,7 +910,7 @@
   </button>
 
   <!-- =====================================================================
-       6. FULL THREE.JS MODULE: HAND INFECTION PRELOADER + CUTAWAY CYBORG FACE
+       6. THREE.JS MODULE: WIREFRAME-TO-HUMAN HAND PRELOADER + INTERACTIVE PARTICLE FACE
   ====================================================================== -->
   <script type="module">
     import * as THREE from 'three';
@@ -910,89 +918,22 @@
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-    const pointer = { nx: 0, ny: 0 };
+    const pointer = {
+      nx: 0,
+      ny: 0,
+      worldX: 0,
+      worldY: 0,
+      active: false
+    };
+
     window.addEventListener('pointermove', (e) => {
       pointer.nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
       pointer.ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+      pointer.active = true;
     }, { passive: true });
 
-    /* -------------------------------------------------------------------
-       Procedural Circuit & Cutaway Alpha Canvas Texture
-    -------------------------------------------------------------------- */
-    function createCircuitAndCutawayMaps() {
-      const size = 1024;
-      const circuitCanvas = document.createElement('canvas');
-      circuitCanvas.width = size;
-      circuitCanvas.height = size;
-      const cctx = circuitCanvas.getContext('2d');
-
-      // Base brushed metallic dark slate
-      cctx.fillStyle = '#1b2838';
-      cctx.fillRect(0, 0, size, size);
-
-      // Circuit traces & pads
-      cctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
-      cctx.lineWidth = 2;
-      for (let i = 0; i < 65; i++) {
-        const x = ((i * 97) % (size - 160)) + 80;
-        const y = ((i * 131) % (size - 160)) + 80;
-        const len = 40 + ((i * 29) % 110);
-        cctx.beginPath();
-        cctx.moveTo(x, y);
-        cctx.lineTo(x + len, y);
-        cctx.lineTo(x + len + 26, y + (i % 2 === 0 ? 26 : -26));
-        cctx.stroke();
-
-        cctx.beginPath();
-        cctx.arc(x, y, 3.5, 0, Math.PI * 2);
-        cctx.fillStyle = 'rgba(239, 196, 100, 0.55)';
-        cctx.fill();
-      }
-
-      // Cutaway / Fragmented Hull Alpha Map (white = solid plated shell, black = open cutaway)
-      const alphaCanvas = document.createElement('canvas');
-      alphaCanvas.width = size;
-      alphaCanvas.height = size;
-      const actx = alphaCanvas.getContext('2d');
-
-      actx.fillStyle = '#ffffff';
-      actx.fillRect(0, 0, size, size);
-
-      // Carve sharp angular/geometric cutaway windows like image_ded57c.png
-      actx.fillStyle = '#000000';
-      const cutouts = [
-        [240, 120, 180, 95],
-        [520, 150, 210, 120],
-        [150, 280, 140, 160],
-        [640, 310, 175, 190],
-        [310, 360, 110, 85],
-        [560, 420, 130, 110],
-        [210, 560, 165, 130],
-        [590, 600, 185, 145],
-        [360, 690, 240, 110],
-        [440, 230, 90, 130]
-      ];
-      cutouts.forEach(([x, y, w, h]) => {
-        actx.fillRect(x, y, w, h);
-        actx.clearRect(x + 12, y + 12, Math.max(4, w - 24), Math.max(4, h - 24));
-        actx.fillStyle = '#000000';
-        actx.fillRect(x + 18, y + 18, Math.max(4, w - 36), Math.max(4, h - 36));
-      });
-
-      const circuitTex = new THREE.CanvasTexture(circuitCanvas);
-      circuitTex.colorSpace = THREE.SRGBColorSpace;
-      circuitTex.wrapS = circuitTex.wrapT = THREE.RepeatWrapping;
-
-      const alphaTex = new THREE.CanvasTexture(alphaCanvas);
-      alphaTex.wrapS = alphaTex.wrapT = THREE.RepeatWrapping;
-
-      return { circuitTex, alphaTex };
-    }
-
-    const { circuitTex, alphaTex } = createCircuitAndCutawayMaps();
-
-    /* -------------------------------------------------------------------
-       1. FULL THREE.JS 3D HAND-TOUCH & INFECTION PRELOADER
+   /* -------------------------------------------------------------------
+       VOXEL / PIXEL HAND-TOUCH PRELOADER (image_df4cdd.png)
     -------------------------------------------------------------------- */
     const preloaderEl = document.getElementById('threePreloader');
     const mountEl = document.getElementById('preloaderMount');
@@ -1003,11 +944,10 @@
 
     if (mountEl && preloaderEl) {
       const pScene = new THREE.Scene();
-      pScene.background = new THREE.Color('#070b10');
-      pScene.fog = new THREE.FogExp2('#070b10', 0.06);
+      pScene.background = new THREE.Color('#08090c');
 
-      const pCamera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-      pCamera.position.set(0, 0.25, 6.4);
+      const pCamera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+      pCamera.position.set(0, 0.15, 5.8);
 
       const pRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       pRenderer.setSize(window.innerWidth, window.innerHeight);
@@ -1018,128 +958,137 @@
 
       const pComposer = new EffectComposer(pRenderer);
       pComposer.addPass(new RenderPass(pScene, pCamera));
-      const pBloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.75, 0.4, 0.82);
+      const pBloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.52, 0.4, 0.85);
       pComposer.addPass(pBloom);
 
-      // Studio + Holographic Rim Lighting
-      pScene.add(new THREE.AmbientLight(0x1e293b, 1.3));
-      const warmKey = new THREE.PointLight(0xff7b29, 14, 18);
-      warmKey.position.set(3.5, 2.2, 4.0);
-      pScene.add(warmKey);
+      pScene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const keyLight = new THREE.DirectionalLight(0xfff1e6, 2.2);
+      keyLight.position.set(2.5, 3.5, 4.0);
+      pScene.add(keyLight);
 
-      const holoLight = new THREE.PointLight(0xefc464, 18, 18);
-      holoLight.position.set(-3.5, 1.8, 4.0);
-      pScene.add(holoLight);
+      const wireGlowLight = new THREE.PointLight(0xff6a2b, 8, 12);
+      wireGlowLight.position.set(-2.2, 1.0, 2.5);
+      pScene.add(wireGlowLight);
 
-      const coolRim = new THREE.DirectionalLight(0x93c5fd, 2.2);
-      coolRim.position.set(0, 4, -3);
-      pScene.add(coolRim);
-
-      // Subtle perspective grid floor
-      const grid = new THREE.GridHelper(22, 28, 0xefc464, 0x1e293b);
-      grid.position.y = -1.75;
-      grid.material.opacity = 0.22;
-      grid.material.transparent = true;
-      pScene.add(grid);
-
-      // Build articulated 3D hand mesh group
-      function buildArticulatedHand(isLeftHolo) {
+      // Build voxelized/pixelated hand rig: left = orange voxel-grid hand, right = shaded voxel human hand
+      function buildVoxelHandRig(isLeftOrangeGrid) {
         const group = new THREE.Group();
-        const dir = isLeftHolo ? 1 : -1; // Left hand reaches +X, Right hand reaches -X
+        const dir = isLeftOrangeGrid ? 1 : -1;
+        const voxelSize = 0.068;
+        const voxelGeo = new THREE.BoxGeometry(voxelSize, voxelSize, voxelSize);
 
-        const skinMat = new THREE.MeshStandardMaterial({
-          color: 0xd99b7e,
-          roughness: 0.45,
-          metalness: 0.08
-        });
-
-        const holoMat = new THREE.MeshStandardMaterial({
-          color: 0xefc464,
-          emissive: 0xd4a33c,
-          emissiveIntensity: 0.65,
-          roughness: 0.2,
-          metalness: 0.3,
-          wireframe: isLeftHolo,
+        const gridMat = new THREE.MeshBasicMaterial({
+          color: 0xff6d38,
+          wireframe: true,
           transparent: true,
-          opacity: 0.92
+          opacity: 0.82
         });
 
-        const parts = [];
-
-        // Palm
-        const palmGeo = new THREE.BoxGeometry(1.15, 0.28, 0.95);
-        palmGeo.translate(dir * 0.55, 0, 0);
-        const palmMesh = new THREE.Mesh(palmGeo, isLeftHolo ? holoMat : skinMat.clone());
-        group.add(palmMesh);
-        parts.push({ mesh: palmMesh, skinMat: skinMat.clone(), holoMat: holoMat.clone(), distFromTip: 1.0 });
-
-        // 4 Fingers + Thumb
-        const fingerConfigs = [
-          { z: -0.34, y: -0.02, len: 0.95, r: 0.075, reachExtra: 0.22 }, // Index (touches first)
-          { z: -0.11, y: 0.0, len: 1.05, r: 0.08, reachExtra: 0.08 },
-          { z: 0.12, y: 0.01, len: 0.96, r: 0.075, reachExtra: 0.02 },
-          { z: 0.34, y: 0.02, len: 0.76, r: 0.065, reachExtra: -0.04 },
-          { z: 0.52, y: 0.06, len: 0.68, r: 0.08, reachExtra: 0.05 } // Thumb
-        ];
-
-        fingerConfigs.forEach((cfg, idx) => {
-          const pivot = new THREE.Group();
-          pivot.position.set(dir * 1.1, cfg.y, cfg.z);
-
-          const segGeo = new THREE.CapsuleGeometry(cfg.r, cfg.len, 8, 12);
-          segGeo.rotateZ(Math.PI / 2);
-          segGeo.translate(dir * (cfg.len * 0.5 + cfg.reachExtra * 0.3), 0, 0);
-
-          const segMat = isLeftHolo ? holoMat.clone() : skinMat.clone();
-          const segMesh = new THREE.Mesh(segGeo, segMat);
-          pivot.add(segMesh);
-          group.add(pivot);
-
-          parts.push({
-            mesh: segMesh,
-            pivot,
-            idx,
-            skinMat: skinMat.clone(),
-            holoMat: holoMat.clone(),
-            distFromTip: idx === 0 ? 0.1 : 0.35 + idx * 0.15
-          });
+        const voxelSkinMat = new THREE.MeshStandardMaterial({
+          color: 0xd99b7c,
+          roughness: 0.48,
+          metalness: 0.05,
+          flatShading: true
         });
 
-        return { group, parts };
+        const voxelTransforms = [];
+
+        // Helper to sample voxel blocks along a 3D line segment
+        function addVoxelSegment(p0, p1, radius, step = 0.068, extraScale = 1.0) {
+          const start = new THREE.Vector3(p0[0] * dir, p0[1], p0[2]);
+          const end = new THREE.Vector3(p1[0] * dir, p1[1], p1[2]);
+          const segVec = new THREE.Vector3().subVectors(end, start);
+          const length = segVec.length();
+          const steps = Math.max(1, Math.ceil(length / step));
+
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const center = new THREE.Vector3().lerpVectors(start, end, t);
+            const r = radius * (1.0 - t * 0.16);
+            const ringCount = Math.max(4, Math.ceil((Math.PI * 2 * r) / step));
+
+            for (let a = 0; a < ringCount; a++) {
+              const ang = (a / ringCount) * Math.PI * 2;
+              const vx = center.x + Math.cos(ang) * r * 0.45;
+              const vy = center.y + Math.sin(ang) * r * 0.75;
+              const vz = center.z + Math.sin(ang) * r;
+              voxelTransforms.push({
+                pos: new THREE.Vector3(vx, vy, vz),
+                scale: extraScale
+              });
+            }
+          }
+        }
+
+        // Forearm + wrist voxels
+        addVoxelSegment([2.25, -0.34, 0], [0.92, -0.06, 0], 0.34, voxelSize * 1.05, 1.02);
+
+        // Palm voxels
+        addVoxelSegment([0.92, -0.05, -0.22], [0.35, -0.02, -0.22], 0.24, voxelSize, 1.0);
+        addVoxelSegment([0.92, -0.04,  0.00], [0.35, -0.01,  0.00], 0.25, voxelSize, 1.0);
+        addVoxelSegment([0.92, -0.05,  0.22], [0.35, -0.02,  0.22], 0.22, voxelSize, 1.0);
+
+        // Extended Index Finger reaching directly to center touch point
+        addVoxelSegment([0.36, 0.02, -0.22], [-0.72, 0.06, -0.22], 0.068, voxelSize * 0.92, 1.02);
+
+        // Curled Middle, Ring, and Pinky fingers (matching image_df4cdd.png)
+        addVoxelSegment([0.35,  0.01, -0.04], [-0.02, -0.26, -0.04], 0.066, voxelSize * 0.95, 1.0);
+        addVoxelSegment([0.34,  0.00,  0.14], [ 0.02, -0.28,  0.14], 0.062, voxelSize * 0.95, 1.0);
+        addVoxelSegment([0.32, -0.01,  0.30], [ 0.08, -0.24,  0.30], 0.054, voxelSize * 0.95, 1.0);
+
+        // Thumb voxels
+        addVoxelSegment([0.52, -0.04, -0.28], [0.12, -0.24, -0.44], 0.072, voxelSize * 0.95, 1.0);
+
+        const instanced = new THREE.InstancedMesh(
+          voxelGeo,
+          isLeftOrangeGrid ? gridMat : voxelSkinMat,
+          voxelTransforms.length
+        );
+
+        const dummy = new THREE.Object3D();
+        voxelTransforms.forEach((vt, idx) => {
+          dummy.position.copy(vt.pos);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.setScalar(vt.scale);
+          dummy.updateMatrix();
+          instanced.setMatrixAt(idx, dummy.matrix);
+        });
+        instanced.instanceMatrix.needsUpdate = true;
+        group.add(instanced);
+
+        return group;
       }
 
-      const leftHoloHand = buildArticulatedHand(true);
-      leftHoloHand.group.position.set(-2.35, 0.05, 0);
-      leftHoloHand.group.rotation.z = -0.08;
-      pScene.add(leftHoloHand.group);
+      const leftVoxelHand = buildVoxelHandRig(true);
+      leftVoxelHand.position.set(-2.35, 0.25, 0);
+      pScene.add(leftVoxelHand);
 
-      const rightHumanHand = buildArticulatedHand(false);
-      rightHumanHand.group.position.set(2.35, -0.05, 0);
-      rightHumanHand.group.rotation.z = 0.08;
-      pScene.add(rightHumanHand.group);
+      const rightVoxelHand = buildVoxelHandRig(false);
+      rightVoxelHand.position.set(2.35, -0.25, 0);
+      pScene.add(rightVoxelHand);
 
-      // Contact energy core at midpoint
-      const sparkGeo = new THREE.SphereGeometry(0.14, 24, 24);
-      const sparkMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.9 });
-      const sparkMesh = new THREE.Mesh(sparkGeo, sparkMat);
-      sparkMesh.position.set(0, 0, 0.2);
-      pScene.add(sparkMesh);
+      // Fingertip touch voxel spark
+      const touchDot = new THREE.Mesh(
+        new THREE.BoxGeometry(0.11, 0.11, 0.11),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.0 })
+      );
+      touchDot.position.set(0, 0.06, -0.22);
+      pScene.add(touchDot);
 
       let progress = 0;
       let loadedFlag = false;
-      let infectStarted = false;
-      let infectStartTime = 0;
+      let finished = false;
+      let touchTime = 0;
       const clock = new THREE.Clock();
 
       window.addEventListener('load', () => { loadedFlag = true; });
-      setTimeout(() => { loadedFlag = true; }, 1600);
+      setTimeout(() => { loadedFlag = true; }, 1400);
 
       function animatePreloader() {
-        const elapsed = clock.getElapsedTime();
-
-        if (!infectStarted) {
+        const t = clock.getElapsedTime();
+        if (!finished) {
           const target = loadedFlag ? 100 : 88;
-          progress += (target - progress) * 0.045;
+          progress += (target - progress) * 0.05;
           if (loadedFlag && progress > 98.5) progress = 100;
         }
 
@@ -1147,52 +1096,35 @@
         if (barEl) barEl.style.width = `${pct}%`;
         if (pctEl) pctEl.textContent = `${pct}%`;
 
-        // Move hands from near-touching to touching as progress reaches 100%
-        const tReach = Math.min(1, 0.55 + (progress / 100) * 0.45);
-        const separation = 1.65 * (1 - tReach);
+        // Index fingertips meet right at x = 0 as progress approaches 100%
+        const reach = Math.min(1, 0.45 + (progress / 100) * 0.55);
+        const gap = 1.15 * (1 - reach);
 
-        leftHoloHand.group.position.x = -0.72 - separation;
-        rightHumanHand.group.position.x = 0.72 + separation;
+        leftVoxelHand.position.x = -1.90 - gap;
+        leftVoxelHand.position.y = 0.24 * (1 - reach * 0.85) + Math.sin(t * 1.5) * 0.025;
+        leftVoxelHand.rotation.y = pointer.nx * 0.16;
+        leftVoxelHand.rotation.x = -pointer.ny * 0.1;
 
-        leftHoloHand.group.rotation.y = pointer.nx * 0.35 + Math.sin(elapsed * 1.4) * 0.06;
-        leftHoloHand.group.rotation.x = -pointer.ny * 0.22;
+        rightVoxelHand.position.x = 1.90 + gap;
+        rightVoxelHand.position.y = -0.20 * (1 - reach * 0.85) + Math.cos(t * 1.5) * 0.025;
+        rightVoxelHand.rotation.y = pointer.nx * 0.16;
+        rightVoxelHand.rotation.x = -pointer.ny * 0.1;
 
-        rightHumanHand.group.rotation.y = pointer.nx * 0.35 - Math.sin(elapsed * 1.4) * 0.06;
-        rightHumanHand.group.rotation.x = -pointer.ny * 0.22;
+        const isTouching = pct >= 100;
+        touchDot.material.opacity = isTouching ? 0.95 : Math.max(0, (reach - 0.85) * 4);
+        touchDot.rotation.set(t * 2.5, t * 3.0, 0);
 
-        // Subtle finger articulation
-        leftHoloHand.parts.forEach((p) => {
-          if (p.pivot) p.pivot.rotation.y = Math.sin(elapsed * 2.4 + p.idx) * 0.05;
-        });
-        rightHumanHand.parts.forEach((p) => {
-          if (p.pivot) p.pivot.rotation.y = -Math.sin(elapsed * 2.4 + p.idx) * 0.05;
-        });
-
-        let infectionWave = 0;
-        if (pct >= 100 && !infectStarted) {
-          infectStarted = true;
-          infectStartTime = elapsed;
-          if (titleEl) titleEl.textContent = 'HOLOGRAPHIC INFECTION ACTIVE';
-          if (subEl) subEl.textContent = 'Converting surface to holographic grid...';
+        if (isTouching && !finished) {
+          finished = true;
+          touchTime = t;
+          if (titleEl) titleEl.textContent = 'CONNECTION ESTABLISHED';
+          if (subEl) subEl.textContent = 'Loading security command interface...';
         }
 
-        if (infectStarted) {
-          const sinceTouch = elapsed - infectStartTime;
-          infectionWave = Math.min(1.2, sinceTouch / 0.75);
-
-          // Propagate holographic material from fingertip (low distFromTip) back to palm
-          rightHumanHand.parts.forEach((part) => {
-            if (infectionWave > part.distFromTip * 0.85 && part.mesh.material !== part.holoMat) {
-              part.mesh.material = part.holoMat;
-            }
-          });
-
-          const surgeScale = 1 + Math.max(0, sinceTouch - 0.55) * 3.8;
-          leftHoloHand.group.scale.setScalar(surgeScale);
-          rightHumanHand.group.scale.setScalar(surgeScale);
-          sparkMesh.scale.setScalar(1 + sinceTouch * 14);
-
-          if (sinceTouch > 0.85 && preloaderEl) {
+        if (finished) {
+          const dt = t - touchTime;
+          touchDot.scale.setScalar(1 + dt * 9);
+          if (dt > 0.45) {
             preloaderEl.classList.add('infect-surge');
             document.body.classList.remove('is-preloading');
             setTimeout(() => {
@@ -1202,9 +1134,6 @@
             return;
           }
         }
-
-        const pulse = 0.75 + Math.sin(elapsed * 12) * 0.25;
-        sparkMesh.material.opacity = (tReach > 0.88 ? 0.95 : 0.35) * pulse;
 
         pComposer.render();
         requestAnimationFrame(animatePreloader);
@@ -1222,162 +1151,263 @@
     }
 
     /* -------------------------------------------------------------------
-       2. FULL THREE.JS HERO CYBORG HOLOGRAPHIC FACE (STYLE OF image_ded57c.png)
+       2. HERO: INTERACTIVE 3D PARTICLE FACE & BUST FOLLOWING CURSOR
+          (Inspired by image_df3dd7.png & image_df3e1c.png)
     -------------------------------------------------------------------- */
-    const heroMount = document.getElementById('heroCyborgMount');
+    const heroMount = document.getElementById('heroParticleMount');
     if (heroMount) {
-      const hScene = new THREE.Scene();
-      const hCamera = new THREE.PerspectiveCamera(38, heroMount.clientWidth / Math.max(heroMount.clientHeight, 1), 0.1, 100);
-      hCamera.position.set(0, 0.1, 4.4);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        38,
+        heroMount.clientWidth / Math.max(heroMount.clientHeight, 1),
+        0.1,
+        100
+      );
+      camera.position.set(0, 0.15, 4.6);
 
-      const hRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-      hRenderer.setSize(heroMount.clientWidth, heroMount.clientHeight);
-      hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      hRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      hRenderer.toneMappingExposure = 1.25;
-      heroMount.appendChild(hRenderer.domElement);
-
-      const hComposer = new EffectComposer(hRenderer);
-      hComposer.addPass(new RenderPass(hScene, hCamera));
-      const hBloom = new UnrealBloomPass(new THREE.Vector2(heroMount.clientWidth, heroMount.clientHeight), 0.52, 0.45, 0.85);
-      hComposer.addPass(hBloom);
-
-      // Dramatic Warm Orange Rim + Cool Steel-Blue Specular Key (matching image_ded57c.png)
-      hScene.add(new THREE.AmbientLight(0x1e293b, 1.1));
-
-      const orangeRim = new THREE.PointLight(0xff5a14, 18, 14);
-      orangeRim.position.set(-2.4, 1.3, 1.4);
-      hScene.add(orangeRim);
-
-      const steelBlueKey = new THREE.PointLight(0x93c5fd, 16, 14);
-      steelBlueKey.position.set(2.2, 1.5, 3.2);
-      hScene.add(steelBlueKey);
-
-      const goldAccent = new THREE.PointLight(0xefc464, 9, 12);
-      goldAccent.position.set(0.4, -1.2, 2.8);
-      hScene.add(goldAccent);
-
-      // Sculpted Cyborg Head Group
-      const headGroup = new THREE.Group();
-      headGroup.position.set(0.18, -0.05, 0);
-      hScene.add(headGroup);
-
-      // Inner dark cybernetic core skull
-      const coreGeo = new THREE.SphereGeometry(0.96, 48, 48);
-      coreGeo.scale(0.84, 1.14, 0.92);
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0x0b131e,
-        roughness: 0.35,
-        metalness: 0.85
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
       });
-      const coreSkull = new THREE.Mesh(coreGeo, coreMat);
-      headGroup.add(coreSkull);
+      renderer.setSize(heroMount.clientWidth, heroMount.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      heroMount.appendChild(renderer.domElement);
 
-      // Outer fragmented circuit-plated shell with cutaway alpha map
-      const shellGeo = new THREE.SphereGeometry(1.01, 64, 64);
-      shellGeo.scale(0.86, 1.16, 0.95);
-      const shellMat = new THREE.MeshStandardMaterial({
-        map: circuitTex,
-        alphaMap: alphaTex,
-        alphaTest: 0.45,
-        side: THREE.DoubleSide,
-        roughness: 0.25,
-        metalness: 0.82
-      });
-      const shellMesh = new THREE.Mesh(shellGeo, shellMat);
-      headGroup.add(shellMesh);
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(heroMount.clientWidth, heroMount.clientHeight),
+        0.42,
+        0.35,
+        0.85
+      );
+      composer.addPass(bloomPass);
 
-      // Holographic wireframe lattice overlay
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0xefc464,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.08
-      });
-      headGroup.add(new THREE.Mesh(shellGeo, wireMat));
+      // Generate a dense 3D point cloud forming a human head, neck, shoulders & subtle facial contours
+      const PARTICLE_COUNT = 22000;
+      const basePositions = new Float32Array(PARTICLE_COUNT * 3);
+      const currentPositions = new Float32Array(PARTICLE_COUNT * 3);
+      const velocities = new Float32Array(PARTICLE_COUNT * 3);
+      const colors = new Float32Array(PARTICLE_COUNT * 3);
 
-      // Facial feature contours: Brow ridge, nose bridge, jaw/chin, and glowing eyes
-      const eyeGeo = new THREE.SphereGeometry(0.11, 24, 24);
-      eyeGeo.scale(1.35, 0.75, 0.65);
-
-      const leftEyeMat = new THREE.MeshStandardMaterial({
-        color: 0xdbeafe,
-        emissive: 0x60a5fa,
-        emissiveIntensity: 1.6,
-        roughness: 0.15
-      });
-      const rightEyeMat = new THREE.MeshStandardMaterial({
-        color: 0xffedd5,
-        emissive: 0xf97316,
-        emissiveIntensity: 1.8,
-        roughness: 0.15
-      });
-
-      const leftEye = new THREE.Mesh(eyeGeo, leftEyeMat);
-      leftEye.position.set(-0.31, 0.08, 0.84);
-      headGroup.add(leftEye);
-
-      const rightEye = new THREE.Mesh(eyeGeo, rightEyeMat);
-      rightEye.position.set(0.31, 0.08, 0.84);
-      headGroup.add(rightEye);
-
-      // Nose bridge
-      const noseGeo = new THREE.ConeGeometry(0.12, 0.36, 4);
-      noseGeo.rotateX(0.25);
-      const noseMat = new THREE.MeshStandardMaterial({
-        color: 0x94a3b8,
-        roughness: 0.3,
-        metalness: 0.85
-      });
-      const noseMesh = new THREE.Mesh(noseGeo, noseMat);
-      noseMesh.position.set(0, -0.06, 0.94);
-      headGroup.add(noseMesh);
-
-      // Neck & Collar structure
-      const neckGeo = new THREE.CylinderGeometry(0.42, 0.56, 0.75, 32);
-      const neckMat = new THREE.MeshStandardMaterial({
-        map: circuitTex,
-        color: 0x334155,
-        roughness: 0.35,
-        metalness: 0.85
-      });
-      const neckMesh = new THREE.Mesh(neckGeo, neckMat);
-      neckMesh.position.set(0, -1.15, -0.06);
-      headGroup.add(neckMesh);
-
-      let lookX = 0;
-      let lookY = 0;
-      const hClock = new THREE.Clock();
-
-      function animateHeroCyborg() {
-        const t = hClock.getElapsedTime();
-
-        lookX += (pointer.nx - lookX) * 0.075;
-        lookY += (pointer.ny - lookY) * 0.075;
-
-        headGroup.rotation.y = lookX * 0.45 + Math.sin(t * 0.7) * 0.04;
-        headGroup.rotation.x = -lookY * 0.32 + Math.cos(t * 0.6) * 0.025;
-        headGroup.position.y = -0.05 + Math.sin(t * 1.4) * 0.03;
-
-        // Subtle pupil/eye shift toward cursor
-        leftEye.position.x = -0.31 + lookX * 0.04;
-        leftEye.position.y = 0.08 - lookY * 0.03;
-        rightEye.position.x = 0.31 + lookX * 0.04;
-        rightEye.position.y = 0.08 - lookY * 0.03;
-
-        hComposer.render();
-        requestAnimationFrame(animateHeroCyborg);
+      // Deterministic pseudo-random helper
+      let seed = 1337;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
       }
 
-      animateHeroCyborg();
+      const colGold = new THREE.Color(0xefc464);
+      const colWhite = new THREE.Color(0xf8fafc);
+      const colSoftViolet = new THREE.Color(0xc4b5fd);
+      const tempCol = new THREE.Color();
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const i3 = i * 3;
+        let x = 0, y = 0, z = 0;
+
+        const rPick = rand();
+        if (rPick < 0.62) {
+          // Sculpted head + jawline + brow/nose/eye-socket modulation
+          const u = rand() * Math.PI * 2;
+          const v = Math.acos(2 * rand() - 1);
+          const shellJitter = 0.96 + rand() * 0.06;
+
+          let hx = Math.sin(v) * Math.cos(u);
+          let hy = Math.cos(v);
+          let hz = Math.sin(v) * Math.sin(u);
+
+          // Taper lower face into chin/jawline
+          const jawFactor = hy < 0 ? 1.0 - Math.abs(hy) * 0.34 : 1.0 + hy * 0.06;
+          x = hx * 0.78 * jawFactor * shellJitter;
+          y = hy * 1.05 * shellJitter + 0.35;
+          z = hz * 0.84 * jawFactor * shellJitter;
+
+          // Front-facing facial relief (brow ridge, eye sockets, nose bridge, cheekbones)
+          if (hz > 0.15) {
+            const frontWeight = (hz - 0.15) / 0.85;
+            // Brow ridge around y = 0.56
+            const brow = Math.exp(-Math.pow((y - 0.56) / 0.09, 2)) * 0.08;
+            // Eye sockets around x = +-0.27, y = 0.42
+            const eyeL = Math.exp(-(Math.pow((x + 0.27) / 0.12, 2) + Math.pow((y - 0.42) / 0.08, 2))) * -0.14;
+            const eyeR = Math.exp(-(Math.pow((x - 0.27) / 0.12, 2) + Math.pow((y - 0.42) / 0.08, 2))) * -0.14;
+            // Nose bridge along x = 0, y in [0.15..0.52]
+            const nose = Math.exp(-Math.pow(x / 0.085, 2)) *
+              (y > 0.12 && y < 0.54 ? 0.16 * (1 - Math.abs(y - 0.30) / 0.26) : 0);
+
+            z += (brow + eyeL + eyeR + nose) * frontWeight;
+          }
+        } else if (rPick < 0.76) {
+          // Neck cylinder
+          const theta = rand() * Math.PI * 2;
+          const h = rand();
+          const rad = (0.38 + (1 - h) * 0.07) * (0.94 + rand() * 0.08);
+          x = Math.cos(theta) * rad;
+          y = -0.62 - h * 0.45;
+          z = Math.sin(theta) * rad * 0.92 - 0.04;
+        } else {
+          // Shoulders / upper bust sweeping outward
+          const tAngle = (rand() - 0.5) * Math.PI * 0.92;
+          const depthT = (rand() - 0.5) * 0.75;
+          const spread = 1.65;
+          x = Math.sin(tAngle) * spread;
+          y = -1.05 - Math.pow(Math.abs(tAngle), 1.45) * 0.32 + (rand() - 0.5) * 0.08;
+          z = depthT * 0.75 * Math.cos(tAngle * 0.5) - 0.12;
+        }
+
+        basePositions[i3] = x;
+        basePositions[i3 + 1] = y;
+        basePositions[i3 + 2] = z;
+
+        currentPositions[i3] = x;
+        currentPositions[i3 + 1] = y;
+        currentPositions[i3 + 2] = z;
+
+        // Color blend matching image_df3dd7.png: crisp white/violet upper face & gold lower/edge highlights
+        if (y < -0.55 || rand() < 0.22) {
+          tempCol.copy(colGold).lerp(colWhite, rand() * 0.35);
+        } else {
+          tempCol.copy(colWhite).lerp(colSoftViolet, rand() * 0.32);
+        }
+        colors[i3] = tempCol.r;
+        colors[i3 + 1] = tempCol.g;
+        colors[i3 + 2] = tempCol.b;
+      }
+
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const pMat = new THREE.PointsMaterial({
+        size: 0.022,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      const bustGroup = new THREE.Group();
+      bustGroup.position.set(0.05, 0.02, 0);
+      const pointsMesh = new THREE.Points(pGeo, pMat);
+      bustGroup.add(pointsMesh);
+      scene.add(bustGroup);
+
+      // Raycaster to project cursor onto a plane through the face for direct particle repulsion/swirl
+      const raycaster = new THREE.Raycaster();
+      const pointerNdc = new THREE.Vector2();
+      const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -0.35);
+      const hitPoint = new THREE.Vector3();
+      const localCursor = new THREE.Vector3();
+
+      let smoothLookX = 0;
+      let smoothLookY = 0;
+      const clock = new THREE.Clock();
+
+      function animateParticles() {
+        const dt = Math.min(clock.getDelta(), 0.033);
+        const elapsed = clock.getElapsedTime();
+
+        // Smoothly turn the 3D particle bust toward cursor
+        smoothLookX += (pointer.nx - smoothLookX) * 0.07;
+        smoothLookY += (pointer.ny - smoothLookY) * 0.07;
+
+        bustGroup.rotation.y = smoothLookX * 0.52 + Math.sin(elapsed * 0.65) * 0.04;
+        bustGroup.rotation.x = -smoothLookY * 0.32 + Math.cos(elapsed * 0.55) * 0.025;
+        bustGroup.position.y = 0.02 + Math.sin(elapsed * 1.3) * 0.025;
+
+        // Convert cursor into bustGroup local space for interactive particle scatter & swirl
+        let hasCursorHit = false;
+        if (pointer.active) {
+          pointerNdc.set(pointer.nx, -pointer.ny);
+          raycaster.setFromCamera(pointerNdc, camera);
+          if (raycaster.ray.intersectPlane(hitPlane, hitPoint)) {
+            localCursor.copy(hitPoint);
+            bustGroup.worldToLocal(localCursor);
+            hasCursorHit = true;
+          }
+        }
+
+        const posAttr = pGeo.getAttribute('position');
+        const arr = posAttr.array;
+        const interactRadius = 0.68;
+        const interactRadiusSq = interactRadius * interactRadius;
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const i3 = i * 3;
+          const bx = basePositions[i3];
+          const by = basePositions[i3 + 1];
+          const bz = basePositions[i3 + 2];
+
+          let px = arr[i3];
+          let py = arr[i3 + 1];
+          let pz = arr[i3 + 2];
+
+          let vx = velocities[i3];
+          let vy = velocities[i3 + 1];
+          let vz = velocities[i3 + 2];
+
+          if (hasCursorHit) {
+            const dx = px - localCursor.x;
+            const dy = py - localCursor.y;
+            const dz = pz - localCursor.z;
+            const distSq = dx * dx + dy * dy + dz * dz;
+
+            if (distSq < interactRadiusSq && distSq > 0.00001) {
+              const dist = Math.sqrt(distSq);
+              const force = (1.0 - dist / interactRadius);
+              const invDist = 1.0 / dist;
+
+              // Repel outward + gentle swirl around cursor
+              const push = force * 2.6 * dt;
+              const swirl = force * 1.4 * dt;
+
+              vx += (dx * invDist * push) + (-dy * invDist * swirl);
+              vy += (dy * invDist * push) + (dx * invDist * swirl);
+              vz += (dz * invDist * push) + 0.45 * force * dt;
+            }
+          }
+
+          // Spring pull back to sculpted base face position
+          const springK = 14.0;
+          vx += (bx - px) * springK * dt;
+          vy += (by - py) * springK * dt;
+          vz += (bz - pz) * springK * dt;
+
+          // Damping
+          const damping = Math.exp(-6.5 * dt);
+          vx *= damping;
+          vy *= damping;
+          vz *= damping;
+
+          px += vx * dt;
+          py += vy * dt;
+          pz += vz * dt;
+
+          arr[i3] = px;
+          arr[i3 + 1] = py;
+          arr[i3 + 2] = pz;
+
+          velocities[i3] = vx;
+          velocities[i3 + 1] = vy;
+          velocities[i3 + 2] = vz;
+        }
+
+        posAttr.needsUpdate = true;
+        composer.render();
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
 
       window.addEventListener('resize', () => {
         const w = heroMount.clientWidth;
         const h = Math.max(heroMount.clientHeight, 1);
-        hCamera.aspect = w / h;
-        hCamera.updateProjectionMatrix();
-        hRenderer.setSize(w, h);
-        hComposer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        composer.setSize(w, h);
       });
     }
   </script>
