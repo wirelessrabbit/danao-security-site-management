@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   placeholder.innerHTML = `
   <div id="siteHeaderWrapper" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-    <header id="mainHeader" class="bg-[#0b192c] border-b border-white/10 transition-all duration-300 relative">
+    <header id="mainHeader" class="bg-[#06080d]/95 border-b border-white/10 transition-all duration-300 relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
 
         <!-- Left: Logo + Brand Name -->

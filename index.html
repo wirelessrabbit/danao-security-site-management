@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/logodssi1.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="importmap">
     {
       "imports": {
@@ -93,6 +93,177 @@
         linear-gradient(180deg, rgba(5, 7, 10, 0.38), transparent 22%, transparent 67%, rgba(5, 7, 10, 0.78));
     }
 
+    body.intro-active .topbar,
+    body.intro-active #nodeLayer,
+    body.intro-active .scene-copy,
+    body.intro-active .control-panel {
+      visibility: hidden;
+    }
+
+    .intro-screen {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      overflow: hidden;
+      place-items: center;
+      background: #020203;
+      isolation: isolate;
+      transition: opacity 0.55s 0.2s ease-out;
+    }
+
+    .intro-screen::before {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 64%, rgba(114, 80, 31, 0.22), transparent 42%),
+        radial-gradient(ellipse at 50% 50%, rgba(16, 20, 28, 0.18), transparent 68%);
+      content: '';
+    }
+
+    .intro-network {
+      position: absolute;
+      z-index: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      opacity: 0;
+      filter: drop-shadow(0 0 7px rgba(232, 200, 121, 0.3));
+      transition: opacity 2.1s ease-out;
+    }
+
+    .intro-network line {
+      stroke: rgba(202, 177, 130, 0.2);
+      stroke-width: 1;
+    }
+
+    .intro-network circle {
+      fill: rgba(216, 197, 164, 0.62);
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(92vw, 48rem);
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6rem;
+      padding: 2rem 1rem;
+      opacity: 0;
+      text-align: center;
+      transform: translateY(0.9rem) scale(0.98);
+      transition: opacity 1.65s ease-out, transform 1.65s ease-out, filter 0.55s ease;
+    }
+
+    .intro-screen.is-visible .intro-network {
+      opacity: 0.42;
+    }
+
+    .intro-screen.is-visible .intro-content {
+      opacity: 1;
+      transform: none;
+    }
+
+    .intro-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .intro-brand img {
+      width: 2.5rem;
+      height: 2.8rem;
+      object-fit: contain;
+    }
+
+    .intro-title {
+      margin: 0;
+      color: #e8bb5c;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(4.5rem, 13vw, 7.5rem);
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      line-height: 0.88;
+      text-shadow: 0 0 35px rgba(232, 178, 72, 0.13);
+    }
+
+    .intro-enter {
+      display: grid;
+      width: 4.5rem;
+      height: 4.5rem;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #f7f7f7;
+      color: #050505;
+      cursor: pointer;
+      font-size: 2rem;
+      line-height: 1;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .intro-enter:hover,
+    .intro-enter:focus-visible {
+      box-shadow: 0 0 32px rgba(255, 255, 255, 0.42);
+      outline: none;
+      transform: scale(1.08);
+    }
+
+    .intro-enter:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 5px;
+    }
+
+    .intro-skip {
+      margin-top: 0.3rem;
+      color: #e8c879;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    .intro-burst {
+      position: absolute;
+      z-index: 1;
+      inset: -35%;
+      opacity: 0;
+      background: radial-gradient(circle at center,
+        #fff 0,
+        rgba(255, 247, 224, 0.98) 0.7%,
+        rgba(232, 200, 121, 0.74) 2.2%,
+        rgba(107, 178, 255, 0.36) 9%,
+        transparent 38%);
+      transform: scale(0.06);
+      transition: opacity 0.25s ease, transform 1.05s cubic-bezier(0.16, 0.72, 0.18, 1);
+      pointer-events: none;
+    }
+
+    .intro-screen.is-exiting {
+      opacity: 0;
+      pointer-events: auto;
+    }
+
+    .intro-screen.is-exiting .intro-content {
+      opacity: 0;
+      filter: blur(7px);
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+
+    .intro-screen.is-exiting .intro-burst {
+      opacity: 1;
+      transform: scale(1.7);
+    }
+
     .topbar {
       position: fixed;
       z-index: 30;
@@ -100,14 +271,12 @@
       right: 0;
       left: 0;
       display: flex;
-      height: 58px;
+      height: 68px;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
-      background: rgba(6, 8, 11, 0.76);
-      backdrop-filter: blur(16px);
+      padding: 0 1.6rem;
+      background: transparent;
     }
 
     .brand {
@@ -115,107 +284,32 @@
       align-items: center;
       gap: 0.65rem;
       color: var(--gold-bright);
-      font-size: 0.7rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .brand img {
-      width: 1.8rem;
-      height: 2rem;
+      width: 2rem;
+      height: 2.2rem;
       object-fit: contain;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 1.2rem;
+      gap: 1rem;
     }
 
-    .topbar-cue,
-    .node-count {
+    .topbar-cue {
       color: #b6bdc7;
-      font-size: 0.57rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       white-space: nowrap;
-    }
-
-    .live-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .live-indicator::before {
-      width: 0.38rem;
-      height: 0.38rem;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      box-shadow: 0 0 10px rgba(255, 229, 164, 0.9);
-      content: '';
-    }
-
-    .skip-link {
-      display: inline-flex;
-      min-height: 2rem;
-      align-items: center;
-      padding: 0.25rem 0.75rem;
-      border: 1px solid rgba(232, 200, 121, 0.38);
-      border-radius: 999px;
-      color: #f2d995;
-      font-size: 0.62rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .skip-link:hover,
-    .skip-link:focus-visible {
-      border-color: var(--gold-bright);
-      background: rgba(232, 200, 121, 0.1);
-      outline: none;
-    }
-
-    .home-link {
-      position: fixed;
-      z-index: 22;
-      top: 4.55rem;
-      left: 1rem;
-      display: inline-flex;
-      min-height: 2.5rem;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.3rem 0.8rem 0.3rem 0.45rem;
-      border: 1px solid rgba(232, 200, 121, 0.48);
-      border-radius: 999px;
-      background: rgba(8, 11, 15, 0.78);
-      color: var(--gold-bright);
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-decoration: none;
-      backdrop-filter: blur(12px);
-      transition: background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .home-link:hover,
-    .home-link:focus-visible {
-      background: rgba(28, 27, 21, 0.95);
-      box-shadow: 0 0 18px rgba(232, 200, 121, 0.2);
-      outline: none;
-    }
-
-    .home-globe {
-      width: 1.5rem;
-      height: 1.5rem;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.15;
     }
 
     .fallback-globe {
@@ -440,6 +534,17 @@
       line-height: 1.65;
     }
 
+    .scene-copy {
+      opacity: 0;
+      transform: translateY(0.7rem);
+      transition: opacity 1.15s ease-out, transform 1.15s ease-out;
+    }
+
+    body.is-entering-globe .scene-copy {
+      opacity: 1;
+      transform: none;
+    }
+
     body.has-selection .scene-copy { display: none; }
 
     body.has-selection .control-panel {
@@ -492,15 +597,6 @@
       text-align: center;
       pointer-events: none;
       text-shadow: 0 2px 12px #000;
-    }
-
-    .scene-eyebrow {
-      margin: 0 0 0.35rem;
-      color: var(--gold-bright);
-      font-size: 0.57rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
     }
 
     .scene-title {
@@ -593,15 +689,17 @@
     }
 
     @media (max-width: 700px) {
-      .topbar { height: 54px; padding: 0 0.75rem; }
-      .brand { gap: 0.4rem; font-size: 0.58rem; letter-spacing: 0.1em; }
+      .topbar { height: 58px; padding: 0 0.75rem; }
+      .brand { gap: 0.35rem; font-size: 0.52rem; letter-spacing: 0.065em; }
       .brand img { width: 1.55rem; height: 1.7rem; }
-      .topbar-right { gap: 0.55rem; }
-      .topbar-cue { display: none; }
-      .node-count { font-size: 0.5rem; }
-      .skip-link { min-height: 1.8rem; padding: 0.2rem 0.55rem; font-size: 0.54rem; }
-      .home-link { top: 4.05rem; left: 0.65rem; min-height: 2.2rem; font-size: 0.56rem; }
-      .home-globe { width: 1.3rem; height: 1.3rem; }
+      .topbar-right { gap: 0.35rem; }
+      .topbar-cue { font-size: 0.48rem; letter-spacing: 0.08em; }
+      .intro-content { gap: 1.25rem; }
+      .intro-brand { gap: 0.5rem; font-size: 0.62rem; }
+      .intro-brand img { width: 2.15rem; height: 2.4rem; }
+      .intro-title { font-size: clamp(4rem, 17vw, 6.2rem); }
+      .intro-enter { width: 4rem; height: 4rem; }
+      .intro-skip { font-size: 0.82rem; }
       .page-node { width: 190px; }
       .node-trigger { width: 190px; height: 2rem; font-size: 0.57rem; }
       .node-label { left: calc(50% + 52px); }
@@ -622,7 +720,6 @@
       .destination-panel .node-popover p:not(.node-kicker) { font-size: 0.8rem; }
       body.has-selection .control-panel { display: none; }
       .scene-copy { bottom: 0.9rem; }
-      .scene-eyebrow { font-size: 0.49rem; }
       .scene-title { font-size: clamp(1.15rem, 6vw, 1.55rem); }
       .scene-instruction { max-width: 20rem; margin-right: auto; margin-left: auto; font-size: 0.62rem; }
       .scene-subinstruction { font-size: 0.53rem; }
@@ -649,32 +746,78 @@
     }
   </style>
 </head>
-<body>
+<body class="intro-active">
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
   <canvas id="globeCanvas" aria-label="Interactive Danao Security network globe. Drag to rotate; use the rotate controls or arrow keys." role="img"></canvas>
   <canvas id="zoomStreakCanvas" aria-hidden="true"></canvas>
   <div class="scene-vignette" aria-hidden="true"></div>
 
+  <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
+    <svg class="intro-network" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="205" x2="165" y2="155" /><line x1="165" y1="155" x2="330" y2="235" />
+      <line x1="330" y1="235" x2="480" y2="120" /><line x1="480" y1="120" x2="650" y2="220" />
+      <line x1="650" y1="220" x2="815" y2="145" /><line x1="815" y1="145" x2="1000" y2="230" />
+      <line x1="0" y1="310" x2="165" y2="155" /><line x1="165" y1="155" x2="285" y2="365" />
+      <line x1="285" y1="365" x2="480" y2="120" /><line x1="480" y1="120" x2="650" y2="370" />
+      <line x1="650" y1="370" x2="815" y2="145" /><line x1="815" y1="145" x2="1000" y2="330" />
+      <line x1="0" y1="205" x2="285" y2="365" /><line x1="285" y1="365" x2="650" y2="220" />
+      <line x1="650" y1="220" x2="1000" y2="330" /><line x1="330" y1="235" x2="815" y2="145" />
+      <circle cx="0" cy="205" r="5" /><circle cx="165" cy="155" r="7" />
+      <circle cx="285" cy="365" r="6" /><circle cx="330" cy="235" r="8" />
+      <circle cx="480" cy="120" r="5" /><circle cx="650" cy="220" r="7" />
+      <circle cx="650" cy="370" r="5" /><circle cx="815" cy="145" r="8" />
+      <circle cx="1000" cy="230" r="5" /><circle cx="1000" cy="330" r="6" />
+    </svg>
+    <div class="intro-burst" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-brand">
+        <img src="assets/logodssi1.png" alt="" />
+        <span>DANAO SECURITY SERVICES INC</span>
+      </div>
+      <h1 class="intro-title" id="introTitle">EXPLORE US</h1>
+      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Explore the interactive globe">&rarr;</button>
+      <a class="intro-skip" href="homepage.html">Skip to Homepage</a>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const intro = document.getElementById('introScreen');
+      const enterButton = document.getElementById('enterGlobe');
+
+      requestAnimationFrame(() => intro.classList.add('is-visible'));
+      enterButton.addEventListener('click', () => {
+        enterButton.disabled = true;
+        window.danaoIntroEntered = true;
+        document.body.classList.remove('intro-active');
+        document.body.classList.add('is-entering-globe');
+        intro.classList.add('is-exiting');
+        intro.addEventListener('transitionend', (event) => {
+          if (event.target === intro && event.propertyName === 'opacity') {
+            intro.style.pointerEvents = 'none';
+          }
+        }, { once: true });
+        window.dispatchEvent(new Event('danao:enter'));
+        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 1500;
+        window.setTimeout(() => {
+          intro.remove();
+        }, delay);
+      });
+      if (window.location.hash === '#globe') {
+        window.setTimeout(() => enterButton.click(), 80);
+      }
+    })();
+  </script>
+
   <header class="topbar">
     <a class="brand" href="homepage.html" aria-label="Danao Security homepage">
       <img src="assets/logodssi1.png" alt="" />
-      <span>DANAO SECURITY</span>
+      <span>DANAO SECURITY SERVICES</span>
     </a>
     <div class="topbar-right">
       <span class="topbar-cue">DRAG TO ROTATE</span>
-      <span class="node-count"><span class="live-indicator">7 destinations</span></span>
-      <a class="skip-link" href="homepage.html">Skip to homepage <span aria-hidden="true">&rarr;</span></a>
     </div>
   </header>
-
-  <a class="home-link" href="homepage.html" aria-label="Go to the Danao Security homepage">
-    <svg class="home-globe" viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <ellipse cx="12" cy="12" rx="4" ry="9" />
-      <path d="M3.5 9h17M3.5 15h17" />
-    </svg>
-    <span>HOME</span>
-  </a>
 
   <svg class="fallback-globe" viewBox="0 0 260 260" role="img" aria-label="Gold network globe">
     <defs>
@@ -794,7 +937,6 @@
   </aside>
 
   <section class="scene-copy" aria-labelledby="sceneTitle">
-    <p class="scene-eyebrow">DANAO / CONNECTED PROTECTION</p>
     <h1 class="scene-title" id="sceneTitle">Every connection leads to protection.</h1>
     <p class="scene-instruction">Select a page node to zoom in and explore its details. Drag the globe or use the controls to rotate the network.</p>
     <p class="scene-subinstruction" id="rotationHelp">Scroll over the globe to change depth · Arrow keys rotate · +/- zoom</p>
@@ -1008,12 +1150,14 @@
       const scene = new THREE.Scene();
       const isSmallScreen = window.matchMedia('(max-width: 700px)').matches;
       if (isSmallScreen) {
-        document.getElementById('rotationHelp').textContent = 'Use the controls to zoom · Drag to rotate the network.';
+        document.getElementById('rotationHelp').textContent = 'Pinch to zoom · Drag to rotate · Use the controls as needed.';
       }
       const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 80);
-      camera.position.set(0, 0.1, isSmallScreen ? 12.8 : 7.6);
+      const normalCameraZ = isSmallScreen ? 12.8 : 7.6;
+      camera.position.set(0, 0.1, normalCameraZ + 5.5);
       camera.lookAt(0, 0, 0);
-      let cameraTargetZ = camera.position.z;
+      let hasEnteredExperience = window.danaoIntroEntered === true;
+      let cameraTargetZ = normalCameraZ;
       let worldTargetX = 0;
       let worldTargetY = 0;
       let selectedDestinationId = null;
@@ -1021,6 +1165,10 @@
       let savedCameraTargetZ = cameraTargetZ;
       let savedWorldTargetX = worldTargetX;
       let savedWorldTargetY = worldTargetY;
+      const getMinimumZoom = () => selectedDestinationId !== null
+        ? (isSmallScreen ? 4 : 2.5)
+        : (isSmallScreen ? 8 : 4);
+      const getMaximumZoom = () => isSmallScreen ? 17 : 10.5;
 
       const renderer = new THREE.WebGLRenderer({
         canvas,
@@ -1041,7 +1189,8 @@
       scene.add(rimLight);
 
       const world = new THREE.Group();
-      world.rotation.set(-0.06, -1.05, 0);
+      const normalRotation = new THREE.Euler(-0.06, -1.05, 0);
+      world.rotation.copy(normalRotation);
       scene.add(world);
       let worldTargetRotationY = world.rotation.y;
 
@@ -1144,27 +1293,99 @@
       }
 
       const flowSignals = [];
-      const flowSignalGeometry = new THREE.SphereGeometry(isSmallScreen ? 0.015 : 0.018, 8, 6);
+      const flowSignalGeometry = new THREE.SphereGeometry(isSmallScreen ? 0.021 : 0.024, 8, 6);
       const flowSignalMaterial = new THREE.MeshBasicMaterial({
         color: 0xb9edff,
         transparent: true,
-        opacity: 1,
+        opacity: 0.9,
         depthWrite: false,
         toneMapped: false,
         blending: THREE.AdditiveBlending
       });
+      const glowCanvas = document.createElement('canvas');
+      glowCanvas.width = 64;
+      glowCanvas.height = 64;
+      const glowContext = glowCanvas.getContext('2d');
+      if (!glowContext) throw new Error('Unable to create the signal glow texture.');
+      const glowGradient = glowContext.createRadialGradient(32, 32, 1, 32, 32, 32);
+      glowGradient.addColorStop(0, 'rgba(207, 245, 255, 0.78)');
+      glowGradient.addColorStop(0.2, 'rgba(112, 215, 255, 0.36)');
+      glowGradient.addColorStop(1, 'rgba(112, 215, 255, 0)');
+      glowContext.fillStyle = glowGradient;
+      glowContext.fillRect(0, 0, glowCanvas.width, glowCanvas.height);
+      const glowTexture = new THREE.CanvasTexture(glowCanvas);
+      glowTexture.colorSpace = THREE.SRGBColorSpace;
+      const flowGlowMaterial = new THREE.SpriteMaterial({
+        map: glowTexture,
+        transparent: true,
+        opacity: 0.42,
+        depthWrite: false,
+        toneMapped: false,
+        blending: THREE.AdditiveBlending
+      });
+      const trailSegments = 20;
+      const trailLength = 0.065;
+      const trailMaterial = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.46,
+        depthWrite: false,
+        toneMapped: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+      const createSignalTrail = () => {
+        const geometry = new THREE.BufferGeometry();
+        const vertexCount = (trailSegments + 1) * 2;
+        const positions = new THREE.BufferAttribute(new Float32Array(vertexCount * 3), 3);
+        const colors = new THREE.BufferAttribute(new Float32Array(vertexCount * 3), 3);
+        positions.setUsage(THREE.DynamicDrawUsage);
+        const indices = [];
+        const trailColor = new THREE.Color(0x9be5ff);
+        for (let segment = 0; segment <= trailSegments; segment++) {
+          const ratio = segment / trailSegments;
+          const brightness = 0.025 + Math.pow(1 - ratio, 1.5) * 0.85;
+          for (let side = 0; side < 2; side++) {
+            const vertex = segment * 2 + side;
+            colors.setXYZ(
+              vertex,
+              trailColor.r * brightness,
+              trailColor.g * brightness,
+              trailColor.b * brightness
+            );
+          }
+          if (segment < trailSegments) {
+            const first = segment * 2;
+            indices.push(first, first + 1, first + 2, first + 1, first + 3, first + 2);
+          }
+        }
+        geometry.setAttribute('position', positions);
+        geometry.setAttribute('color', colors);
+        geometry.setIndex(indices);
+        return { geometry, positions };
+      };
       const flowSignalCount = isSmallScreen ? 8 : 12;
       for (let index = 0; index < flowSignalCount; index++) {
         const curve = shellCurves[(index * 5) % shellCurves.length];
         const mesh = new THREE.Mesh(flowSignalGeometry, flowSignalMaterial);
+        const glow = new THREE.Sprite(flowGlowMaterial);
+        glow.scale.set(isSmallScreen ? 0.16 : 0.2, isSmallScreen ? 0.16 : 0.2, 1);
+        const trail = createSignalTrail();
+        const trailMesh = new THREE.Mesh(trail.geometry, trailMaterial);
+        trailMesh.frustumCulled = false;
+        trailMesh.renderOrder = 4;
         const phase = (index / flowSignalCount + 0.15) % 1;
         mesh.position.copy(curve.getPoint(phase));
-        backfield.add(mesh);
+        glow.position.copy(curve.getPoint(phase));
+        backfield.add(trailMesh, glow, mesh);
         flowSignals.push({
           curve,
           mesh,
+          glow,
+          trail: { ...trail, mesh: trailMesh },
           phase,
-          speed: 0.1 + (index % 5) * 0.02
+          speed: 0.24 + (index % 5) * 0.035
         });
       }
 
@@ -1310,7 +1531,7 @@
       const dodecahedronEdges = new THREE.EdgesGeometry(dodecahedronGeometry);
       const cageCoreGeometry = new THREE.SphereGeometry(0.035, 10, 8);
       const pageNodeObjects = [];
-      const pageNodeRadius = 1.85;
+      const pageNodeRadius = isSmallScreen ? 1.9 : 2;
 
       nodeData.forEach((data) => {
         const direction = surfacePoint(data.latitude, data.longitude, 1).normalize();
@@ -1346,6 +1567,8 @@
       const applyDestinationChange = (id) => {
         if (id) {
           isDestinationZoomingOut = false;
+          hasManualRotation = false;
+          isReturningToNormal = false;
           if (selectedDestinationId === null) {
             savedCameraTargetZ = cameraTargetZ;
             savedWorldTargetX = worldTargetX;
@@ -1354,7 +1577,7 @@
           selectedDestinationId = id;
           const selectedNode = pageNodeObjects.find((node) => node.id === id);
           if (!selectedNode) throw new Error(`Unknown destination: ${id}`);
-          cameraTargetZ = isSmallScreen ? 7.2 : 4.2;
+          cameraTargetZ = isSmallScreen ? 6.2 : 3.5;
           const desiredRotationY = THREE.MathUtils.degToRad(80) -
             THREE.MathUtils.degToRad(selectedNode.longitude);
           worldTargetRotationY = world.rotation.y +
@@ -1444,7 +1667,17 @@
 
           const pixelX = (projected.x * 0.5 + 0.5) * window.innerWidth;
           const pixelY = (-projected.y * 0.5 + 0.5) * window.innerHeight;
-          const x = THREE.MathUtils.clamp(pixelX, 8, window.innerWidth - 8);
+          const nodeWidth = node.wrapper.offsetWidth;
+          const label = node.wrapper.querySelector('.node-label');
+          const rightExtent = Math.max(
+            nodeWidth * 0.5,
+            label ? label.offsetLeft + label.offsetWidth - nodeWidth * 0.5 : 0
+          );
+          const x = THREE.MathUtils.clamp(
+            pixelX,
+            nodeWidth * 0.5 + 8,
+            window.innerWidth - rightExtent - 8
+          );
           const y = THREE.MathUtils.clamp(pixelY, minimumY, maximumY);
           const fade = THREE.MathUtils.clamp((worldPosition.z + 0.5) / 0.8, 0.35, 1);
           candidates.push({ node, x, y, fade });
@@ -1462,16 +1695,55 @@
       let lastPointerY = 0;
       let velocityX = 0;
       let velocityY = 0;
+      const activePointers = new Map();
+      let previousPinchDistance = null;
+      let lastManualRotationAt = performance.now();
+      let hasManualRotation = false;
+      let isReturningToNormal = false;
+
+      const recordManualRotation = () => {
+        if (selectedDestinationId !== null) return;
+        hasManualRotation = true;
+        isReturningToNormal = false;
+        lastManualRotationAt = performance.now();
+      };
+
+      const getPinchDistance = () => {
+        const pointers = Array.from(activePointers.values());
+        if (pointers.length < 2) return null;
+        return Math.hypot(pointers[0].x - pointers[1].x, pointers[0].y - pointers[1].y);
+      };
 
       canvas.addEventListener('pointerdown', (event) => {
-        dragPointerId = event.pointerId;
-        lastPointerX = event.clientX;
-        lastPointerY = event.clientY;
+        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
         canvas.setPointerCapture(event.pointerId);
-        document.body.classList.add('is-dragging');
+        if (activePointers.size === 1) {
+          dragPointerId = event.pointerId;
+          lastPointerX = event.clientX;
+          lastPointerY = event.clientY;
+          document.body.classList.add('is-dragging');
+        } else {
+          dragPointerId = null;
+          previousPinchDistance = getPinchDistance();
+          document.body.classList.remove('is-dragging');
+        }
       });
 
       canvas.addEventListener('pointermove', (event) => {
+        if (!activePointers.has(event.pointerId)) return;
+        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (activePointers.size >= 2) {
+          const pinchDistance = getPinchDistance();
+          if (pinchDistance !== null && previousPinchDistance !== null) {
+            cameraTargetZ = THREE.MathUtils.clamp(
+              cameraTargetZ - (pinchDistance - previousPinchDistance) * 0.012,
+              getMinimumZoom(),
+              getMaximumZoom()
+            );
+          }
+          previousPinchDistance = pinchDistance;
+          return;
+        }
         if (dragPointerId !== event.pointerId) return;
         const deltaX = event.clientX - lastPointerX;
         const deltaY = event.clientY - lastPointerY;
@@ -1481,53 +1753,73 @@
         world.rotation.x = THREE.MathUtils.clamp(world.rotation.x + deltaY * 0.004, -1.15, 1.15);
         velocityX = deltaX * 0.0007;
         velocityY = deltaY * 0.0005;
+        recordManualRotation();
       });
 
       function finishDrag(event) {
-        if (dragPointerId !== event.pointerId) return;
-        dragPointerId = null;
-        document.body.classList.remove('is-dragging');
+        if (!activePointers.has(event.pointerId)) return;
+        activePointers.delete(event.pointerId);
+        if (activePointers.size === 1) {
+          const [remainingPointerId, remainingPointer] = activePointers.entries().next().value;
+          dragPointerId = remainingPointerId;
+          lastPointerX = remainingPointer.x;
+          lastPointerY = remainingPointer.y;
+          previousPinchDistance = null;
+          document.body.classList.add('is-dragging');
+        } else {
+          dragPointerId = null;
+          previousPinchDistance = getPinchDistance();
+          document.body.classList.remove('is-dragging');
+        }
       }
       canvas.addEventListener('pointerup', finishDrag);
       canvas.addEventListener('pointercancel', finishDrag);
       canvas.addEventListener('lostpointercapture', finishDrag);
       canvas.addEventListener('wheel', (event) => {
         event.preventDefault();
-        const minimumZoom = isSmallScreen
-          ? (selectedDestinationId ? 4.6 : 10.6)
-          : (selectedDestinationId ? 3.2 : 6.1);
-        cameraTargetZ = THREE.MathUtils.clamp(cameraTargetZ + event.deltaY * 0.004, minimumZoom, isSmallScreen ? 17 : 10.5);
+        cameraTargetZ = THREE.MathUtils.clamp(
+          cameraTargetZ + event.deltaY * 0.004,
+          getMinimumZoom(),
+          getMaximumZoom()
+        );
       }, { passive: false });
 
-      document.getElementById('rotateLeft').addEventListener('click', () => { world.rotation.y -= 0.28; });
-      document.getElementById('rotateRight').addEventListener('click', () => { world.rotation.y += 0.28; });
+      document.getElementById('rotateLeft').addEventListener('click', () => {
+        world.rotation.y -= 0.28;
+        recordManualRotation();
+      });
+      document.getElementById('rotateRight').addEventListener('click', () => {
+        world.rotation.y += 0.28;
+        recordManualRotation();
+      });
       document.getElementById('zoomIn').addEventListener('click', () => {
-        const minimumZoom = isSmallScreen
-          ? (selectedDestinationId ? 4.6 : 10.6)
-          : (selectedDestinationId ? 3.2 : 6.1);
-        cameraTargetZ = Math.max(minimumZoom, cameraTargetZ - 0.55);
+        cameraTargetZ = Math.max(getMinimumZoom(), cameraTargetZ - 0.55);
       });
       document.getElementById('zoomOut').addEventListener('click', () => {
-        cameraTargetZ = Math.min(isSmallScreen ? 17 : 10.5, cameraTargetZ + 0.55);
+        cameraTargetZ = Math.min(getMaximumZoom(), cameraTargetZ + 0.55);
       });
       document.addEventListener('keydown', (event) => {
+        if (!hasEnteredExperience) return;
         if (event.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
-        if (event.key === 'ArrowLeft') world.rotation.y -= 0.12;
-        if (event.key === 'ArrowRight') world.rotation.y += 0.12;
-        if (event.key === '+' || event.key === '=') {
-          const minimumZoom = isSmallScreen
-            ? (selectedDestinationId ? 4.6 : 10.6)
-            : (selectedDestinationId ? 3.2 : 6.1);
-          cameraTargetZ = Math.max(minimumZoom, cameraTargetZ - 0.35);
+        if (event.key === 'ArrowLeft') {
+          world.rotation.y -= 0.12;
+          recordManualRotation();
         }
-        if (event.key === '-' || event.key === '_') cameraTargetZ = Math.min(isSmallScreen ? 17 : 10.5, cameraTargetZ + 0.35);
+        if (event.key === 'ArrowRight') {
+          world.rotation.y += 0.12;
+          recordManualRotation();
+        }
+        if (event.key === '+' || event.key === '=') {
+          cameraTargetZ = Math.max(getMinimumZoom(), cameraTargetZ - 0.35);
+        }
+        if (event.key === '-' || event.key === '_') cameraTargetZ = Math.min(getMaximumZoom(), cameraTargetZ + 0.35);
       });
 
       const clock = new THREE.Clock();
       let animationFrameId = 0;
       function animate() {
         animationFrameId = 0;
-        if (document.hidden) return;
+        if (document.hidden || !hasEnteredExperience) return;
         const elapsed = clock.getElapsedTime();
         const transitionRate = reduceMotion.matches
           ? 1
@@ -1535,17 +1827,44 @@
         camera.position.z += (cameraTargetZ - camera.position.z) * transitionRate;
         world.position.x += (worldTargetX - world.position.x) * transitionRate;
         world.position.y += (worldTargetY - world.position.y) * transitionRate;
-        if (dragPointerId === null && !reduceMotion.matches && selectedDestinationId === null && !isDestinationZoomingOut) {
-          world.rotation.y += 0.00045 + velocityX;
-          worldTargetRotationY = world.rotation.y;
-          world.rotation.x = THREE.MathUtils.clamp(world.rotation.x + velocityY, -1.15, 1.15);
-          velocityX *= 0.94;
-          velocityY *= 0.94;
+        if (dragPointerId === null && selectedDestinationId === null && !isDestinationZoomingOut) {
+          if (hasManualRotation && !isReturningToNormal && performance.now() - lastManualRotationAt >= 3500) {
+            isReturningToNormal = true;
+          }
+          if (isReturningToNormal) {
+            const returnRate = reduceMotion.matches ? 1 : 0.035;
+            const rotationDifferenceY = Math.atan2(
+              Math.sin(normalRotation.y - world.rotation.y),
+              Math.cos(normalRotation.y - world.rotation.y)
+            );
+            const rotationDifferenceX = normalRotation.x - world.rotation.x;
+            world.rotation.y += rotationDifferenceY * returnRate;
+            world.rotation.x += rotationDifferenceX * returnRate;
+            world.rotation.z += (normalRotation.z - world.rotation.z) * returnRate;
+            worldTargetRotationY = world.rotation.y;
+            velocityX = 0;
+            velocityY = 0;
+            if (Math.abs(rotationDifferenceX) < 0.001 && Math.abs(rotationDifferenceY) < 0.001) {
+              world.rotation.copy(normalRotation);
+              worldTargetRotationY = normalRotation.y;
+              hasManualRotation = false;
+              isReturningToNormal = false;
+            }
+          } else if (!reduceMotion.matches) {
+            world.rotation.y += 0.00045 + velocityX;
+            worldTargetRotationY = world.rotation.y;
+            world.rotation.x = THREE.MathUtils.clamp(world.rotation.x + velocityY, -1.15, 1.15);
+            velocityX *= 0.94;
+            velocityY *= 0.94;
+          }
         }
         if (selectedDestinationId && !reduceMotion.matches) {
           world.rotation.y += (worldTargetRotationY - world.rotation.y) * transitionRate;
-          const selectedNode = pageNodeObjects.find((node) => node.id === selectedDestinationId);
-          if (selectedNode) selectedNode.cageGroup.rotation.y += 0.003;
+        }
+        if (!reduceMotion.matches) {
+          pageNodeObjects.forEach((node) => {
+            node.cageGroup.rotation.y += 0.0015;
+          });
         }
         if (
           isDestinationZoomingOut &&
@@ -1558,7 +1877,31 @@
         projectPageNodes();
         flowSignals.forEach((signal) => {
           const progress = reduceMotion.matches ? 0.5 : (elapsed * signal.speed + signal.phase) % 1;
-          signal.mesh.position.copy(signal.curve.getPoint(progress));
+          const position = signal.curve.getPoint(progress);
+          signal.mesh.position.copy(position);
+          signal.glow.position.copy(position);
+          for (let segment = 0; segment <= trailSegments; segment++) {
+            const ratio = segment / trailSegments;
+            const trailProgress = (progress - 0.0015 - ratio * trailLength + 1) % 1;
+            const trailPosition = signal.curve.getPoint(trailProgress);
+            const tangent = signal.curve.getTangent(trailProgress);
+            const side = tangent.cross(trailPosition.clone().normalize()).normalize();
+            const width = (isSmallScreen ? 0.014 : 0.017) * Math.pow(1 - ratio, 1.25) + 0.0004;
+            const first = segment * 2;
+            signal.trail.positions.setXYZ(
+              first,
+              trailPosition.x + side.x * width,
+              trailPosition.y + side.y * width,
+              trailPosition.z + side.z * width
+            );
+            signal.trail.positions.setXYZ(
+              first + 1,
+              trailPosition.x - side.x * width,
+              trailPosition.y - side.y * width,
+              trailPosition.z - side.z * width
+            );
+          }
+          signal.trail.positions.needsUpdate = true;
         });
         renderZoomStreaks(elapsed);
         renderer.render(scene, camera);
@@ -1577,7 +1920,7 @@
         if (document.hidden && animationFrameId) {
           cancelAnimationFrame(animationFrameId);
           animationFrameId = 0;
-        } else if (!document.hidden && !animationFrameId) {
+        } else if (!document.hidden && !animationFrameId && hasEnteredExperience) {
           animate();
         }
       });
@@ -1588,7 +1931,14 @@
         : isSmallScreen
           ? 'Drag to rotate. Use the on-screen controls to zoom.'
           : 'Drag to rotate. Scroll over the globe to change depth.';
-      animate();
+      if (hasEnteredExperience) {
+        animate();
+      } else {
+        window.addEventListener('danao:enter', () => {
+          hasEnteredExperience = true;
+          animate();
+        }, { once: true });
+      }
     } catch (error) {
       document.body.classList.add('no-webgl');
       status.textContent = 'The interactive 3D globe could not start in this browser. The page links and static globe are still available.';

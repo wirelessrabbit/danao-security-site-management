@@ -100,69 +100,12 @@
       transform: translateY(0);
     }
 
-    /* 3D Perspective Grid & Floating Depth Orbs */
-    .bg-tactical-3d {
-      position: relative;
-      background-color: #06070a;
+    .bg-dark-tactical {
+      background-color: rgba(9, 12, 18, 0.58);
       background-image:
         radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      overflow: hidden;
-    }
-    .bg-tactical-3d-plane {
-      position: absolute;
-      inset: -35% -18%;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 38px 38px;
-      transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0);
-      transform-origin: center top;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-    .bg-3d-orb-wrap {
-      position: absolute;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-    @keyframes float3DOrbA {
-      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
-      50% { transform: translate3d(28px, -22px, 0px) scale(1.06); }
-    }
-    @keyframes float3DOrbB {
-      0%, 100% { transform: translate3d(0px, 0px, 0px) scale(1); }
-      50% { transform: translate3d(-24px, 20px, 0px) scale(1.05); }
-    }
-    .orb-3d-gold {
-      width: 420px;
-      height: 420px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(239, 196, 100, 0.14) 0%, rgba(239, 196, 100, 0) 70%);
-      filter: blur(24px);
-      animation: float3DOrbA 11s ease-in-out infinite;
-    }
-    .orb-3d-navy {
-      width: 480px;
-      height: 480px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 35, 61, 0.08) 0%, rgba(16, 35, 61, 0) 70%);
-      filter: blur(28px);
-      animation: float3DOrbB 14s ease-in-out infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .bg-tactical-3d-plane,
-      .bg-3d-orb-wrap,
-      .orb-3d-gold,
-      .orb-3d-navy {
-        animation: none !important;
-      }
+        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%);
+      background-size: 100% 100%, 100% 100%;
     }
 
     /* Pillar Card Hover Lift */
@@ -253,15 +196,7 @@
   <!-- =====================================================================
        3. MAIN TACTICAL CONTENT: 5 ESG PILLARS, ANTI-TRAFFICKING STATEMENT & REPORT
   ====================================================================== -->
-  <main class="bg-tactical-3d text-slate-200">
-    <!-- 3D Animated Background Layer -->
-    <div id="grid3dPlane" class="bg-tactical-3d-plane" aria-hidden="true"></div>
-    <div id="orbWrapGold" class="bg-3d-orb-wrap -top-24 -left-24" aria-hidden="true">
-      <div class="orb-3d-gold"></div>
-    </div>
-    <div id="orbWrapNavy" class="bg-3d-orb-wrap top-1/3 -right-28" aria-hidden="true">
-      <div class="orb-3d-navy"></div>
-    </div>
+  <main class="bg-dark-tactical text-slate-200">
 
     <!-- ===================================================================
          SECTION A: CORE SUSTAINABILITY PILLARS
@@ -974,50 +909,6 @@
         else window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Subtle Background Scroll Parallax
-      const grid3dPlane = document.getElementById('grid3dPlane');
-      const orbWrapGold = document.getElementById('orbWrapGold');
-      const orbWrapNavy = document.getElementById('orbWrapNavy');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!prefersReducedMotion && (grid3dPlane || orbWrapGold || orbWrapNavy)) {
-        let ticking = false;
-
-        function applySubtleScrollParallax() {
-          const y = window.scrollY;
-
-          if (grid3dPlane) {
-            const gridShiftY = y * 0.08;
-            const gridTiltX = 18 + Math.sin(y * 0.0025) * 1.6;
-            const gridYawY = Math.sin(y * 0.0018) * 1.2;
-            grid3dPlane.style.transform =
-              `perspective(950px) rotateX(${gridTiltX.toFixed(2)}deg) rotateY(${gridYawY.toFixed(2)}deg) translate3d(0, ${gridShiftY.toFixed(1)}px, 0)`;
-          }
-
-          if (orbWrapGold) {
-            const goldY = y * 0.14;
-            const goldX = Math.sin(y * 0.002) * 14;
-            orbWrapGold.style.transform = `translate3d(${goldX.toFixed(1)}px, ${goldY.toFixed(1)}px, 0)`;
-          }
-
-          if (orbWrapNavy) {
-            const navyY = -y * 0.06;
-            const navyX = Math.cos(y * 0.002) * -14;
-            orbWrapNavy.style.transform = `translate3d(${navyX.toFixed(1)}px, ${navyY.toFixed(1)}px, 0)`;
-          }
-
-          ticking = false;
-        }
-
-        window.addEventListener('scroll', () => {
-          if (!ticking) {
-            window.requestAnimationFrame(applySubtleScrollParallax);
-            ticking = true;
-          }
-        }, { passive: true });
-
-        applySubtleScrollParallax();
-      }
     });
   </script>
 </body>
