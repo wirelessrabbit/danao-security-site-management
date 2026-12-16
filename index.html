@@ -316,6 +316,179 @@
       fill: #fde68a;
       filter: drop-shadow(0 0 7px rgba(239, 196, 100, 0.9));
     }
+
+    .mobile-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 76% 10%, rgba(239, 196, 100, 0.08), transparent 34%),
+        #050505;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.mobile-intro-active {
+      overflow: hidden;
+    }
+    .mobile-intro.is-dismissed {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .mobile-intro-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+    }
+    .mobile-intro-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .mobile-intro-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    .mobile-intro-copy {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-intro-copy.is-leaving {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+    .mobile-intro-copy.is-entering {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+    .mobile-intro-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .mobile-intro-number {
+      color: rgba(239, 196, 100, 0.58);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .mobile-intro-next {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #111;
+      background: #efc464;
+      box-shadow: 0 0 24px rgba(239, 196, 100, 0.2);
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .mobile-intro-next:hover {
+      transform: translateX(3px);
+      background: #fde68a;
+    }
+    .mobile-intro-next:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+    .mobile-intro-title {
+      max-width: 390px;
+      margin: 0;
+      color: #efc464;
+      font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+    .mobile-intro-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      color: rgba(248, 250, 252, 0.45);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .mobile-intro-progress {
+      display: flex;
+      gap: 5px;
+    }
+    .mobile-intro-progress span {
+      width: 17px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .mobile-intro-progress span.active {
+      width: 27px;
+      background: #efc464;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-intro {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #siteVoxelMount,
+      #cubeGlowAura,
+      #cubePointerSvg,
+      #introTitleStage {
+        display: none !important;
+      }
+      #hero-section {
+        height: auto;
+      }
+      #heroStickyFrame {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 0;
+      }
+      #expandedHeroLayer {
+        position: relative;
+        inset: auto;
+        min-height: 100svh;
+        padding-top: 5rem;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-intro,
+      .mobile-intro-copy,
+      .mobile-intro-progress span {
+        transition-duration: 0.01ms;
+      }
+    }
   </style>
 </head>
 <body class="is-loading antialiased selection:bg-gold-500 selection:text-navy-950">
@@ -343,6 +516,33 @@
       INITIALIZING // 00%
     </span>
   </div>
+
+  <section id="mobileIntro" class="mobile-intro" aria-label="Danao Security introduction">
+    <div class="mobile-intro-inner">
+      <div class="mobile-intro-brand">
+        <img src="assets/logodssi1.png" alt="" />
+        <span>DANAO SECURITY SERVICES INC</span>
+      </div>
+
+      <div id="mobileIntroCopy" class="mobile-intro-copy">
+        <div class="mobile-intro-controls">
+          <span id="mobileIntroNumber" class="mobile-intro-number">01</span>
+          <button id="mobileIntroNext" class="mobile-intro-next" type="button" aria-label="Continue to slide 2">
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+        <h1 id="mobileIntroTitle" class="mobile-intro-title" aria-live="polite">
+          Integrating Technology In Security
+        </h1>
+        <div class="mobile-intro-footer">
+          <span id="mobileIntroCount">01 / 04</span>
+          <div class="mobile-intro-progress" aria-hidden="true">
+            <span class="active"></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Full-Viewport 3D Glowing Gold Rubik's Cube Layer -->
   <div id="siteVoxelMount" class="fixed inset-0 z-[1] pointer-events-none"></div>
@@ -988,9 +1188,7 @@
        6. STAGE 1 PRELOADER + STAGE 2/3 GLOWING GOLD RUBIK'S CUBE & POINTERS
   ====================================================================== -->
   <script type="module">
-    import * as THREE from 'three';
-
-    const isMobile = window.matchMedia('(max-width: 767px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
 
     /* -------------------------------------------------------------------
        STAGE 1: LOGO STARTUP PRELOADER SEQUENCE
@@ -1000,7 +1198,7 @@
     const loaderPercent = document.getElementById('loaderPercent');
     const globalHeader = document.getElementById('global-header');
 
-    if (globalHeader) globalHeader.style.opacity = '0';
+    if (globalHeader && !isMobile) globalHeader.style.opacity = '0';
 
     let loadPct = 0;
     const loadInterval = setInterval(() => {
@@ -1060,6 +1258,76 @@
       { badge: '04 / 04 • HUMAN-FIRST PROTECTION', title: 'WE CARE FOR YOU AND YOUR PEOPLE' }
     ];
 
+    const mobileIntro = document.getElementById('mobileIntro');
+    const mobileIntroCopy = document.getElementById('mobileIntroCopy');
+    const mobileIntroNumber = document.getElementById('mobileIntroNumber');
+    const mobileIntroTitle = document.getElementById('mobileIntroTitle');
+    const mobileIntroCount = document.getElementById('mobileIntroCount');
+    const mobileIntroNext = document.getElementById('mobileIntroNext');
+    const mobileIntroProgress = mobileIntro ? mobileIntro.querySelectorAll('.mobile-intro-progress span') : [];
+
+    if (isMobile && mobileIntro && mobileIntroNext && mobileIntroCopy) {
+      let mobileStageIndex = 0;
+      let isTransitioning = false;
+      document.body.classList.add('mobile-intro-active');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const slideTransitionMs = reducedMotion ? 0 : 240;
+      const introSlides = [
+        'Integrating Technology In Security',
+        'We Offer Services Catered to Your Needs',
+        'We Adapt to Every Situation',
+        'We Care for You and Your People'
+      ];
+
+      const updateMobileIntro = () => {
+        const slideNumber = String(mobileStageIndex + 1).padStart(2, '0');
+        mobileIntroNumber.textContent = slideNumber;
+        mobileIntroTitle.textContent = introSlides[mobileStageIndex];
+        mobileIntroCount.textContent = `${slideNumber} / 04`;
+        mobileIntroProgress.forEach((progress, index) => {
+          progress.classList.toggle('active', index === mobileStageIndex);
+        });
+        mobileIntroNext.setAttribute(
+          'aria-label',
+          mobileStageIndex === introSlides.length - 1 ? 'Enter the website' : `Continue to slide ${mobileStageIndex + 2}`
+        );
+      };
+
+      mobileIntroNext.addEventListener('click', () => {
+        if (isTransitioning) return;
+
+        if (mobileStageIndex === introSlides.length - 1) {
+          mobileIntroNext.disabled = true;
+          mobileIntro.classList.add('is-dismissed');
+          document.body.classList.remove('mobile-intro-active');
+          if (globalHeader) globalHeader.style.opacity = '1';
+          window.setTimeout(() => {
+            mobileIntro.hidden = true;
+            window.dispatchEvent(new Event('mobileIntroDismissed'));
+          }, reducedMotion ? 0 : 560);
+          return;
+        }
+
+        isTransitioning = true;
+        mobileIntroNext.disabled = true;
+        mobileIntroCopy.classList.add('is-leaving');
+
+        window.setTimeout(() => {
+          mobileStageIndex += 1;
+          updateMobileIntro();
+          mobileIntroCopy.classList.remove('is-leaving');
+          mobileIntroCopy.classList.add('is-entering');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              mobileIntroCopy.classList.remove('is-entering');
+              mobileIntroNext.disabled = false;
+              isTransitioning = false;
+            });
+          });
+        }, slideTransitionMs);
+      });
+    }
+
     function syncPointerSvgScale() {
       if (!cubePointerSvg) return;
       const bodyZoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
@@ -1069,7 +1337,8 @@
       cubePointerSvg.style.transform = `scale(${scaleX}, ${scaleY})`;
     }
 
-    if (voxelMount) {
+    if (voxelMount && !isMobile) {
+      const THREE = await import('three');
       const scene = new THREE.Scene();
       const mountBounds = voxelMount.getBoundingClientRect();
       const renderWidth = Math.max(mountBounds.width, 1);
@@ -1655,13 +1924,23 @@
         });
       }
 
-      window.onYouTubeIframeAPIReady = initYouTubePlayers;
-      if (window.YT && window.YT.Player) {
-        initYouTubePlayers();
+      function loadYouTubeApi() {
+        window.onYouTubeIframeAPIReady = initYouTubePlayers;
+        if (window.YT && window.YT.Player) {
+          initYouTubePlayers();
+        } else if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+          const ytTag = document.createElement('script');
+          ytTag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(ytTag);
+        }
+      }
+
+      const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+      const mobileIntroElement = document.getElementById('mobileIntro');
+      if (isMobileViewport && mobileIntroElement && !mobileIntroElement.hidden) {
+        window.addEventListener('mobileIntroDismissed', loadYouTubeApi, { once: true });
       } else {
-        const ytTag = document.createElement('script');
-        ytTag.src = 'https://www.youtube.com/iframe_api';
-        document.head.appendChild(ytTag);
+        loadYouTubeApi();
       }
 
       if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1, true));
