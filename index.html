@@ -96,7 +96,8 @@
     body.intro-active .topbar,
     body.intro-active #nodeLayer,
     body.intro-active .scene-copy,
-    body.intro-active .control-panel {
+    body.intro-active .control-panel,
+    body.intro-active .globe-home-link {
       visibility: hidden;
     }
 
@@ -107,7 +108,7 @@
       display: grid;
       overflow: hidden;
       place-items: center;
-      background: #020203;
+      background: rgba(7, 9, 13, 0.38);
       isolation: isolate;
       transition: opacity 0.55s 0.2s ease-out;
     }
@@ -115,32 +116,8 @@
     .intro-screen::before {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 64%, rgba(114, 80, 31, 0.22), transparent 42%),
-        radial-gradient(ellipse at 50% 50%, rgba(16, 20, 28, 0.18), transparent 68%);
+      background: linear-gradient(180deg, rgba(5, 7, 10, 0.16), rgba(5, 7, 10, 0.42));
       content: '';
-    }
-
-    .intro-network {
-      position: absolute;
-      z-index: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      opacity: 0;
-      filter: drop-shadow(0 0 7px rgba(232, 200, 121, 0.3));
-      transition: opacity 2.1s ease-out;
-    }
-
-    .intro-network line {
-      stroke: rgba(202, 177, 130, 0.2);
-      stroke-width: 1;
-    }
-
-    .intro-network circle {
-      fill: rgba(216, 197, 164, 0.62);
     }
 
     .intro-content {
@@ -158,10 +135,6 @@
       transition: opacity 1.65s ease-out, transform 1.65s ease-out, filter 0.55s ease;
     }
 
-    .intro-screen.is-visible .intro-network {
-      opacity: 0.42;
-    }
-
     .intro-screen.is-visible .intro-content {
       opacity: 1;
       transform: none;
@@ -172,9 +145,10 @@
       align-items: center;
       gap: 0.7rem;
       color: var(--gold-bright);
+      font-family: 'Bebas Neue', Impact, sans-serif;
       font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-weight: 400;
+      letter-spacing: 0.1em;
       text-decoration: none;
     }
 
@@ -284,8 +258,9 @@
       align-items: center;
       gap: 0.65rem;
       color: var(--gold-bright);
+      font-family: 'Bebas Neue', Impact, sans-serif;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 400;
       letter-spacing: 0.1em;
       text-decoration: none;
       white-space: nowrap;
@@ -331,6 +306,21 @@
       z-index: 15;
       inset: 0;
       pointer-events: none;
+    }
+
+    .node-connectors {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .node-connector {
+      display: none;
+      stroke: rgba(232, 200, 121, 0.58);
+      stroke-width: 1.2;
+      vector-effect: non-scaling-stroke;
     }
 
     .page-node {
@@ -655,6 +645,35 @@
       outline: none;
     }
 
+    .globe-home-link {
+      position: fixed;
+      z-index: 25;
+      right: 1rem;
+      bottom: 4.1rem;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid rgba(232, 200, 121, 0.55);
+      border-radius: 999px;
+      background: rgba(6, 8, 11, 0.82);
+      color: #f0dfb0;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(12px);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .globe-home-link:hover,
+    .globe-home-link:focus-visible {
+      border-color: var(--gold-bright);
+      background: var(--gold);
+      color: #111;
+      outline: none;
+    }
+
+    body.has-selection .globe-home-link {
+      display: none;
+    }
+
     #experienceStatus {
       position: fixed;
       z-index: 40;
@@ -695,7 +714,7 @@
       .topbar-right { gap: 0.35rem; }
       .topbar-cue { font-size: 0.48rem; letter-spacing: 0.08em; }
       .intro-content { gap: 1.25rem; }
-      .intro-brand { gap: 0.5rem; font-size: 0.62rem; }
+      .intro-brand { gap: 0.5rem; font-size: 0.72rem; }
       .intro-brand img { width: 2.15rem; height: 2.4rem; }
       .intro-title { font-size: clamp(4rem, 17vw, 6.2rem); }
       .intro-enter { width: 4rem; height: 4rem; }
@@ -725,6 +744,7 @@
       .scene-subinstruction { font-size: 0.53rem; }
       .control-panel { right: 0.65rem; bottom: 8.25rem; }
       .control-panel button { width: 1.8rem; height: 1.8rem; }
+      .globe-home-link { right: 0.65rem; bottom: 11.15rem; }
       body.no-webgl #experienceStatus { right: 0.75rem; }
     }
 
@@ -753,21 +773,6 @@
   <div class="scene-vignette" aria-hidden="true"></div>
 
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
-    <svg class="intro-network" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="0" y1="205" x2="165" y2="155" /><line x1="165" y1="155" x2="330" y2="235" />
-      <line x1="330" y1="235" x2="480" y2="120" /><line x1="480" y1="120" x2="650" y2="220" />
-      <line x1="650" y1="220" x2="815" y2="145" /><line x1="815" y1="145" x2="1000" y2="230" />
-      <line x1="0" y1="310" x2="165" y2="155" /><line x1="165" y1="155" x2="285" y2="365" />
-      <line x1="285" y1="365" x2="480" y2="120" /><line x1="480" y1="120" x2="650" y2="370" />
-      <line x1="650" y1="370" x2="815" y2="145" /><line x1="815" y1="145" x2="1000" y2="330" />
-      <line x1="0" y1="205" x2="285" y2="365" /><line x1="285" y1="365" x2="650" y2="220" />
-      <line x1="650" y1="220" x2="1000" y2="330" /><line x1="330" y1="235" x2="815" y2="145" />
-      <circle cx="0" cy="205" r="5" /><circle cx="165" cy="155" r="7" />
-      <circle cx="285" cy="365" r="6" /><circle cx="330" cy="235" r="8" />
-      <circle cx="480" cy="120" r="5" /><circle cx="650" cy="220" r="7" />
-      <circle cx="650" cy="370" r="5" /><circle cx="815" cy="145" r="8" />
-      <circle cx="1000" cy="230" r="5" /><circle cx="1000" cy="330" r="6" />
-    </svg>
     <div class="intro-burst" aria-hidden="true"></div>
     <div class="intro-content">
       <div class="intro-brand">
@@ -838,6 +843,15 @@
   </svg>
 
   <div id="nodeLayer" class="node-layer" aria-label="Website destinations">
+    <svg class="node-connectors" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <line class="node-connector" data-node-connector="services" />
+      <line class="node-connector" data-node-connector="clients" />
+      <line class="node-connector" data-node-connector="locations" />
+      <line class="node-connector" data-node-connector="contact" />
+      <line class="node-connector" data-node-connector="sustainability" />
+      <line class="node-connector" data-node-connector="careers" />
+      <line class="node-connector" data-node-connector="about-us" />
+    </svg>
     <div class="page-node" data-node-id="services" style="left:20%;top:34%;">
       <button class="node-trigger" type="button" aria-expanded="false" aria-controls="preview-services">
         <span class="node-marker" aria-hidden="true"></span><span class="node-label">Services</span>
@@ -948,6 +962,7 @@
     <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
     <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
   </div>
+  <a class="globe-home-link" href="homepage.html">Skip to Homepage</a>
   <p id="experienceStatus" role="status" aria-live="polite">Loading the interactive security network…</p>
 
   <script>
@@ -1531,6 +1546,9 @@
       const dodecahedronEdges = new THREE.EdgesGeometry(dodecahedronGeometry);
       const cageCoreGeometry = new THREE.SphereGeometry(0.035, 10, 8);
       const pageNodeObjects = [];
+      const nodeConnectors = new Map(
+        Array.from(document.querySelectorAll('[data-node-connector]'), (line) => [line.dataset.nodeConnector, line])
+      );
       const pageNodeRadius = isSmallScreen ? 1.9 : 2;
 
       nodeData.forEach((data) => {
@@ -1654,6 +1672,8 @@
           const visible = selectedDestinationId
             ? isSelected && isInCamera
             : isInCamera && !isBehindGlobe;
+          const connector = nodeConnectors.get(node.id);
+          if (connector && !visible) connector.style.display = 'none';
           node.cageGroup.visible = selectedDestinationId === null || isSelected;
           node.cageGroup.scale.setScalar(isSelected ? 1.35 : 1);
           node.cageMaterial.opacity = isSelected ? 0.92 : (isBehindGlobe ? 0.18 : 0.36);
@@ -1667,6 +1687,8 @@
 
           const pixelX = (projected.x * 0.5 + 0.5) * window.innerWidth;
           const pixelY = (-projected.y * 0.5 + 0.5) * window.innerHeight;
+          const rawPixelX = pixelX;
+          const rawPixelY = pixelY;
           const nodeWidth = node.wrapper.offsetWidth;
           const label = node.wrapper.querySelector('.node-label');
           const rightExtent = Math.max(
@@ -1679,6 +1701,14 @@
             window.innerWidth - rightExtent - 8
           );
           const y = THREE.MathUtils.clamp(pixelY, minimumY, maximumY);
+          if (connector) {
+            const connectorLength = Math.hypot(x - rawPixelX, y - rawPixelY);
+            connector.style.display = connectorLength > 8 ? 'inline' : 'none';
+            connector.setAttribute('x1', (rawPixelX / window.innerWidth * 100).toFixed(2));
+            connector.setAttribute('y1', (rawPixelY / window.innerHeight * 100).toFixed(2));
+            connector.setAttribute('x2', (x / window.innerWidth * 100).toFixed(2));
+            connector.setAttribute('y2', (y / window.innerHeight * 100).toFixed(2));
+          }
           const fade = THREE.MathUtils.clamp((worldPosition.z + 0.5) / 0.8, 0.35, 1);
           candidates.push({ node, x, y, fade });
         });
@@ -1687,6 +1717,8 @@
           candidate.node.wrapper.style.left = `${candidate.x.toFixed(1)}px`;
           candidate.node.wrapper.style.top = `${candidate.y.toFixed(1)}px`;
           candidate.node.wrapper.style.opacity = candidate.fade.toFixed(2);
+          const connector = nodeConnectors.get(candidate.node.id);
+          if (connector) connector.style.opacity = candidate.fade.toFixed(2);
         });
       }
 
