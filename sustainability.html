@@ -43,7 +43,7 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #0b192c;
+      background-color: #06070a;
       color: #ffffff;
       overflow-x: hidden;
       zoom: 1.2;
@@ -100,18 +100,24 @@
       transform: translateY(0);
     }
 
-    /* 3D Perspective Grid & Floating Depth Orbs for Tactical Light Background */
+    /* 3D Perspective Grid & Floating Depth Orbs */
     .bg-tactical-3d {
       position: relative;
-      background-color: #f8fafc;
+      background-color: #06070a;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       overflow: hidden;
     }
     .bg-tactical-3d-plane {
       position: absolute;
       inset: -35% -18%;
       background-image:
-        linear-gradient(to right, rgba(15, 30, 54, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 30, 54, 0.055) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
       background-size: 38px 38px;
       transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0);
       transform-origin: center top;
@@ -156,7 +162,6 @@
       .orb-3d-gold,
       .orb-3d-navy {
         animation: none !important;
-        transform: perspective(950px) rotateX(18deg) translate3d(0, 0, 0) !important;
       }
     }
 
@@ -246,9 +251,9 @@
   </section>
 
   <!-- =====================================================================
-       3. MAIN LIGHT CONTENT: 5 ESG PILLARS, ANTI-TRAFFICKING STATEMENT & REPORT
+       3. MAIN TACTICAL CONTENT: 5 ESG PILLARS, ANTI-TRAFFICKING STATEMENT & REPORT
   ====================================================================== -->
-  <main class="bg-tactical-3d text-slate-800">
+  <main class="bg-tactical-3d text-slate-200">
     <!-- 3D Animated Background Layer -->
     <div id="grid3dPlane" class="bg-tactical-3d-plane" aria-hidden="true"></div>
     <div id="orbWrapGold" class="bg-3d-orb-wrap -top-24 -left-24" aria-hidden="true">
@@ -263,12 +268,12 @@
     ==================================================================== -->
     <section id="esg-pillars-section" class="relative z-10 page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-12">
       <div class="max-w-2xl reveal-up">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600">OUR STRATEGIC ESG FRAMEWORK</span>
-        <h2 class="font-bebas text-navy-900 text-3xl sm:text-4xl tracking-wide uppercase mt-0.5">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-450">OUR STRATEGIC ESG FRAMEWORK</span>
+        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase mt-0.5">
           FIVE PILLARS OF RESPONSIBLE SECURITY
         </h2>
         <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
-        <p class="mt-3 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
           From strict adherence to Philippine labor and regulatory standards to community empowerment and environmental stewardship, our sustainability framework guides every post and patrol.
         </p>
       </div>
@@ -587,8 +592,8 @@
               <button type="button" data-article-key="sustainability-report" class="px-4 py-2 rounded-lg bg-gold-450 hover:bg-gold-400 text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
                 View 2025–2026 ESG Summary
               </button>
-              <a href="articles.html" class="px-4 py-2 rounded-lg bg-navy-850 border border-white/15 hover:border-gold-450 text-white hover:text-gold-450 font-semibold text-xs uppercase tracking-wider transition-colors">
-                Sustainability Articles &rarr;
+              <a href="#esg-pillars-section" class="px-4 py-2 rounded-lg bg-navy-850 border border-white/15 hover:border-gold-450 text-white hover:text-gold-450 font-semibold text-xs uppercase tracking-wider transition-colors">
+                ESG Topics &amp; Policies &rarr;
               </a>
             </div>
           </div>
@@ -655,7 +660,7 @@
   <footer id="footer-section" class="page-section bg-[#0b192c] border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
             <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
@@ -663,7 +668,7 @@
             </span>
           </div>
         </div>
-        <div class="md:col-span-3 text-center">
+        <div class="md:col-span-4 text-center">
           <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">CONTACTS</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
@@ -676,13 +681,6 @@
                 <span>+63 968 322 6695</span>
               </a>
             </li>
-          </ul>
-        </div>
-        <div class="md:col-span-3 text-center">
-          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">LEGAL</h4>
-          <ul class="space-y-2.5 text-xs text-slate-300">
-            <li><a href="index.html#terms" class="underline underline-offset-4 hover:text-gold-400 transition-colors">Terms and Condition</a></li>
-            <li><a href="index.html#privacy" class="underline underline-offset-4 hover:text-gold-400 transition-colors">Privacy Policy</a></li>
           </ul>
         </div>
       </div>

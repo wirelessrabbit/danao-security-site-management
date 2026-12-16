@@ -928,7 +928,7 @@
   <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/95 border-t border-white/10 text-slate-200">
     <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
             <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
@@ -937,7 +937,7 @@
           </div>
         </div>
 
-        <div class="md:col-span-3 text-center">
+        <div class="md:col-span-4 text-center">
           <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
             CONTACTS
           </h4>
@@ -963,23 +963,6 @@
           </ul>
         </div>
 
-        <div class="md:col-span-3 text-center">
-          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
-            LEGAL
-          </h4>
-          <ul class="space-y-2.5 text-xs text-slate-300">
-            <li>
-              <a href="#terms" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
-                Terms and Condition
-              </a>
-            </li>
-            <li>
-              <a href="#privacy" class="underline underline-offset-4 hover:text-gold-400 transition-colors">
-                Privacy Policy
-              </a>
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </footer>
@@ -1070,9 +1053,11 @@
 
     if (voxelMount) {
       const scene = new THREE.Scene();
+      const renderWidth = Math.max(voxelMount.clientWidth, window.innerWidth, 1);
+      const renderHeight = Math.max(voxelMount.clientHeight, window.innerHeight, 1);
       const camera = new THREE.PerspectiveCamera(
         40,
-        voxelMount.clientWidth / Math.max(voxelMount.clientHeight, 1),
+        renderWidth / renderHeight,
         0.1,
         100
       );
@@ -1083,7 +1068,7 @@
         alpha: true,
         powerPreference: isMobile ? 'low-power' : 'high-performance'
       });
-      renderer.setSize(voxelMount.clientWidth, voxelMount.clientHeight);
+      renderer.setSize(renderWidth, renderHeight);
       renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2));
       voxelMount.appendChild(renderer.domElement);
 
@@ -1235,9 +1220,10 @@
 
       for (let i = 0; i < tinyCount; i++) {
         const tm = new THREE.Mesh(tinyGeo, tinyMat);
-        const angle = (i / tinyCount) * Math.PI * 2 + Math.random() * 0.25;
-        const radius = 0.72 + Math.random() * 0.45;
-        const yOff = (Math.random() - 0.5) * 1.1;
+        const angle = i * 2.399963 + Math.random() * 0.25;
+        const radius = 0.72 + Math.random() * 0.65;
+        const yOff = (Math.random() - 0.5) * 1.6;
+        tm.scale.setScalar(0.55 + Math.random() * 0.8);
 
         tm.position.set(
           Math.cos(angle) * radius,
@@ -1251,6 +1237,8 @@
           baseAngle: angle,
           baseRadius: radius,
           yOff,
+          phase: Math.random() * Math.PI * 2,
+          orbitSpeed: 0.18 + Math.random() * 0.32,
           detachVec: new THREE.Vector3(
             Math.cos(angle) * (1.2 + Math.random() * 1.0),
             yOff * 1.5 + (Math.random() - 0.5) * 0.8,
@@ -1339,8 +1327,11 @@
       }
 
       const clock = new THREE.Clock();
+      let animationFrameId = null;
 
       function animateCube() {
+        animationFrameId = null;
+        if (document.hidden) return;
         const dt = Math.min(clock.getDelta(), 0.033);
         const elapsed = clock.getElapsedTime();
 
@@ -1406,11 +1397,11 @@
 
         for (let i = 0; i < tinyCubes.length; i++) {
           const tc = tinyCubes[i];
-          const ang = tc.baseAngle + elapsed * 0.42 + stagesNorm * 1.8;
+          const ang = tc.baseAngle + elapsed * tc.orbitSpeed + stagesNorm * 1.8;
           const r = tc.baseRadius + stagesNorm * 0.85;
 
           const ox = Math.cos(ang) * r + tc.detachVec.x * stagesNorm * 0.55;
-          const oy = CUBE_CENTER_Y + tc.yOff + Math.sin(elapsed * 1.1 + i) * 0.1 + tc.detachVec.y * stagesNorm * 0.55;
+          const oy = CUBE_CENTER_Y + tc.yOff + Math.sin(elapsed * 1.1 + tc.phase) * 0.1 + tc.detachVec.y * stagesNorm * 0.55;
           const oz = Math.sin(ang) * r + tc.detachVec.z * stagesNorm * 0.55;
 
           tc.mesh.position.set(
@@ -1451,17 +1442,26 @@
         goldPointLight.intensity = 3.8 + Math.sin(elapsed * 2.4) * 0.6;
 
         renderer.render(scene, camera);
-        requestAnimationFrame(animateCube);
+        animationFrameId = requestAnimationFrame(animateCube);
       }
 
       animateCube();
 
       window.addEventListener('resize', () => {
-        const w = voxelMount.clientWidth;
-        const h = Math.max(voxelMount.clientHeight, 1);
+        const w = Math.max(voxelMount.clientWidth, window.innerWidth, 1);
+        const h = Math.max(voxelMount.clientHeight, window.innerHeight, 1);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        } else if (!document.hidden && animationFrameId === null) {
+          animateCube();
+        }
       });
     }
   </script>

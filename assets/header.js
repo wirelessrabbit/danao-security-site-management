@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Toggle dropdown menus on/off per nav item.
   const NAV_DROPDOWNS = {
-    home: false,
+    home: true,
     whatwedo: true,
     sustainability: true,
     contact: false,
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     home: 'index.html#site-proper-start',
     whatwedo: 'whatwedo.html',
     sustainability: 'sustainability.html',
-    contact: 'contact-us.html',
+    contact: 'careers.html#contact-form-section',
   };
 
   function renderDesktopNavItem(key, label, panelId) {
@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
           id="${key}Btn"
           data-nav="${key}"
           data-panel-trigger="${panelId}"
+          aria-controls="${panelId}"
           class="nav-btn font-bebas text-white hover:text-gold-400 text-[16px] tracking-wider uppercase transition-colors cursor-pointer whitespace-nowrap"
           aria-expanded="false"
         >
@@ -73,13 +74,41 @@ document.addEventListener('DOMContentLoaded', () => {
         </nav>
 
         <!-- Mobile Hamburger Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg hover:bg-white/5 focus:outline-none">
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-controls="mobileDrawer" aria-expanded="false" class="lg:hidden p-2 rounded-lg hover:bg-white/5 focus:outline-none">
           <div class="w-5 flex flex-col justify-between gap-[4px]">
             <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
             <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
             <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
           </div>
         </button>
+      </div>
+
+      <!-- 0. HOME SECTION DROPDOWN -->
+      <div id="homeDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <a href="index.html#site-proper-start" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
+              <span class="block font-bebas text-lg tracking-wide">HOME</span>
+              <span class="text-xs text-slate-300">Overview</span>
+            </a>
+            <a href="index.html#clients-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
+              <span class="block font-bebas text-lg tracking-wide">CLIENTS</span>
+              <span class="text-xs text-slate-300">Our trusted partners</span>
+            </a>
+            <a href="index.html#services-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
+              <span class="block font-bebas text-lg tracking-wide">SERVICES</span>
+              <span class="text-xs text-slate-300">Our security solutions</span>
+            </a>
+            <a href="index.html#locations-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
+              <span class="block font-bebas text-lg tracking-wide">LOCATIONS</span>
+              <span class="text-xs text-slate-300">Where we operate</span>
+            </a>
+            <a href="index.html#about-us" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
+              <span class="block font-bebas text-lg tracking-wide">ABOUT US</span>
+              <span class="text-xs text-slate-300">Our company</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- 1. WHAT WE DO FULL-WIDTH MEGA-MENU PANEL -->
@@ -190,8 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>Anti-Trafficking &amp; ESG Report</span>
               <span class="text-gold-450">&rarr;</span>
             </a>
-            <a href="articles.html" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
-              <span>Articles</span>
+            <a href="sustainability.html#esg-pillars-section" class="hover:text-gold-450 transition-colors flex items-center gap-1.5">
+              <span>ESG topics</span>
               <span class="text-gold-450">&rarr;</span>
             </a>
           </div>
@@ -201,9 +230,17 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- Mobile Accordion Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
         <div class="border-b border-white/10 pb-2">
-          <a href="${DIRECT_LINKS.home}" class="mobile-nav-link block font-bebas text-white hover:text-gold-400 text-lg tracking-wider uppercase py-1">
-            HOME
-          </a>
+          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
+            <span>HOME</span>
+            <span class="text-xs font-sans text-slate-400">+</span>
+          </button>
+          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
+            <a href="${DIRECT_LINKS.home}" class="mobile-nav-link block text-gold-400 font-semibold uppercase">Home overview</a>
+            <a href="index.html#clients-section" class="mobile-nav-link block text-slate-300 hover:text-white">Clients</a>
+            <a href="index.html#services-section" class="mobile-nav-link block text-slate-300 hover:text-white">Services</a>
+            <a href="index.html#locations-section" class="mobile-nav-link block text-slate-300 hover:text-white">Locations</a>
+            <a href="index.html#about-us" class="mobile-nav-link block text-slate-300 hover:text-white">About us</a>
+          </div>
         </div>
 
         <div class="border-b border-white/10 pb-2">
@@ -228,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </button>
           <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
             <a href="sustainability.html" class="mobile-nav-link block text-gold-400 font-semibold uppercase">SUSTAINABILITY</a>
-            <a href="articles.html" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">ARTICLES</a>
+            <a href="sustainability.html#esg-pillars-section" class="mobile-nav-link block text-slate-300 hover:text-white uppercase">ESG TOPICS</a>
           </div>
         </div>
 
@@ -298,9 +335,21 @@ document.addEventListener('DOMContentLoaded', () => {
     panel.addEventListener('click', (e) => e.stopPropagation());
   });
 
-  document.addEventListener('click', closeAllPanels);
+  document.addEventListener('click', () => {
+    closeAllPanels();
+    if (mobileDrawer) {
+      mobileDrawer.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllPanels();
+    if (e.key === 'Escape') {
+      closeAllPanels();
+      if (mobileDrawer) {
+        mobileDrawer.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
   });
 
   // Mobile drawer & accordion toggles
@@ -310,6 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenuBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       mobileDrawer.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!mobileDrawer.classList.contains('hidden')));
     });
   }
 
@@ -320,6 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
   placeholder.querySelectorAll('.mobile-nav-link').forEach((link) => {
     link.addEventListener('click', () => {
       if (mobileDrawer) mobileDrawer.classList.add('hidden');
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -329,7 +380,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const symbol = accBtn.querySelector('span:last-child');
       if (!content) return;
       content.classList.toggle('hidden');
-      if (symbol) symbol.textContent = content.classList.contains('hidden') ? '+' : '−';
+      const isExpanded = !content.classList.contains('hidden');
+      accBtn.setAttribute('aria-expanded', String(isExpanded));
+      if (symbol) symbol.textContent = isExpanded ? '−' : '+';
     });
   });
 
