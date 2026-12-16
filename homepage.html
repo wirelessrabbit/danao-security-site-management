@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danao Security Services Inc | Security and Protection Services</title>
+  <link rel="icon" type="image/png" href="assets/logodssi1.png" />
+
+  <!-- Google Fonts: Inter & Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070b12',
+              900: '#0b1019',
+              850: '#101824',
+              800: '#162030',
+            },
+            gold: {
+              300: '#fde68a',
+              400: '#f0c363',
+              450: '#efc464',
+              500: '#e5b857',
+              600: '#d4a33c',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Bebas Neue"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="assets/header.js"></script>
+
+  <style>
+    :root {
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #06070a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        zoom: 1.15;
+      }
+
+      #siteVoxelMount {
+        zoom: 0.869565;
+      }
+
+      #cubePointerSvg {
+        transform-origin: top left;
+      }
+    }
+
+    body.is-loading {
+      overflow: hidden;
+    }
+
+    .font-bebas {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* =====================================================================
+       STAGE 1: LOGO STARTUP PRELOADER
+    ====================================================================== */
+    #dssiPreloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 48%, #14120c 0%, #050609 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.7s ease;
+    }
+    #dssiPreloader.is-done {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.95); opacity: 0.45; }
+      50% { transform: scale(1.1); opacity: 0.9; }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loader-halo {
+      animation: pulseHalo 2.4s ease-in-out infinite;
+    }
+    .loader-ring {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    /* =====================================================================
+       3D PERSPECTIVE & NAVIGATION
+    ====================================================================== */
+    .scene-3d {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    .nav-btn {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background-color: #efc464;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn.active::after,
+    .nav-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    .dropdown-panel {
+      transform-origin: top center;
+      opacity: 0;
+      transform: perspective(1000px) rotateX(-12deg) translateY(-10px) translateZ(-20px);
+      pointer-events: none;
+      backface-visibility: hidden;
+      transition:
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dropdown-panel.open {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0deg) translateY(0px) translateZ(0px);
+      pointer-events: auto;
+    }
+
+    /* Scroll Reveal */
+    .reveal-up,
+    .reveal-3d {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.is-visible,
+    .reveal-3d.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .tilt-3d.is-tilting {
+      transition: transform 0.06s linear, box-shadow 0.15s ease;
+    }
+
+    /* Dark Tactical Grid & Cards */
+    .bg-dark-tactical {
+      background-color: rgba(9, 12, 18, 0.58);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%);
+      background-size: 100% 100%, 100% 100%;
+    }
+
+    .bg-navy-radar-grid {
+      background-color: rgba(11, 16, 25, 0.76);
+      background-image:
+        radial-gradient(circle at 48% 45%, rgba(239, 196, 100, 0.08) 0%, transparent 55%);
+      background-size: 100% 100%;
+    }
+
+    #siteNetworkCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.56;
+    }
+    body.network-intro-open #sectionCycleBtn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .network-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s ease;
+      background:
+        radial-gradient(ellipse at 50% 46%, rgba(28, 23, 15, 0.12), transparent 58%),
+        linear-gradient(180deg, rgba(5, 7, 10, 0.10), rgba(5, 7, 10, 0.44));
+    }
+    .network-intro.is-dismissed {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    .network-intro.is-visible {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .network-intro-toplink {
+      position: absolute;
+      top: max(5rem, calc(4.5rem + env(safe-area-inset-top)));
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 2.5rem;
+      padding: 0.35rem 0.7rem 0.35rem 0.45rem;
+      border: 1px solid rgba(239, 196, 100, 0.5);
+      border-radius: 9999px;
+      color: #fde68a;
+      background: rgba(7, 11, 18, 0.78);
+      box-shadow: 0 0 18px rgba(239, 196, 100, 0.14);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .network-intro-toplink:hover {
+      border-color: #fde68a;
+      background: rgba(22, 27, 35, 0.95);
+    }
+    .network-home-link { left: 1.25rem; }
+    .network-skip-link { right: 1.25rem; border-color: rgba(255, 255, 255, 0.25); color: #e2e8f0; }
+    .network-home-globe {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex: 0 0 auto;
+    }
+    .network-home-globe circle,
+    .network-home-globe ellipse,
+    .network-home-globe path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.15;
+    }
+    .network-scene {
+      position: absolute;
+      inset: 0;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+    .network-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .network-edge {
+      fill: none;
+      stroke: rgba(211, 176, 103, 0.3);
+      stroke-width: 1;
+    }
+    .network-edge.secondary {
+      stroke: rgba(211, 176, 103, 0.16);
+      stroke-width: 0.75;
+    }
+    .network-flow {
+      fill: none;
+      stroke: rgba(255, 229, 164, 0.82);
+      stroke-width: 1.35;
+      stroke-dasharray: 1 13;
+      stroke-linecap: round;
+      animation: networkDataFlow 2.8s linear infinite;
+      filter: drop-shadow(0 0 3px rgba(255, 221, 143, 0.7));
+    }
+    .network-flow.delay-one { animation-delay: -1s; }
+    .network-flow.delay-two { animation-delay: -1.9s; }
+    .network-micro-node {
+      fill: #b69a62;
+      opacity: 0.75;
+    }
+    .network-micro-node.hot {
+      fill: #ffedba;
+      filter: drop-shadow(0 0 4px rgba(255, 224, 152, 0.9));
+    }
+    @keyframes networkDataFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .network-globe-fallback {
+      display: none;
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      width: min(54vw, 260px);
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+    .network-page-node {
+      position: absolute;
+      z-index: 5;
+      transform: translate3d(0, var(--network-rise, 0px), var(--network-depth, 0px)) scale(var(--network-scale, 1));
+      transform-style: preserve-3d;
+    }
+    .network-page-node summary {
+      display: flex;
+      width: max-content;
+      max-width: 170px;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.25rem 0.65rem 0.25rem 0.25rem;
+      border-radius: 9999px;
+      list-style: none;
+      color: #e8e4dc;
+      background: rgba(6, 8, 12, 0.78);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-shadow: 0 1px 5px #000;
+      cursor: pointer;
+      outline: none;
+    }
+    .network-page-node summary::-webkit-details-marker { display: none; }
+    .network-page-node summary:focus-visible {
+      outline: 2px solid #fde68a;
+      outline-offset: 3px;
+    }
+    .network-node-ring {
+      position: relative;
+      display: grid;
+      width: 2.8rem;
+      height: 2.8rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 2px solid rgba(231, 190, 105, 0.9);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, rgba(110, 82, 35, 0.88), rgba(9, 12, 18, 0.96) 68%);
+      box-shadow: 0 0 14px rgba(231, 190, 105, 0.28), inset 0 0 10px rgba(240, 212, 139, 0.24);
+    }
+    .network-node-ring::before,
+    .network-node-ring::after {
+      position: absolute;
+      inset: -0.38rem;
+      border: 1px solid rgba(231, 190, 105, 0.48);
+      border-radius: 50%;
+      content: '';
+    }
+    .network-node-ring::after {
+      inset: -0.68rem;
+      border-color: rgba(231, 190, 105, 0.22);
+    }
+    .network-node-ring > span {
+      width: 0.52rem;
+      height: 0.52rem;
+      border-radius: 50%;
+      background: #fff0bd;
+      box-shadow: 0 0 11px 4px rgba(245, 217, 146, 0.72);
+    }
+    .network-page-node[open] { z-index: 12; }
+    .network-page-node[open] .network-node-ring {
+      box-shadow: 0 0 21px rgba(255, 229, 164, 0.72), inset 0 0 12px rgba(240, 212, 139, 0.38);
+    }
+    .network-popup {
+      position: absolute;
+      top: 3.2rem;
+      left: 1.65rem;
+      z-index: 2;
+      width: min(14rem, 70vw);
+      padding: 0.75rem;
+      border: 1px solid rgba(208, 174, 105, 0.72);
+      border-radius: 0.65rem;
+      background: linear-gradient(145deg, rgba(24, 22, 17, 0.97), rgba(8, 11, 16, 0.97));
+      box-shadow: 0 15px 34px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 174, 97, 0.14);
+      transform: translateZ(32px);
+    }
+    .network-popup::before {
+      position: absolute;
+      top: -0.3rem;
+      left: 0.75rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-top: 1px solid rgba(208, 174, 105, 0.72);
+      border-left: 1px solid rgba(208, 174, 105, 0.72);
+      background: #181610;
+      content: '';
+      transform: rotate(45deg);
+    }
+    .network-node-locations .network-popup,
+    .network-node-about .network-popup,
+    .network-node-contact .network-popup {
+      right: 1.65rem;
+      left: auto;
+    }
+    .network-node-locations .network-popup::before,
+    .network-node-about .network-popup::before,
+    .network-node-contact .network-popup::before {
+      right: 0.75rem;
+      left: auto;
+    }
+    .network-popup small {
+      color: #e8c574;
+      font-size: 0.55rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .network-popup strong {
+      display: block;
+      margin: 0.2rem 0;
+      color: #f7f3e8;
+      font-size: 0.8rem;
+    }
+    .network-popup p {
+      color: #b6c0cc;
+      font-size: 0.65rem;
+      line-height: 1.45;
+    }
+    .network-popup a {
+      display: inline-block;
+      margin-top: 0.45rem;
+      color: #fde68a;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .network-popup a:hover { color: #fff; }
+    .network-node-services { left: 16%; top: 20%; --network-depth: 70px; }
+    .network-node-clients { left: 13%; top: 57%; --network-depth: 105px; --network-scale: 1.04; }
+    .network-node-locations { right: 13%; top: 18%; --network-depth: 118px; --network-scale: 1.06; }
+    .network-node-about { right: 10%; top: 46%; --network-depth: 54px; }
+    .network-node-esg { left: 36%; top: 72%; --network-depth: 30px; --network-scale: 0.96; }
+    .network-node-careers { right: 28%; top: 70%; --network-depth: 80px; }
+    .network-node-contact { right: 3%; top: 63%; --network-depth: 38px; --network-scale: 0.96; }
+    .network-intro-copy {
+      position: absolute;
+      right: 1rem;
+      bottom: 1.15rem;
+      left: 1rem;
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+      text-shadow: 0 2px 10px #000;
+    }
+    .network-intro-copy .eyebrow {
+      color: #e8c574;
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+    .network-intro-copy h2 {
+      margin: 0.15rem 0;
+      color: #f8f6f0;
+      font-size: clamp(1.25rem, 3vw, 1.85rem);
+      line-height: 1.1;
+    }
+    .network-intro-copy p {
+      color: #b7c0cc;
+      font-size: 0.62rem;
+    }
+    .network-intro-copy a {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid rgba(239, 196, 100, 0.52);
+      border-radius: 9999px;
+      color: #fde68a;
+      background: rgba(8, 11, 16, 0.75);
+      font-size: 0.6rem;
+      font-weight: 800;
+      pointer-events: auto;
+      text-decoration: none;
+    }
+    .network-intro-copy a:hover { background: rgba(239, 196, 100, 0.16); }
+
+    body.homepage-content #hero-section {
+      height: auto !important;
+      min-height: 0;
+    }
+    body.homepage-content #heroStickyFrame {
+      position: relative;
+      display: block;
+      height: auto;
+      min-height: 0;
+      overflow: visible;
+      padding: 0;
+    }
+    body.homepage-content #expandedHeroLayer {
+      position: relative;
+      inset: auto;
+      min-height: 100svh;
+      padding-top: 5rem;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+    body.homepage-content #siteNetworkCanvas { opacity: 0.28; }
+
+    /* White Display Board for Client Logos */
+    .client-card {
+      background-color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.72);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .client-card:hover {
+      border-color: #efc464;
+      box-shadow: 0 14px 28px -6px rgba(239, 196, 100, 0.35);
+    }
+
+    /* Accordion Step Strip Style + Hover/Active Photo Reveal */
+    .step-strip {
+      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      min-height: 270px;
+    }
+    @media (min-width: 1024px) {
+      .step-strip {
+        flex: 0.72 1 0%;
+        height: 310px;
+      }
+      .step-strip.is-active {
+        flex: 2.55 1 0%;
+      }
+    }
+
+    .step-strip:hover .step-bg-img,
+    .step-strip.is-active .step-bg-img {
+      opacity: 0.42;
+      transform: scale(1);
+    }
+    .step-strip:hover .step-bg-scrim,
+    .step-strip.is-active .step-bg-scrim {
+      opacity: 1;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s ease;
+    }
+    .map-pin:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+    }
+    .map-pin .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #070b12;
+      border: 2.5px solid #efc464;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+    .map-pin .pin-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      background-color: rgba(239, 196, 100, 0.55);
+      opacity: 0;
+      z-index: 1;
+    }
+    .map-pin.active .pin-dot {
+      background-color: #efc464;
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(239, 196, 100, 0.9);
+    }
+    .map-pin.active .pin-ring {
+      animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.3); opacity: 0; }
+    }
+
+    .location-fade {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .location-fade.switching {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+
+    .mobile-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 76% 10%, rgba(239, 196, 100, 0.08), transparent 34%),
+        #050505;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.mobile-intro-active {
+      overflow: hidden;
+    }
+    .mobile-intro.is-dismissed {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .mobile-intro-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+    }
+    .mobile-intro-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .mobile-intro-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    .mobile-intro-copy {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-intro-copy.is-leaving {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+    .mobile-intro-copy.is-entering {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+    .mobile-intro-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .mobile-intro-number {
+      color: rgba(239, 196, 100, 0.58);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    .mobile-intro-next {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #111;
+      background: #efc464;
+      box-shadow: 0 0 24px rgba(239, 196, 100, 0.2);
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .mobile-intro-next:hover {
+      transform: translateX(3px);
+      background: #fde68a;
+    }
+    .mobile-intro-next:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+    .mobile-intro-title {
+      max-width: 390px;
+      margin: 0;
+      color: #efc464;
+      font-size: clamp(2.35rem, 10.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+    .mobile-intro-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      color: rgba(248, 250, 252, 0.45);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .mobile-intro-progress {
+      display: flex;
+      gap: 5px;
+    }
+    .mobile-intro-progress span {
+      width: 17px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .mobile-intro-progress span.active {
+      width: 27px;
+      background: #efc464;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-intro {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #siteVoxelMount,
+      #cubeGlowAura,
+      #cubePointerSvg,
+      #introTitleStage {
+        display: none !important;
+      }
+      #siteNetworkCanvas { opacity: 0.38; }
+      #hero-section {
+        height: auto;
+      }
+      #heroStickyFrame {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        padding: 0;
+      }
+      #expandedHeroLayer {
+        position: relative;
+        inset: auto;
+        min-height: 100svh;
+        padding-top: 5rem;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .network-intro {
+        position: fixed;
+        inset: 0;
+        height: 100svh;
+        min-height: 100svh;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        background:
+          radial-gradient(ellipse at 50% 43%, rgba(28, 23, 15, 0.1), transparent 60%),
+          linear-gradient(180deg, rgba(5, 7, 10, 0.14), rgba(5, 7, 10, 0.52));
+      }
+      body.network-intro-open #expandedHeroLayer {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      .network-intro.is-dismissed { display: none; }
+      .network-home-link { left: 0.75rem; }
+      .network-skip-link { right: 0.75rem; }
+      .network-globe-fallback { display: block; }
+      .network-page-node summary { gap: 0.35rem; padding-right: 0.4rem; font-size: 0.55rem; }
+      .network-node-ring { width: 2.1rem; height: 2.1rem; }
+      .network-node-ring > span { width: 0.38rem; height: 0.38rem; }
+      .network-popup { width: min(11rem, 66vw); padding: 0.6rem; }
+      .network-node-services { left: 7%; top: 19%; }
+      .network-node-clients { left: 7%; top: 53%; }
+      .network-node-locations { right: 7%; top: 18%; }
+      .network-node-about { right: 7%; top: 45%; }
+      .network-node-esg { left: 5%; top: 70%; }
+      .network-node-careers { right: 5%; top: 70%; }
+      .network-node-contact { right: 7%; top: 60%; }
+      .network-intro-copy { bottom: 1.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mobile-intro,
+      .mobile-intro-copy,
+      .mobile-intro-progress span,
+      .network-flow {
+        transition-duration: 0.01ms;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="homepage-content antialiased selection:bg-gold-500 selection:text-navy-950">
+<canvas id="siteNetworkCanvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       GLOBAL HEADER
+  ====================================================================== -->
+  <div id="global-header" class="relative z-30 transition-opacity duration-500"></div>
+
+  <!-- =====================================================================
+       STATIC HOMEPAGE HERO
+  ====================================================================== -->
+  <section id="hero-section" class="page-section relative z-[2]">
+    <div id="heroStickyFrame" class="relative w-full">
+      <div id="expandedHeroLayer" class="relative z-20 flex flex-col justify-between transition-opacity duration-300 pt-16 sm:pt-20">
+        <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 flex-1 flex items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
+
+            <!-- Left Column: Larger Tagline + Subtext + CTAs -->
+            <div class="lg:col-span-6">
+              <h2 class="text-4xl sm:text-6xl md:text-[62px] font-extrabold leading-[1.05] tracking-tight">
+                <span class="block text-gold-450 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">Protecting the people</span>
+                <span class="block text-white mt-1.5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">and places you depend on.</span>
+              </h2>
+
+              <p class="mt-5 text-sm sm:text-base text-slate-200 leading-relaxed font-normal max-w-lg drop-shadow-[0_1px_10px_rgba(0,0,0,0.95)]">
+                Reliable guarding, mobile patrol, emergency response, and technology-enabled oversight for businesses, estates, and critical operations.
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3.5">
+                <a href="mailto:danao.main@gmail.com?subject=Security%20services%20inquiry" class="px-5 py-2.5 rounded-full bg-gold-450 text-navy-950 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
+                  Talk to Our Team
+                </a>
+                <a href="#services-section" class="px-5 py-2.5 rounded-full bg-navy-950/90 border border-white/25 text-white font-semibold text-xs sm:text-sm uppercase tracking-wider hover:border-gold-450 hover:text-gold-450 transition-colors">
+                  Explore Services
+                </a>
+              </div>
+              <p class="mt-4 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                Supporting hospitality, aviation, energy, and commercial sites.
+              </p>
+            </div>
+
+            <!-- Right Column: Larger "Latest From Us" (Top) & "What we offer" (Bottom) -->
+            <div class="lg:col-span-6 flex flex-col items-start lg:items-end gap-5">
+
+              <!-- Top Right: Latest From Us -->
+              <div class="w-full max-w-[380px]">
+                <div class="flex items-center justify-end mb-1.5">
+                  <span class="text-white font-bold text-sm sm:text-base tracking-wide">Latest From Us</span>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
+                  <div id="heroSlidesContainer" class="relative h-44 sm:h-48 w-full">
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
+                      <div id="yt-player-0" class="w-full h-full"></div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                      <div id="yt-player-1" class="w-full h-full"></div>
+                    </div>
+                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+                      <div id="yt-player-2" class="w-full h-full"></div>
+                    </div>
+                  </div>
+
+                  <div class="bg-navy-950 py-2 px-3 flex items-center justify-center gap-3 border-t border-white/10">
+                    <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
+                    <div class="flex items-center gap-1.5" id="heroDots">
+                      <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                      <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                      <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    </div>
+                    <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Right: What we offer -->
+              <div class="w-full max-w-[380px]">
+                <div class="flex items-center justify-end mb-1.5">
+                  <a href="whatwedo.html" class="inline-block text-gold-450 text-sm sm:text-base font-bold underline underline-offset-4 hover:text-white transition-colors">
+                    What we offer
+                  </a>
+                </div>
+
+                <div class="rounded-xl overflow-hidden bg-navy-950/95 border border-white/15 shadow-xl">
+                  <div id="offerSlidesContainer" class="relative h-32 sm:h-36 overflow-hidden">
+                    <a href="whatwedo.html?service=armed-unarmed#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-100 block">
+                      <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=500&q=80';" alt="Armed & Unarmed Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Armed &amp; Unarmed Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=emergency-response#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80';" alt="Emergency Response" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Emergency Response</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=executive-protection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80';" alt="Executive Protection" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Executive Protection</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=corporate-facility#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/corporatesecu.webp" alt="Corporate Facility Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Corporate Facility Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=industrial-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/powerplant.jpg" alt="Industrial Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Industrial Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=guard-force-management#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/guardenforcement.webp" alt="Guard Force Management" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Guard Force Management</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=travel-security#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/travelsecurity.jpg" alt="Travel Security" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Travel Security</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=search-and-rescue#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/searchandrescue.jpg" alt="Search and Rescue" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Search and Rescue</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=offsite-supervision#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/supervision.jpg" alt="Off-Site Security Supervision & Monitoring" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Off-Site Security Supervision &amp; Monitoring</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=command-center#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/commandcenter.webp" alt="Command Center Operation" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Command Center Operation</span>
+                    </a>
+
+                    <a href="whatwedo.html?service=security-inspection#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
+                      <img src="assets/inspection.webp" alt="Security Inspection / Auditing" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+                      <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Security Inspection / Auditing</span>
+                    </a>
+                  </div>
+
+                  <div class="py-1.5 px-2 flex items-center justify-center flex-wrap gap-1 bg-navy-950 border-t border-white/10" id="offerDots">
+                    <button type="button" data-offer-idx="0" aria-label="Armed & Unarmed Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="1" aria-label="Vehicle Patrol" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="2" aria-label="Emergency Response" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="3" aria-label="Executive Protection" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="4" aria-label="Corporate Facility Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="5" aria-label="Industrial Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="6" aria-label="Guard Force Management" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="7" aria-label="Travel Security" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="8" aria-label="Search and Rescue" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="9" aria-label="Off-Site Security Supervision & Monitoring" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="10" aria-label="Command Center Operation" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                    <button type="button" data-offer-idx="11" aria-label="Security Inspection / Auditing" class="offer-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+<!-- Moved-Up Bigger Number Banner Anchored at Bottom of Hero Frame -->
+        <div id="site-proper-start" class="w-full bg-[#0b0f17]/95 border-t border-white/15 py-5 sm:py-6 px-3 sm:px-6">
+          <div class="max-w-6xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="50">50</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Years of Collective Experience</p>
+            </div>
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="150">150</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Sites Protected</p>
+            </div>
+            <div class="py-1 px-2 sm:px-6">
+              <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
+                <span class="stat-counter" data-target="2500">2500</span>+
+              </p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Clients Served</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. DARK MAIN CONTENT: CLIENTS, OUR SERVICES, LOCATIONS & ABOUT US
+  ====================================================================== -->
+  <main class="relative z-[2] bg-dark-tactical text-slate-100">
+
+    <!-- SECTION A: CLIENTS (White Display Boards) -->
+    <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
+      <div class="reveal-up">
+        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
+          TRUSTED BY CLIENTS ACROSS KEY SECTORS
+        </h2>
+        <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 max-w-2xl">
+          Supporting organizations in aviation, energy, hospitality, real estate, and industry.
+        </p>
+      </div>
+
+      <div class="scene-3d mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-stronghold.png" alt="Stronghold Steel" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Stronghold Steel</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-pakophil.png" alt="Pakophil Enterprises Inc." class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Pakophil Enterprises Inc.</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-nwsc.png" alt="Northstar World Steel Corporation" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Northstar World Steel</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-pagss.png" alt="PAGSS" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">PAGSS</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-mactan-cebu.png" alt="Mactan Cebu International Airport" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Mactan Cebu Airport</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-diamond-bay.png" alt="Diamond Bay Tower" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Diamond Bay Tower</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-sur-beach.png" alt="Sur Beach Resort Boracay" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Sur Beach Resort Boracay</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-lime-hotel.png" alt="Lime Hotel Boracay" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Lime Hotel Boracay</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-sn-aboitiz.png" alt="SN Aboitiz Power Group" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">SN Aboitiz Power Group</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-global-estate.png" alt="Global-Estate Resorts, Inc." class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Global-Estate Resorts</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-point-digital.png" alt="Point Digital Finance BPO / Call Center" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Point Digital Finance</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-el-pueblo.png" alt="El Pueblo Condominium" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">El Pueblo Condominium</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up">
+          <img src="assets/client-mn-electro.png" alt="MN Electro Industrial Supply and Services Inc" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">MN Electro Industrial</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 40ms;">
+          <img src="assets/client-monte-cielo.png" alt="Monte Cielo" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Monte Cielo</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 80ms;">
+          <img src="assets/client-arden.png" alt="Arden Botanical Estate" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Arden Botanical Estate</span>
+        </div>
+        <div class="client-card tilt-3d h-24 sm:h-28 rounded-2xl p-3 flex items-center justify-center reveal-up" style="transition-delay: 120ms;">
+          <img src="assets/client-tierra-bella.png" alt="Tierra Bella Subdivision" class="max-w-full max-h-full object-contain" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden text-center font-bold text-xs text-navy-950 tracking-wide uppercase">Tierra Bella Subdivision</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: OUR SERVICES -->
+    <section id="services-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+      <div class="text-center max-w-2xl mx-auto reveal-up">
+        <div class="w-10 h-1 bg-gold-500 rounded-full mx-auto mb-2"></div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          FROM ASSESSMENT TO DEPLOYMENT
+        </p>
+        <h2 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">
+          OUR SERVICES
+        </h2>
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+          Explore practical protection for businesses, residences, and high-profile individuals. Click or hover a card to see what each service covers.
+        </p>
+      </div>
+
+      <div id="servicesAccordion" class="mt-10 flex flex-col lg:flex-row gap-3.5 items-stretch reveal-up">
+
+        <!-- Strip 01 -->
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=900&q=80';" alt="Armed & Unarmed Security" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-0 transition-opacity duration-500"></div>
+
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none drop-shadow">01</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Armed &amp; Unarmed Security</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
+                Disciplined perimeter guarding, high-value asset protection, CCTV operation, and Security Operations Center monitoring.
+              </p>
+              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-navy-950/90 border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">01</span>
+              <span>Armed &amp; Unarmed</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Strip 02 -->
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-gold-500 text-navy-950 p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between">
+          <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80';" alt="Vehicle Patrol" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/65 to-navy-950/45 opacity-0 transition-opacity duration-500"></div>
+
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none drop-shadow">02</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Vehicle Patrol</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed drop-shadow">
+                Randomized mobile patrol routes, alarm response, lock-up/unlock routines, and visible crime deterrence across expansive sites.
+              </p>
+              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="inline-block mt-3 text-xs font-extrabold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">02</span>
+              <span>Vehicle Patrol</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Strip 03 -->
+        <div data-step-strip class="step-strip is-active group relative rounded-3xl bg-[#182132]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/15">
+          <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=900&q=80';" alt="Emergency Response" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-40 scale-100 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
+
+          <div class="flex items-start justify-between gap-4 relative z-10">
+            <div data-step-body class="opacity-100 transition-opacity duration-300 max-w-md">
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow">Emergency Response</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
+                We deploy rapid incident teams, verify alarms, coordinate fire and medical response, and execute perimeter lockdowns through structured crisis protocols.
+              </p>
+              <a href="whatwedo.html?service=emergency-response#services-provided" class="inline-block mt-3.5 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/75 select-none shrink-0 drop-shadow">03</span>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 bg-navy-950 border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">03</span>
+              <span>Emergency Response</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Strip 04 -->
+        <div data-step-strip class="step-strip group relative rounded-3xl bg-[#222b3d]/95 text-white p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+          <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80';" alt="Executive Protection" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500" />
+          <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-0 transition-opacity duration-500"></div>
+
+          <div class="flex items-start justify-between gap-2 relative z-10">
+            <span class="font-bebas text-6xl sm:text-7xl leading-none text-slate-300 select-none drop-shadow">04</span>
+            <div data-step-body class="hidden opacity-0 transition-opacity duration-300 text-right max-w-xs">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white drop-shadow">Executive Protection</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed drop-shadow">
+                Close personal protection, secure ground transit, advance route reconnaissance, and discreet threat assessment for executives.
+              </p>
+              <a href="whatwedo.html?service=executive-protection#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
+                Explore Service &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center">
+            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow border border-white/10">
+              <span class="w-5 h-5 rounded-full bg-gold-450 text-navy-950 inline-flex items-center justify-center text-[10px] font-extrabold">04</span>
+              <span>Executive Protection</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 text-center reveal-up">
+        <a href="whatwedo.html#services-provided" class="inline-flex items-center gap-1.5 text-gold-450 hover:text-white font-bold text-sm underline underline-offset-4 transition-colors">
+          <span>Other Services</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION C: LOCATIONS -->
+    <section id="locations-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
+      <div class="reveal-up">
+        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
+          LOCATIONS
+        </h2>
+        <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
+        <p class="mt-3 text-xs sm:text-sm text-slate-300 font-medium max-w-xl">
+          Strategic deployment hubs and active client installations across Luzon and the Visayas. Select a highlighted region or pin to view local operations.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-navy-radar-grid rounded-2xl p-5 sm:p-6 shadow-xl border border-white/10 flex flex-col justify-between reveal-up">
+          <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                PHILIPPINES
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gold-450">
+                <span class="w-2 h-2 rounded-full bg-gold-450 animate-pulse"></span>
+                ACTIVE REGIONS
+              </span>
+          </div>
+
+          <div class="my-4 flex items-center justify-center">
+              <div class="relative w-full max-w-[290px] rounded-xl overflow-hidden bg-navy-950/70 border border-white/10 shadow-inner">
+                <svg class="w-full h-auto block" viewBox="0 0 300 340" role="img" aria-labelledby="coverageMapTitle coverageMapDescription">
+                  <title id="coverageMapTitle">Danao Security regional coverage</title>
+                  <desc id="coverageMapDescription">Illustrative map of the Philippines with selectable locations in South Luzon, Bicol, Boracay, and Cebu.</desc>
+                  <defs>
+                    <pattern id="coverageGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1" />
+                    </pattern>
+                    <radialGradient id="coverageGlow">
+                      <stop offset="0" stop-color="#efc464" stop-opacity=".12" />
+                      <stop offset="1" stop-color="#efc464" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="300" height="340" fill="#0b1019" />
+                  <rect width="300" height="340" fill="url(#coverageGrid)" />
+                  <ellipse cx="153" cy="170" rx="120" ry="145" fill="url(#coverageGlow)" />
+                  <g fill="#203044" stroke="#53677d" stroke-width="1.5" stroke-linejoin="round">
+                    <path d="m141 28 15 5 10 14-4 14 8 11-5 15 7 12-10 14-12-5-8-16-11-8-4-15-9-10 4-17 10-10 9 1Z" />
+                    <path d="m132 113 10 1 5 10-5 11-11-3-4-9Z" />
+                    <path d="m108 139 10 4-3 15-8 12-8-7 2-14Z" />
+                    <path d="m82 152 6 3-5 20-8 24-8 22-7 19-6-4 5-23 8-24 7-22Z" />
+                    <path d="m134 178 10-4 8 7-5 10-11-1Z" />
+                    <path d="m158 183 7-5 6 10-3 17-7 4-4-13Z" />
+                    <path d="m179 176 8 1 2 17-5 14-7-8Z" />
+                    <path d="m197 178 11-4 11 11-4 15-12-2-8-10Z" />
+                    <path d="m170 208 12-3 8 7-5 9-12-1Z" />
+                    <path d="m167 234 17-7 18 5 12 13-6 18-14 15-17-4-12-12-7-15Z" />
+                    <path d="m204 296 5 2-2 7-5 2Z" />
+                    <path d="m227 304 6 2-2 7-6-1Z" />
+                  </g>
+                  <g fill="#b9c5d2" font-family="Inter, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2">
+                    <text x="145" y="52">LUZON</text>
+                    <text x="143" y="169">VISAYAS</text>
+                    <text x="177" y="274">MINDANAO</text>
+                  </g>
+                  <g fill="#efc464" fill-opacity=".08" stroke="#efc464" stroke-opacity=".25" stroke-width="1">
+                    <circle cx="126" cy="119" r="13" />
+                    <circle cx="180" cy="139" r="13" />
+                    <circle cx="147" cy="173" r="13" />
+                    <circle cx="189" cy="207" r="13" />
+                  </g>
+                </svg>
+              <button type="button" data-location="south-luzon" aria-label="South Luzon" title="South Luzon" style="top: 35%; left: 42%;" class="map-pin">
+                <span class="pin-ring"></span>
+                <span class="pin-dot block"></span>
+              </button>
+              <button type="button" data-location="bicol" aria-label="Bicol Region" title="Bicol Region" style="top: 41%; left: 60%;" class="map-pin">
+                <span class="pin-ring"></span>
+                <span class="pin-dot block"></span>
+              </button>
+              <button type="button" data-location="boracay" aria-label="Boracay" title="Boracay" style="top: 51%; left: 49%;" class="map-pin active">
+                <span class="pin-ring"></span>
+                <span class="pin-dot block"></span>
+              </button>
+              <button type="button" data-location="cebu" aria-label="Cebu" title="Cebu" style="top: 61%; left: 63%;" class="map-pin">
+                <span class="pin-ring"></span>
+                <span class="pin-dot block"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 pt-2">
+            <button type="button" data-loc-btn="south-luzon" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
+              South Luzon
+            </button>
+            <button type="button" data-loc-btn="boracay" class="loc-pill active px-3 py-2 rounded-full text-xs font-bold border border-gold-450 bg-gold-450 text-navy-950 shadow-md transition-all cursor-pointer text-center">
+              Boracay
+            </button>
+            <button type="button" data-loc-btn="cebu" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
+              Cebu
+            </button>
+            <button type="button" data-loc-btn="bicol" class="loc-pill px-3 py-2 rounded-full text-xs font-semibold border border-white/15 bg-navy-850 text-slate-200 hover:border-gold-450 hover:text-white transition-all cursor-pointer text-center">
+              Bicol Region
+            </button>
+          </div>
+        </div>
+
+        <div id="locationDetailCard" class="scene-3d lg:col-span-7 bg-[#101622]/92 rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-col justify-between reveal-up" style="transition-delay: 100ms;">
+          <div id="locationContent" class="location-fade flex-1 flex flex-col">
+            <div class="relative h-56 sm:h-64 w-full bg-navy-850 overflow-hidden">
+              <img id="locImage" src="assets/loc-boracay.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85';" alt="Boracay Deployment Area" class="w-full h-full object-cover object-center transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#101622] via-[#101622]/25 to-transparent"></div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 id="locTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase">
+                  BORACAY
+                </h3>
+                <div class="w-12 h-0.5 bg-gold-450 mt-1 mb-4"></div>
+                <p id="locDescription" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Providing 24/7 resort perimeter security, hospitality access control, and rapid emergency response for premier beachfront properties and commercial establishments across Boracay Island.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <span class="block text-slate-400 uppercase tracking-wider text-[10px] font-semibold">Key Sectors</span>
+                  <span id="locSectors" class="text-white font-semibold mt-0.5 block">Hospitality, Resorts &amp; Commercial</span>
+                </div>
+                <div>
+                  <span class="block text-slate-400 uppercase tracking-wider text-[10px] font-semibold">Active Services</span>
+                  <span id="locServices" class="text-gold-450 font-semibold mt-0.5 block">Guarding, Patrol, VIP Escort</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: ABOUT US -->
+    <section id="about-us" class="page-section scroll-mt-20 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-20 sm:pb-24">
+      <div class="bg-[#101622]/90 border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl reveal-up">
+        <div class="pb-5 border-b border-white/10">
+          <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
+            ABOUT US
+          </h2>
+          <div class="w-16 h-1 bg-gold-500 rounded-full mt-1"></div>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <p class="text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed font-normal">
+            Registered with the SEC on September 12, 2024 (<strong class="text-white font-semibold">SEC Reg. No. 2024090168354-26</strong>), Danao Security Services Inc. exists to protect people, property, assets, and operations through reliable, responsive, and compliant security solutions. We pair personal, accessible service with modern security methods and digital reporting tools to elevate industry standards across the Philippines—guided by our vision to become one of the country’s leading and most trusted security providers and our core values of <strong class="text-white font-semibold">Client Commitment, Integrity, Professionalism, Reliability, Excellence, and Innovation</strong>.
+          </p>
+
+          <div class="pt-3 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Professionalism</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Reliability</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Excellence</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Innovation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       4. FOOTER
+  ====================================================================== -->
+  <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/95 border-t border-white/10 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="flex flex-col items-center">
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
+            <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
+              DANAO SECURITY SERVICES INC
+            </span>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 text-center">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">
+            CONTACTS
+          </h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li>
+              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>danao.main@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:+639683226695" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+                <span>+63 968 322 6695</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+
+  <!-- =====================================================================
+       7. PAGE UI INTERACTIVITY, ACCORDION SERVICES, CARD TILT & SCROLL REVEALS
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const strips = document.querySelectorAll('[data-step-strip]');
+      function activateStepStrip(targetStrip) {
+        strips.forEach((strip) => {
+          const isMatch = strip === targetStrip;
+          strip.classList.toggle('is-active', isMatch);
+          const body = strip.querySelector('[data-step-body]');
+          if (body) {
+            if (isMatch) {
+              body.classList.remove('hidden');
+              requestAnimationFrame(() => body.classList.remove('opacity-0'));
+            } else {
+              body.classList.add('opacity-0');
+              body.classList.add('hidden');
+            }
+          }
+        });
+      }
+
+      strips.forEach((strip) => {
+        strip.addEventListener('click', () => activateStepStrip(strip));
+        strip.addEventListener('pointerenter', () => {
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            activateStepStrip(strip);
+          }
+        });
+      });
+
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.tilt-3d').forEach((card) => {
+          const maxTilt = 6;
+          card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const rotateY = (x - 0.5) * (maxTilt * 2);
+            const rotateX = (0.5 - y) * (maxTilt * 2);
+            card.style.transform =
+              `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -4px, 12px)`;
+          });
+          card.addEventListener('pointerleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+          });
+        });
+      }
+
+      const offerSlides = document.querySelectorAll('.offer-slide');
+      const offerDots = document.querySelectorAll('.offer-dot');
+      let offerIndex = 0;
+
+      function showOfferSlide(idx) {
+        if (!offerSlides.length) return;
+        offerIndex = (idx + offerSlides.length) % offerSlides.length;
+        offerSlides.forEach((slide, i) => {
+          if (i === offerIndex) {
+            slide.classList.remove('opacity-0', 'pointer-events-none');
+            slide.classList.add('opacity-100');
+          } else {
+            slide.classList.add('opacity-0', 'pointer-events-none');
+            slide.classList.remove('opacity-100');
+          }
+        });
+        offerDots.forEach((dot, i) => {
+          if (i === offerIndex) {
+            dot.classList.remove('bg-white/40');
+            dot.classList.add('bg-gold-450', 'scale-125');
+          } else {
+            dot.classList.add('bg-white/40');
+            dot.classList.remove('bg-gold-450', 'scale-125');
+          }
+        });
+      }
+
+      let offerTimer = setInterval(() => showOfferSlide(offerIndex + 1), 3500);
+      offerDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          showOfferSlide(parseInt(dot.getAttribute('data-offer-idx'), 10));
+          clearInterval(offerTimer);
+          offerTimer = setInterval(() => showOfferSlide(offerIndex + 1), 3500);
+        });
+      });
+
+      const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('.hero-dot');
+      const heroPrevBtn = document.getElementById('heroPrevBtn');
+      const heroNextBtn = document.getElementById('heroNextBtn');
+      const players = [];
+      let ytApiReady = false;
+      let heroIndex = 0;
+
+      function playPlayerAt(index, restart = true) {
+        const player = players[index];
+        if (player && typeof player.playVideo === 'function') {
+          player.mute();
+          if (restart && typeof player.seekTo === 'function') player.seekTo(0, true);
+          player.playVideo();
+        }
+      }
+
+      function pausePlayerAt(index) {
+        const player = players[index];
+        if (player && typeof player.pauseVideo === 'function') player.pauseVideo();
+      }
+
+      function showHeroSlide(idx, autoPlay = true) {
+        if (!heroSlides.length) return;
+        const prevIndex = heroIndex;
+        heroIndex = (idx + heroSlides.length) % heroSlides.length;
+
+        heroSlides.forEach((slide, i) => {
+          if (i === heroIndex) {
+            slide.classList.remove('opacity-0', 'pointer-events-none');
+            slide.classList.add('opacity-100');
+          } else {
+            slide.classList.add('opacity-0', 'pointer-events-none');
+            slide.classList.remove('opacity-100');
+          }
+        });
+
+        heroDots.forEach((dot, i) => {
+          if (i === heroIndex) {
+            dot.classList.remove('bg-white/40');
+            dot.classList.add('bg-gold-450', 'scale-125');
+          } else {
+            dot.classList.add('bg-white/40');
+            dot.classList.remove('bg-gold-450', 'scale-125');
+          }
+        });
+
+        if (ytApiReady) {
+          if (prevIndex !== heroIndex) pausePlayerAt(prevIndex);
+          if (autoPlay) playPlayerAt(heroIndex, true);
+        }
+      }
+
+      function initYouTubePlayers() {
+        if (ytApiReady || !window.YT || !window.YT.Player) return;
+        ytApiReady = true;
+        videoIds.forEach((videoId, i) => {
+          players[i] = new window.YT.Player(`yt-player-${i}`, {
+            width: '100%',
+            height: '100%',
+            videoId,
+            playerVars: { autoplay: i === 0 ? 1 : 0, mute: 1, controls: 1, rel: 0, playsinline: 1 },
+            events: {
+              onReady: (event) => {
+                event.target.mute();
+                if (i === heroIndex) event.target.playVideo();
+              },
+              onStateChange: (event) => {
+                if (event.data === window.YT.PlayerState.ENDED && i === heroIndex) {
+                  showHeroSlide(heroIndex + 1, true);
+                }
+              },
+            },
+          });
+        });
+      }
+
+      function loadYouTubeApi() {
+        window.onYouTubeIframeAPIReady = initYouTubePlayers;
+        if (window.YT && window.YT.Player) {
+          initYouTubePlayers();
+        } else if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+          const ytTag = document.createElement('script');
+          ytTag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(ytTag);
+        }
+      }
+
+      const isMobileViewport = window.matchMedia('(max-width: 767px)').matches;
+      const mobileIntroElement = document.getElementById('mobileIntro');
+      if (isMobileViewport && mobileIntroElement && !mobileIntroElement.hidden) {
+        window.addEventListener('mobileIntroDismissed', loadYouTubeApi, { once: true });
+      } else {
+        loadYouTubeApi();
+      }
+
+      if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => showHeroSlide(heroIndex - 1, true));
+      if (heroNextBtn) heroNextBtn.addEventListener('click', () => showHeroSlide(heroIndex + 1, true));
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true));
+      });
+
+      const locationData = {
+        'south-luzon': {
+          title: 'SOUTH LUZON',
+          description: 'Delivering corporate tower access control, residential estate guarding, roving mobile patrols, and executive protection details across South Luzon, Cavite, and Laguna.',
+          sectors: 'Corporate Towers, Estates & Industrial Parks',
+          services: 'Armed Guarding, Vehicle Patrol, VIP Escort',
+          image: 'assets/loc-south-luzon.jpg',
+          fallback: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=85'
+        },
+        'boracay': {
+          title: 'BORACAY',
+          description: 'Providing 24/7 resort perimeter security, hospitality access control, and rapid emergency response for premier beachfront properties and commercial establishments across Boracay Island.',
+          sectors: 'Hospitality, Resorts & Commercial',
+          services: 'Guarding, Patrol, VIP Escort',
+          image: 'assets/loc-boracay.jpg',
+          fallback: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
+        },
+        'cebu': {
+          title: 'CEBU',
+          description: 'Supporting aviation logistics, BPO centers, and high-rise commercial developments with disciplined security personnel, CCTV surveillance operations, and rapid response units.',
+          sectors: 'Aviation Support, BPO & High-Rise Commercial',
+          services: 'Armed & Unarmed Security, SOC Monitoring',
+          image: 'assets/loc-cebu.jpg',
+          fallback: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=85'
+        },
+        'bicol': {
+          title: 'BICOL REGION',
+          description: 'Safeguarding energy infrastructure, industrial facilities, and commercial centers across Camarines Sur, Albay, Sorsogon, Catanduanes, and Masbate with 24/7 site vigilance.',
+          sectors: 'Energy Infrastructure, Industrial & Retail',
+          services: 'Perimeter Security, Emergency Response, Patrol',
+          image: 'assets/loc-bicol.jpg',
+          fallback: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=85'
+        }
+      };
+
+      const locPills = document.querySelectorAll('.loc-pill');
+      const mapPins = document.querySelectorAll('.map-pin');
+      const locationContent = document.getElementById('locationContent');
+      const locTitle = document.getElementById('locTitle');
+      const locDescription = document.getElementById('locDescription');
+      const locSectors = document.getElementById('locSectors');
+      const locServices = document.getElementById('locServices');
+      const locImage = document.getElementById('locImage');
+
+      function selectLocation(key) {
+        const data = locationData[key];
+        if (!data) return;
+
+        locPills.forEach((pill) => {
+          const isMatch = pill.getAttribute('data-loc-btn') === key;
+          if (isMatch) {
+            pill.classList.add('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
+            pill.classList.remove('bg-navy-850', 'text-slate-200', 'border-white/15', 'font-semibold');
+          } else {
+            pill.classList.remove('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
+            pill.classList.add('bg-navy-850', 'text-slate-200', 'border-white/15', 'font-semibold');
+          }
+        });
+
+        mapPins.forEach((pin) => {
+          pin.classList.toggle('active', pin.getAttribute('data-location') === key);
+        });
+
+        locationContent.classList.add('switching');
+        setTimeout(() => {
+          locTitle.textContent = data.title;
+          locDescription.textContent = data.description;
+          locSectors.textContent = data.sectors;
+          locServices.textContent = data.services;
+          locImage.onerror = function () {
+            this.onerror = null;
+            this.src = data.fallback;
+          };
+          locImage.src = data.image;
+          locImage.alt = data.title + ' Deployment Area';
+          locationContent.classList.remove('switching');
+        }, 160);
+      }
+
+      locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
+      mapPins.forEach((pin) => pin.addEventListener('click', () => selectLocation(pin.getAttribute('data-location'))));
+
+      const revealEls = document.querySelectorAll('.reveal-up, .reveal-3d');
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const counters = document.querySelectorAll('.stat-counter');
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.getAttribute('data-target'), 10);
+            const duration = 1200;
+            const startTime = performance.now();
+
+            function tick(now) {
+              const progress = Math.min((now - startTime) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.floor(eased * target);
+              if (progress < 1) requestAnimationFrame(tick);
+              else el.textContent = target;
+            }
+            requestAnimationFrame(tick);
+            counterObserver.unobserve(el);
+          });
+        },
+        { threshold: 0.35 }
+      );
+      counters.forEach((c) => counterObserver.observe(c));
+
+      /* Smart Circle Button: Advances Stage 0 -> 1 -> 2 -> 3 -> 4 (Break Into Site), then Normal Arrow */
+      const cycleBtn = document.getElementById('sectionCycleBtn');
+      const cycleIcon = document.getElementById('cycleArrowIcon');
+      const heroSec = document.getElementById('hero-section');
+      const sections = Array.from(document.querySelectorAll('.page-section'));
+
+      if (document.body.classList.contains('homepage-content')) {
+        if (cycleBtn) cycleBtn.remove();
+        return;
+      }
+
+      function getIntroBreakScrollY() {
+        return heroSec ? Math.max(heroSec.offsetHeight - window.innerHeight, 1) : 1500;
+      }
+
+      function skipIntroToHome() {
+        window.scrollTo({ top: getIntroBreakScrollY(), behavior: 'smooth' });
+      }
+
+      function jumpToIntroEnd() {
+        const root = document.documentElement;
+        const previousScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, getIntroBreakScrollY());
+        root.style.scrollBehavior = previousScrollBehavior;
+      }
+
+      if (window.location.hash === '#site-proper-start') {
+        requestAnimationFrame(jumpToIntroEnd);
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#site-proper-start') {
+          jumpToIntroEnd();
+        }
+      });
+
+      document.querySelectorAll('a[href$="index.html#site-proper-start"], a[href="#site-proper-start"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const targetUrl = new URL(link.href, window.location.href);
+          if (targetUrl.pathname !== window.location.pathname) return;
+
+          event.preventDefault();
+          if (window.location.hash !== '#site-proper-start') {
+            window.history.replaceState(null, '', '#site-proper-start');
+          }
+          skipIntroToHome();
+        });
+      });
+
+      // Stages 01..04 span 0 -> 0.84 of maxIntroScroll; final break is 1.0
+      function getStagesSpan() {
+        return getIntroBreakScrollY() * 0.84;
+      }
+
+      function isInIntro() {
+        return window.scrollY < getStagesSpan() - 12;
+      }
+
+      function isAtBottom() {
+        return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      }
+
+      function updateCycleButtonState() {
+        if (isInIntro()) {
+          cycleBtn.classList.add('bg-gold-450', 'text-navy-950', 'border-gold-300/60');
+          cycleBtn.classList.remove('bg-white', 'text-navy-950', 'border-slate-200');
+          cycleIcon.style.transform = 'rotate(-90deg)';
+          cycleBtn.title = 'Next Title';
+          cycleBtn.setAttribute('aria-label', 'Next Title');
+        } else if (isAtBottom()) {
+          cycleBtn.classList.remove('bg-gold-450', 'border-gold-300/60');
+          cycleBtn.classList.add('bg-white', 'text-navy-950', 'border-slate-200');
+          cycleIcon.style.transform = 'rotate(180deg)';
+          cycleBtn.title = 'Back to Top';
+          cycleBtn.setAttribute('aria-label', 'Back to top');
+        } else {
+          cycleBtn.classList.remove('bg-gold-450', 'border-gold-300/60');
+          cycleBtn.classList.add('bg-white', 'text-navy-950', 'border-slate-200');
+          cycleIcon.style.transform = 'rotate(0deg)';
+          cycleBtn.title = 'Next Section';
+          cycleBtn.setAttribute('aria-label', 'Scroll to next section');
+        }
+      }
+
+      window.addEventListener('scroll', updateCycleButtonState, { passive: true });
+      updateCycleButtonState();
+
+      cycleBtn.addEventListener('click', () => {
+        if (isInIntro()) {
+          const stagesSpan = getStagesSpan();
+          const stepSize = stagesSpan / 4;
+          const currentStep = Math.min(3, Math.floor((window.scrollY + 8) / stepSize));
+          const nextStep = currentStep + 1;
+
+          // Step 4 breaks into the full site (100% of intro scroll)
+          const targetY = nextStep >= 4 ? getIntroBreakScrollY() : nextStep * stepSize;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          return;
+        }
+
+        if (isAtBottom()) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const headerOffset = typeof window.getGlobalHeaderHeight === 'function' ? window.getGlobalHeaderHeight() + 12 : 76;
+        const currentScroll = window.scrollY + headerOffset + 15;
+        const nextSection = sections.find((sec) => sec.offsetTop > currentScroll);
+        if (nextSection) window.scrollTo({ top: nextSection.offsetTop - headerOffset, behavior: 'smooth' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+  <script>
+    (() => {
+      const canvas = document.getElementById('siteNetworkCanvas');
+      const context = canvas && canvas.getContext('2d', { alpha: true });
+      if (!canvas || !context) return;
+
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let particles = [];
+      let frameId = 0;
+      let pixelRatio = 1;
+
+      function resizeNetwork() {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        const width = Math.max(window.innerWidth, 1);
+        const height = Math.max(window.innerHeight, 1);
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const count = Math.max(24, Math.min(64, Math.round((width * height) / 18000)));
+        particles = Array.from({ length: count }, (_, index) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          radius: index % 8 === 0 ? 1.7 : 1.1,
+          phase: Math.random()
+        }));
+        drawNetwork(performance.now());
+      }
+
+      function drawNetwork(timestamp) {
+        frameId = 0;
+        if (document.hidden) return;
+
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const moving = !motionPreference.matches;
+        const linkDistance = width < 600 ? 100 : 150;
+        context.clearRect(0, 0, width, height);
+
+        if (moving) {
+          particles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            if (particle.x < -5 || particle.x > width + 5) particle.vx *= -1;
+            if (particle.y < -5 || particle.y > height + 5) particle.vy *= -1;
+          });
+        }
+
+        for (let first = 0; first < particles.length; first++) {
+          const pointA = particles[first];
+          for (let second = first + 1; second < particles.length; second++) {
+            const pointB = particles[second];
+            const dx = pointA.x - pointB.x;
+            const dy = pointA.y - pointB.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > linkDistance) continue;
+
+            const opacity = (1 - distance / linkDistance) * 0.23;
+            context.beginPath();
+            context.strokeStyle = `rgba(211, 176, 103, ${opacity.toFixed(3)})`;
+            context.lineWidth = 0.7;
+            context.moveTo(pointA.x, pointA.y);
+            context.lineTo(pointB.x, pointB.y);
+            context.stroke();
+
+            if (moving && (first * 7 + second) % 17 === 0) {
+              const progress = (timestamp / 2400 + pointA.phase) % 1;
+              const signalX = pointA.x + dx * progress;
+              const signalY = pointA.y + dy * progress;
+              context.beginPath();
+              context.fillStyle = 'rgba(255, 232, 178, 0.8)';
+              context.arc(signalX, signalY, 1.35, 0, Math.PI * 2);
+              context.fill();
+            }
+          }
+
+          context.beginPath();
+          context.fillStyle = pointA.radius > 1.2
+            ? 'rgba(255, 224, 152, 0.75)'
+            : 'rgba(220, 191, 131, 0.56)';
+          context.arc(pointA.x, pointA.y, pointA.radius, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        if (moving) frameId = window.requestAnimationFrame(drawNetwork);
+      }
+
+      function updateMotionPreference() {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        drawNetwork(performance.now());
+      }
+
+      window.addEventListener('resize', resizeNetwork, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
+        } else {
+          drawNetwork(performance.now());
+        }
+      });
+      if (motionPreference.addEventListener) {
+        motionPreference.addEventListener('change', updateMotionPreference);
+      } else {
+        motionPreference.addListener(updateMotionPreference);
+      }
+      resizeNetwork();
+    })();
+  </script>
+</body>
+</html>

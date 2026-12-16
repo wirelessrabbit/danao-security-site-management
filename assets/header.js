@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Direct destination when a nav item's dropdown is disabled
   const DIRECT_LINKS = {
-    home: 'index.html#site-proper-start',
+    home: 'homepage.html',
     whatwedo: 'whatwedo.html',
     sustainability: 'sustainability.html',
     contact: 'careers.html#contact-form-section',
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
 
         <!-- Left: Logo + Brand Name -->
-        <a href="index.html#site-proper-start" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+        <a href="homepage.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
           <img
             src="assets/logodssi1.png"
             alt="Danao Security Services Inc Logo"
@@ -204,10 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="border-b border-white/10 pb-2">
           <a href="${DIRECT_LINKS.home}" class="mobile-nav-link block font-bebas text-white hover:text-gold-400 text-lg tracking-wider uppercase py-1">HOME</a>
           <div class="pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="index.html#clients-section" class="mobile-nav-link block text-slate-300 hover:text-white">Clients</a>
-            <a href="index.html#services-section" class="mobile-nav-link block text-slate-300 hover:text-white">Services</a>
-            <a href="index.html#locations-section" class="mobile-nav-link block text-slate-300 hover:text-white">Locations</a>
-            <a href="index.html#about-us" class="mobile-nav-link block text-slate-300 hover:text-white">About us</a>
+            <a href="homepage.html#clients-section" class="mobile-nav-link block text-slate-300 hover:text-white">Clients</a>
+            <a href="homepage.html#services-section" class="mobile-nav-link block text-slate-300 hover:text-white">Services</a>
+            <a href="homepage.html#locations-section" class="mobile-nav-link block text-slate-300 hover:text-white">Locations</a>
+            <a href="homepage.html#about-us" class="mobile-nav-link block text-slate-300 hover:text-white">About us</a>
           </div>
         </div>
 
