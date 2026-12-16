@@ -69,6 +69,14 @@
       body {
         zoom: 1.15;
       }
+
+      #siteVoxelMount {
+        zoom: 0.869565;
+      }
+
+      #cubePointerSvg {
+        transform-origin: top left;
+      }
     }
 
     body.is-loading {
@@ -1006,6 +1014,7 @@
         setTimeout(() => {
           if (preloader) preloader.classList.add('is-done');
           document.body.classList.remove('is-loading');
+          window.dispatchEvent(new Event('resize'));
         }, 220);
       } else {
         if (loaderBar) loaderBar.style.width = loadPct + '%';
@@ -1051,17 +1060,29 @@
       { badge: '04 / 04 • HUMAN-FIRST PROTECTION', title: 'WE CARE FOR YOU AND YOUR PEOPLE' }
     ];
 
+    function syncPointerSvgScale() {
+      if (!cubePointerSvg) return;
+      const bodyZoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      const viewportWidth = voxelMount.getBoundingClientRect().width;
+      const scaleX = viewportWidth / window.innerWidth / bodyZoom;
+      const scaleY = 1 / bodyZoom;
+      cubePointerSvg.style.transform = `scale(${scaleX}, ${scaleY})`;
+    }
+
     if (voxelMount) {
       const scene = new THREE.Scene();
-      const renderWidth = Math.max(voxelMount.clientWidth, window.innerWidth, 1);
-      const renderHeight = Math.max(voxelMount.clientHeight, window.innerHeight, 1);
+      const mountBounds = voxelMount.getBoundingClientRect();
+      const renderWidth = Math.max(mountBounds.width, 1);
+      const renderHeight = Math.max(mountBounds.height, 1);
+      const CUBE_CENTER_Y = 0.28;
       const camera = new THREE.PerspectiveCamera(
         40,
         renderWidth / renderHeight,
         0.1,
         100
       );
-      camera.position.set(0, 0.08, isMobile ? 5.6 : 4.9);
+      camera.position.set(0, CUBE_CENTER_Y + 0.08, isMobile ? 5.6 : 4.9);
+      camera.lookAt(0, CUBE_CENTER_Y, 0);
 
       const renderer = new THREE.WebGLRenderer({
         antialias: !isMobile,
@@ -1083,7 +1104,6 @@
       goldPointLight.position.set(0, 0.35, 2.5);
       scene.add(goldPointLight);
 
-      const CUBE_CENTER_Y = 0.28;
       const rootGroup = new THREE.Group();
       rootGroup.position.set(0, CUBE_CENTER_Y, 0);
       rootGroup.rotation.set(0.56, 0.72, 0);
@@ -1447,12 +1467,15 @@
 
       animateCube();
 
+      syncPointerSvgScale();
       window.addEventListener('resize', () => {
-        const w = Math.max(voxelMount.clientWidth, window.innerWidth, 1);
-        const h = Math.max(voxelMount.clientHeight, window.innerHeight, 1);
+        const bounds = voxelMount.getBoundingClientRect();
+        const w = Math.max(bounds.width, 1);
+        const h = Math.max(bounds.height, 1);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        syncPointerSvgScale();
       });
 
       document.addEventListener('visibilitychange', () => {
@@ -1777,6 +1800,41 @@
       function getIntroBreakScrollY() {
         return heroSec ? Math.max(heroSec.offsetHeight - window.innerHeight, 1) : 1500;
       }
+
+      function skipIntroToHome() {
+        window.scrollTo({ top: getIntroBreakScrollY(), behavior: 'smooth' });
+      }
+
+      function jumpToIntroEnd() {
+        const root = document.documentElement;
+        const previousScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, getIntroBreakScrollY());
+        root.style.scrollBehavior = previousScrollBehavior;
+      }
+
+      if (window.location.hash === '#site-proper-start') {
+        requestAnimationFrame(jumpToIntroEnd);
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#site-proper-start') {
+          jumpToIntroEnd();
+        }
+      });
+
+      document.querySelectorAll('a[href$="index.html#site-proper-start"], a[href="#site-proper-start"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const targetUrl = new URL(link.href, window.location.href);
+          if (targetUrl.pathname !== window.location.pathname) return;
+
+          event.preventDefault();
+          if (window.location.hash !== '#site-proper-start') {
+            window.history.replaceState(null, '', '#site-proper-start');
+          }
+          skipIntroToHome();
+        });
+      });
 
       // Stages 01..04 span 0 -> 0.84 of maxIntroScroll; final break is 1.0
       function getStagesSpan() {

@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Toggle dropdown menus on/off per nav item.
   const NAV_DROPDOWNS = {
-    home: true,
+    home: false,
     whatwedo: true,
     sustainability: true,
     contact: false,
@@ -81,34 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="block h-[2px] w-full bg-gold-500 rounded-full"></span>
           </div>
         </button>
-      </div>
-
-      <!-- 0. HOME SECTION DROPDOWN -->
-      <div id="homeDropdownPanel" class="dropdown-panel hidden lg:block absolute inset-x-0 top-full bg-[#0b192c] border-t border-white/10 border-b-2 border-b-gold-500/40 shadow-[0_24px_48px_rgba(0,0,0,0.75)] z-50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6">
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <a href="index.html#site-proper-start" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
-              <span class="block font-bebas text-lg tracking-wide">HOME</span>
-              <span class="text-xs text-slate-300">Overview</span>
-            </a>
-            <a href="index.html#clients-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
-              <span class="block font-bebas text-lg tracking-wide">CLIENTS</span>
-              <span class="text-xs text-slate-300">Our trusted partners</span>
-            </a>
-            <a href="index.html#services-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
-              <span class="block font-bebas text-lg tracking-wide">SERVICES</span>
-              <span class="text-xs text-slate-300">Our security solutions</span>
-            </a>
-            <a href="index.html#locations-section" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
-              <span class="block font-bebas text-lg tracking-wide">LOCATIONS</span>
-              <span class="text-xs text-slate-300">Where we operate</span>
-            </a>
-            <a href="index.html#about-us" class="rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-white hover:border-gold-450/60 hover:bg-white/10 transition-colors">
-              <span class="block font-bebas text-lg tracking-wide">ABOUT US</span>
-              <span class="text-xs text-slate-300">Our company</span>
-            </a>
-          </div>
-        </div>
       </div>
 
       <!-- 1. WHAT WE DO FULL-WIDTH MEGA-MENU PANEL -->
@@ -230,12 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <!-- Mobile Accordion Drawer -->
       <div id="mobileDrawer" class="hidden lg:hidden bg-[#0b192c] border-t border-white/10 px-6 py-4 space-y-2 max-h-[80vh] overflow-y-auto">
         <div class="border-b border-white/10 pb-2">
-          <button type="button" class="mobile-acc-btn w-full flex items-center justify-between font-bebas text-white text-lg tracking-wider uppercase py-1">
-            <span>HOME</span>
-            <span class="text-xs font-sans text-slate-400">+</span>
-          </button>
-          <div class="hidden pl-3 pt-1 pb-2 space-y-1.5 text-xs">
-            <a href="${DIRECT_LINKS.home}" class="mobile-nav-link block text-gold-400 font-semibold uppercase">Home overview</a>
+          <a href="${DIRECT_LINKS.home}" class="mobile-nav-link block font-bebas text-white hover:text-gold-400 text-lg tracking-wider uppercase py-1">HOME</a>
+          <div class="pl-3 pt-1 pb-2 space-y-1.5 text-xs">
             <a href="index.html#clients-section" class="mobile-nav-link block text-slate-300 hover:text-white">Clients</a>
             <a href="index.html#services-section" class="mobile-nav-link block text-slate-300 hover:text-white">Services</a>
             <a href="index.html#locations-section" class="mobile-nav-link block text-slate-300 hover:text-white">Locations</a>
