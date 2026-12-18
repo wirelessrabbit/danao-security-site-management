@@ -106,6 +106,7 @@
     }
 
     .intro-screen {
+      --intro-brand-offset: min(14rem, 39vh);
       position: fixed;
       z-index: 100;
       inset: 0;
@@ -171,7 +172,7 @@
 
     @keyframes intro-brand-opening {
       0%, 30% { transform: translate(-50%, -50%) scale(1); }
-      100% { transform: translate(-50%, calc(-50% - 11rem)) scale(0.2); }
+      100% { transform: translate(-50%, calc(-50% - var(--intro-brand-offset))) scale(0.2); }
     }
 
     @keyframes intro-reveal {
@@ -180,7 +181,8 @@
     }
 
     .intro-title,
-    .intro-enter { visibility: hidden; }
+    .intro-enter,
+    .intro-scan-info { visibility: hidden; }
 
     .intro-title {
       margin: 0;
@@ -198,40 +200,148 @@
     }
 
     .intro-enter {
+      position: relative;
       display: grid;
-      width: 4.5rem;
-      height: 4.5rem;
+      width: 6.5rem;
+      height: 6.5rem;
       place-items: center;
-      border: 0;
+      overflow: hidden;
+      border: 1px solid rgba(232, 200, 121, 0.8);
       padding: 0;
       border-radius: 50%;
-      background: #f7f7f7;
-      color: #050505;
+      background: radial-gradient(circle, rgba(91, 74, 39, 0.42), rgba(18, 22, 25, 0.95) 72%);
+      color: var(--gold);
       cursor: pointer;
-      font-size: 2rem;
       line-height: 1;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      box-shadow: 0 0 0 8px rgba(232, 200, 121, 0.04), 0 0 35px rgba(232, 200, 121, 0.17);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .intro-enter img {
-      width: auto;
-      height: 2rem;
-      object-fit: contain;
+    .intro-enter svg {
+      position: relative;
+      z-index: 1;
+      width: 62%;
+      height: 62%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.55;
+      stroke-linecap: round;
     }
 
-    .intro-enter:hover,
+    .intro-enter::before {
+      position: absolute;
+      inset: 0.4rem;
+      border: 1px solid rgba(232, 200, 121, 0.7);
+      border-radius: 50%;
+      box-shadow: inset 0 0 18px rgba(232, 200, 121, 0.35);
+      content: '';
+      opacity: 0;
+    }
+
+    .intro-enter::after {
+      position: absolute;
+      z-index: 2;
+      top: 20%;
+      right: 20%;
+      left: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      box-shadow: 0 0 14px 3px var(--gold);
+      content: '';
+      opacity: 0;
+    }
+
+    .intro-screen.is-scanning .intro-enter {
+      box-shadow: 0 0 0 8px rgba(232, 200, 121, 0.09), 0 0 48px rgba(232, 200, 121, 0.5);
+    }
+
+    .intro-screen.is-scanning .intro-enter::before {
+      animation: intro-scan-ring 1s ease-in-out infinite alternate;
+    }
+
+    .intro-screen.is-scanning .intro-enter svg {
+      animation: intro-scan-glow 1s ease-in-out infinite alternate;
+    }
+
+    .intro-screen.is-scanning .intro-enter::after {
+      opacity: 1;
+      animation: intro-scan-line 1.5s ease-in-out 2 alternate;
+    }
+
+    @keyframes intro-scan-ring {
+      from { opacity: 0.3; transform: scale(0.86); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes intro-scan-glow {
+      from { filter: drop-shadow(0 0 3px rgba(232, 200, 121, 0.35)); }
+      to { filter: drop-shadow(0 0 9px rgba(255, 240, 189, 0.95)); }
+    }
+
+    @keyframes intro-scan-line {
+      from { transform: translateY(0); }
+      to { transform: translateY(3.9rem); }
+    }
+
+    .intro-enter:hover:not(:disabled),
     .intro-enter:focus-visible {
-      box-shadow: 0 0 32px rgba(255, 255, 255, 0.42);
-      outline: none;
+      box-shadow: 0 0 0 8px rgba(232, 200, 121, 0.08), 0 0 40px rgba(232, 200, 121, 0.4);
       transform: scale(1.08);
     }
+
+    .intro-enter:disabled { cursor: wait; }
 
     .intro-enter:focus-visible {
       outline: 2px solid var(--gold-bright);
       outline-offset: 5px;
     }
 
-    .intro-screen.is-visible .intro-enter {
+    .intro-scan-info {
+      display: grid;
+      justify-items: center;
+      gap: 0.6rem;
+      margin-top: -0.5rem;
+      color: #b7b9b8;
+      font-size: 0.65rem;
+      letter-spacing: 0.04em;
+    }
+
+    .intro-scan-status {
+      margin: 0;
+      color: var(--gold-bright);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .intro-scan-progress {
+      width: 6.25rem;
+      height: 2px;
+      background: rgba(232, 200, 121, 0.22);
+    }
+
+    .intro-scan-progress::after {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      content: '';
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    .intro-screen.is-scanning .intro-scan-progress::after {
+      transform: scaleX(1);
+      transition: transform 3s linear;
+    }
+    .intro-scan-info p { margin: 0; }
+
+    .intro-screen.is-visible .intro-enter,
+    .intro-screen.is-visible .intro-scan-info {
       animation: intro-button-reveal 0.8s 4.2s ease-out both;
     }
 
@@ -777,7 +887,7 @@
       .topbar-cue { font-size: 0.48rem; letter-spacing: 0.08em; }
       .intro-content { gap: 1.25rem; }
       .intro-title { font-size: clamp(4rem, 17vw, 6.2rem); }
-      .intro-enter { width: 4rem; height: 4rem; }
+      .intro-enter { width: 6rem; height: 6rem; }
       .page-node { width: 190px; }
       .node-trigger { width: 190px; height: 2rem; font-size: 0.57rem; }
       .node-label { left: calc(50% + 52px); }
@@ -824,10 +934,11 @@
       }
       .intro-screen.is-visible .intro-opening-brand {
         animation: none;
-        transform: translate(-50%, calc(-50% - 11rem)) scale(0.2);
+        transform: translate(-50%, calc(-50% - var(--intro-brand-offset))) scale(0.2);
       }
       .intro-screen.is-visible .intro-title,
-      .intro-screen.is-visible .intro-enter { animation: none; visibility: visible; }
+      .intro-screen.is-visible .intro-enter,
+      .intro-screen.is-visible .intro-scan-info { animation: none; visibility: visible; }
     }
   </style>
 </head>
@@ -845,9 +956,22 @@
     </div>
     <div class="intro-content">
       <h1 class="intro-title" id="introTitle">EXPLORE US</h1>
-      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Explore the interactive globe">
-        <img src="assets/next.png" alt="" />
+      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Start scan and explore the interactive globe" aria-describedby="scanNote">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 28C12 17 20 9 32 9s20 8 20 19" />
+          <path d="M16 33v-5c0-9 7-15 16-15s16 6 16 15v7" />
+          <path d="M20 39V28c0-7 5-11 12-11s12 4 12 11v10" />
+          <path d="M24 43V28c0-5 3-7 8-7s8 2 8 7v14" />
+          <path d="M28 49V28c0-3 2-4 4-4s4 1 4 4v17" />
+          <path d="M32 29v15c0 6 2 9 4 11M24 48c0 4-1 6-2 8M40 46c1 4 2 6 4 8M48 40c0 4 1 7 3 10M16 38c0 6-1 10-3 14" />
+          <path d="M8 28c0-14 10-23 24-23s24 9 24 23M8 34c0 4-1 7-2 10M56 34c0 4 1 7 2 10" />
+        </svg>
       </button>
+      <div class="intro-scan-info">
+        <p class="intro-scan-status" id="scanStatus" role="status">Tap fingerprint to enter</p>
+        <div class="intro-scan-progress" aria-hidden="true"></div>
+        <p id="scanNote">Simulated scan &middot; no fingerprint data collected</p>
+      </div>
     </div>
   </section>
 
@@ -855,27 +979,125 @@
     (() => {
       const intro = document.getElementById('introScreen');
       const enterButton = document.getElementById('enterGlobe');
+      const scanStatus = document.getElementById('scanStatus');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const touchHint = window.matchMedia('(pointer: coarse)');
+      let scanTimer = null;
+      let touchPointerId = null;
+      let touchScanComplete = false;
+      let usedTouch = false;
+      let suppressTouchClick = false;
+      let touchClickTimer = null;
+      let vibrating = false;
+
+      function readyMessage() {
+        return touchHint.matches || usedTouch ? 'Hold fingerprint to enter' : 'Tap fingerprint to enter';
+      }
+
+      function stopVibration() {
+        if (vibrating) {
+          navigator.vibrate(0);
+          vibrating = false;
+        }
+      }
+
+      scanStatus.textContent = readyMessage();
 
       requestAnimationFrame(() => intro.classList.add('is-visible'));
-      enterButton.addEventListener('click', () => {
-        enterButton.disabled = true;
+      function enterGlobe() {
+        if (touchPointerId === null) enterButton.disabled = true;
         window.danaoIntroEntered = true;
         document.body.classList.remove('intro-active');
         document.body.classList.add('is-entering-globe');
         intro.classList.add('is-exiting');
         intro.addEventListener('transitionend', (event) => {
-          if (event.target === intro && event.propertyName === 'opacity') {
+          if (event.target === intro && event.propertyName === 'opacity' && touchPointerId === null) {
             intro.style.pointerEvents = 'none';
           }
         }, { once: true });
         window.dispatchEvent(new Event('danao:enter'));
-        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 1500;
+        const delay = reduceMotion.matches ? 60 : 1500;
         window.setTimeout(() => {
-          intro.remove();
+          if (touchPointerId === null) intro.remove();
         }, delay);
+      }
+
+      function startScan(isTouch) {
+        if (scanTimer !== null) return;
+        if (!isTouch && reduceMotion.matches) {
+          enterGlobe();
+          return;
+        }
+        scanStatus.textContent = isTouch ? 'Keep holding to scan...' : 'Scanning...';
+        intro.classList.add('is-scanning');
+        if (isTouch && typeof navigator.vibrate === 'function') {
+          const pattern = [];
+          for (let i = 0; i < 15; i++) pattern.push(35, 165);
+          vibrating = navigator.vibrate(pattern);
+        }
+        scanTimer = window.setTimeout(() => {
+          scanTimer = null;
+          touchScanComplete = isTouch;
+          stopVibration();
+          enterGlobe();
+        }, 3000);
+      }
+
+      function cancelTouchScan(event) {
+        if (event.pointerId !== touchPointerId) return;
+        touchPointerId = null;
+        window.clearTimeout(scanTimer);
+        scanTimer = null;
+        stopVibration();
+        intro.classList.remove('is-scanning');
+        scanStatus.textContent = readyMessage();
+      }
+
+      enterButton.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'touch' || !event.isPrimary || scanTimer !== null) return;
+        event.preventDefault();
+        usedTouch = true;
+        touchPointerId = event.pointerId;
+        window.clearTimeout(touchClickTimer);
+        suppressTouchClick = true;
+        enterButton.setPointerCapture(event.pointerId);
+        startScan(true);
+      });
+      function finishTouch(event) {
+        if (event.pointerId === touchPointerId && touchScanComplete) {
+          touchPointerId = null;
+          touchScanComplete = false;
+          enterButton.disabled = true;
+          intro.style.pointerEvents = 'none';
+          window.setTimeout(() => intro.remove(), reduceMotion.matches ? 60 : 1500);
+        } else {
+          cancelTouchScan(event);
+        }
+        if (event.pointerType === 'touch') {
+          window.clearTimeout(touchClickTimer);
+          touchClickTimer = window.setTimeout(() => { suppressTouchClick = false; }, 750);
+        }
+      }
+      enterButton.addEventListener('pointerup', finishTouch);
+      enterButton.addEventListener('pointercancel', finishTouch);
+      enterButton.addEventListener('lostpointercapture', finishTouch);
+      enterButton.addEventListener('contextmenu', (event) => {
+        if (touchPointerId !== null) event.preventDefault();
+      });
+      document.addEventListener('click', (event) => {
+        if (suppressTouchClick && event.detail !== 0) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+      enterButton.addEventListener('click', (event) => {
+        if (event.detail !== 0 && (event.pointerType === 'touch' || suppressTouchClick)) return;
+        if (scanTimer !== null) return;
+        enterButton.disabled = true;
+        startScan(false);
       });
       if (window.location.hash === '#globe') {
-        window.setTimeout(() => enterButton.click(), 80);
+        window.setTimeout(enterGlobe, 80);
       }
     })();
   </script>
