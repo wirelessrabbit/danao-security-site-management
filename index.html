@@ -199,6 +199,39 @@
       animation: intro-reveal 2s 2.7s both;
     }
 
+    .intro-scanner {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .intro-scanner::before,
+    .intro-scanner::after {
+      position: absolute;
+      z-index: -1;
+      inset: -0.5rem;
+      border: 1px solid rgba(255, 224, 153, 0.9);
+      border-radius: 50%;
+      box-shadow: 0 0 18px 4px rgba(232, 200, 121, 0.7), inset 0 0 18px rgba(232, 200, 121, 0.45);
+      content: '';
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-screen.is-touch-scanning .intro-scanner::before,
+    .intro-screen.is-touch-scanning .intro-scanner::after {
+      opacity: 0.8;
+      animation: intro-outer-ripple 0.6s ease-out infinite;
+    }
+
+    .intro-screen.is-touch-scanning .intro-scanner::after {
+      animation-delay: -0.3s;
+    }
+
+    @keyframes intro-outer-ripple {
+      from { opacity: 0.9; transform: scale(0.9); }
+      to { opacity: 0.05; transform: scale(1.45); }
+    }
+
     .intro-enter {
       position: relative;
       display: grid;
@@ -270,6 +303,10 @@
       animation: intro-scan-line 1.5s ease-in-out 2 alternate;
     }
 
+    .intro-screen.is-touch-scanning .intro-enter::after {
+      animation-duration: 0.5s;
+    }
+
     @keyframes intro-scan-ring {
       from { opacity: 0.3; transform: scale(0.86); }
       to { opacity: 1; transform: scale(1); }
@@ -337,6 +374,9 @@
     .intro-screen.is-scanning .intro-scan-progress::after {
       transform: scaleX(1);
       transition: transform 3s linear;
+    }
+    .intro-screen.is-touch-scanning .intro-scan-progress::after {
+      transition-duration: 1s;
     }
     .intro-scan-info p { margin: 0; }
 
@@ -956,17 +996,19 @@
     </div>
     <div class="intro-content">
       <h1 class="intro-title" id="introTitle">EXPLORE US</h1>
-      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Start scan and explore the interactive globe" aria-describedby="scanNote">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M12 28C12 17 20 9 32 9s20 8 20 19" />
-          <path d="M16 33v-5c0-9 7-15 16-15s16 6 16 15v7" />
-          <path d="M20 39V28c0-7 5-11 12-11s12 4 12 11v10" />
-          <path d="M24 43V28c0-5 3-7 8-7s8 2 8 7v14" />
-          <path d="M28 49V28c0-3 2-4 4-4s4 1 4 4v17" />
-          <path d="M32 29v15c0 6 2 9 4 11M24 48c0 4-1 6-2 8M40 46c1 4 2 6 4 8M48 40c0 4 1 7 3 10M16 38c0 6-1 10-3 14" />
-          <path d="M8 28c0-14 10-23 24-23s24 9 24 23M8 34c0 4-1 7-2 10M56 34c0 4 1 7 2 10" />
-        </svg>
-      </button>
+      <div class="intro-scanner">
+        <button class="intro-enter" id="enterGlobe" type="button" aria-label="Start scan and explore the interactive globe" aria-describedby="scanNote">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M12 28C12 17 20 9 32 9s20 8 20 19" />
+            <path d="M16 33v-5c0-9 7-15 16-15s16 6 16 15v7" />
+            <path d="M20 39V28c0-7 5-11 12-11s12 4 12 11v10" />
+            <path d="M24 43V28c0-5 3-7 8-7s8 2 8 7v14" />
+            <path d="M28 49V28c0-3 2-4 4-4s4 1 4 4v17" />
+            <path d="M32 29v15c0 6 2 9 4 11M24 48c0 4-1 6-2 8M40 46c1 4 2 6 4 8M48 40c0 4 1 7 3 10M16 38c0 6-1 10-3 14" />
+            <path d="M8 28c0-14 10-23 24-23s24 9 24 23M8 34c0 4-1 7-2 10M56 34c0 4 1 7 2 10" />
+          </svg>
+        </button>
+      </div>
       <div class="intro-scan-info">
         <p class="intro-scan-status" id="scanStatus" role="status">Tap fingerprint to enter</p>
         <div class="intro-scan-progress" aria-hidden="true"></div>
@@ -1030,9 +1072,10 @@
         }
         scanStatus.textContent = isTouch ? 'Keep holding to scan...' : 'Scanning...';
         intro.classList.add('is-scanning');
+        if (isTouch) intro.classList.add('is-touch-scanning');
         if (isTouch && typeof navigator.vibrate === 'function') {
           const pattern = [];
-          for (let i = 0; i < 15; i++) pattern.push(35, 165);
+          for (let i = 0; i < 5; i++) pattern.push(35, 165);
           vibrating = navigator.vibrate(pattern);
         }
         scanTimer = window.setTimeout(() => {
@@ -1040,7 +1083,7 @@
           touchScanComplete = isTouch;
           stopVibration();
           enterGlobe();
-        }, 3000);
+        }, isTouch ? 1000 : 3000);
       }
 
       function cancelTouchScan(event) {
@@ -1049,7 +1092,7 @@
         window.clearTimeout(scanTimer);
         scanTimer = null;
         stopVibration();
-        intro.classList.remove('is-scanning');
+        intro.classList.remove('is-scanning', 'is-touch-scanning');
         scanStatus.textContent = readyMessage();
       }
 

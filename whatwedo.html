@@ -225,6 +225,11 @@
       animation: popupExpand 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    @media (max-width: 767px) {
+      #servicePopupBackdrop { zoom: 0.833333; }
+      #servicePopupPanel { min-height: 0; }
+    }
+
     /* Industry Tile Hover */
     .industry-tile {
       background: linear-gradient(145deg, rgba(16, 24, 36, 0.96), rgba(9, 16, 25, 0.98));
@@ -445,7 +450,7 @@
         <!-- SEMI-FULLSCREEN DARK NAVY POPUP PANEL -->
         <div
           id="servicePopupBackdrop"
-          class="hidden fixed inset-0 z-40 bg-navy-950/55 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-8 lg:p-12"
+          class="hidden fixed inset-0 z-[60] bg-navy-950/55 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-8 lg:p-12"
           role="dialog"
           aria-modal="true"
           aria-labelledby="popupServiceTitle"
@@ -456,18 +461,18 @@
           >
             <!-- Top Row: Pinned Service Icon Badge on Top-Left + Close Button on Top-Right -->
             <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-4">
+              <div class="flex min-w-0 items-center gap-4">
                 <div
                   id="popupIconBadge"
                   class="w-14 h-14 rounded-2xl bg-navy-850 border border-gold-450/50 shadow-lg flex items-center justify-center text-gold-450 shrink-0"
                 >
                   <!-- SVG Icon Injected Dynamically -->
                 </div>
-                <div>
-                  <span id="popupServiceCategory" class="text-[11px] font-bold uppercase tracking-widest text-gold-450 block">
+                <div class="min-w-0">
+                  <span id="popupServiceCategory" class="text-[11px] font-bold uppercase tracking-widest text-gold-450 block break-words">
                     CORE SECURITY SERVICE
                   </span>
-                  <h3 id="popupServiceTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase mt-0.5">
+                  <h3 id="popupServiceTitle" class="font-bebas text-white text-3xl sm:text-4xl tracking-wider uppercase mt-0.5 break-words">
                     ARMED &amp; UNARMED SECURITY
                   </h3>
                 </div>
@@ -931,6 +936,7 @@
           .join('');
 
         popupBackdrop.classList.remove('hidden');
+        popupPanel.scrollTop = 0;
         popupPanel.classList.remove('popup-panel-enter');
         void popupPanel.offsetWidth;
         popupPanel.classList.add('popup-panel-enter');
