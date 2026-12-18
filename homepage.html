@@ -42,6 +42,10 @@
   </script>
 
   <script src="assets/header.js"></script>
+  <link rel="stylesheet" href="assets/legal.css" />
+  <script src="assets/legal.js" defer></script>
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
 
   <style>
     :root {
@@ -196,14 +200,33 @@
       background-size: 100% 100%, 100% 100%;
     }
 
-    #siteNetworkCanvas {
-      position: fixed;
+    #heroVideoBackground {
+      position: absolute;
       inset: 0;
-      z-index: 0;
+      z-index: 10;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.2s ease;
+    }
+    #heroVideoBackground.is-visible { opacity: 0.78; }
+    #heroVideoBackground::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0.35), rgba(6, 7, 10, 0.58));
+    }
+    #heroVideoBackground video {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
-      opacity: 0.56;
+      object-fit: cover;
+      transition: opacity 0.9s ease;
+    }
+    #heroVideoBackground video.is-fading { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      #heroVideoBackground { transition: none; }
     }
     body.network-intro-open #sectionCycleBtn {
       opacity: 0;
@@ -514,12 +537,19 @@
     body.homepage-content #expandedHeroLayer {
       position: relative;
       inset: auto;
-      min-height: 100svh;
-      padding-top: 5rem;
+      min-height: calc(100svh - 9rem);
+      padding-top: 4rem;
       opacity: 1 !important;
       pointer-events: auto !important;
     }
-    body.homepage-content #siteNetworkCanvas { opacity: 0.28; }
+    @media (min-width: 768px) {
+      /* body is zoomed 1.15, so divide to make hero + stats banner fill exactly one screen */
+      body.homepage-content #expandedHeroLayer { min-height: calc(100svh / 1.15); }
+      body.homepage-content #expandedHeroLayer h2 { font-size: clamp(26px, 6.2svh, 54px); }
+      body.homepage-content #expandedHeroLayer .hero-copy > p:first-of-type { margin-top: clamp(8px, 1.6svh, 20px); }
+      body.homepage-content #expandedHeroLayer .hero-ctas { margin-top: clamp(10px, 2svh, 24px); }
+    }
+    body.homepage-content #siteNetworkCanvas { opacity: 0.65; }
 
     /* White Display Board for Client Logos */
     .client-card {
@@ -547,7 +577,6 @@
         flex: 2.55 1 0%;
       }
     }
-
     .step-bg-img {
       opacity: 0.3;
       transform: scale(1.04);
@@ -564,31 +593,64 @@
       border-color: rgba(239, 196, 100, 0.55);
       box-shadow: 0 16px 34px -18px rgba(239, 196, 100, 0.55);
     }
-    .step-title {
-      display: inline-block;
-      max-width: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-width 0.25s ease, opacity 0.16s ease;
-    }
-    .step-strip:hover .step-title,
-    .step-strip.is-active .step-title,
-    .step-strip:focus-visible .step-title {
-      max-width: 220px;
-      opacity: 1;
-    }
     @media (max-width: 1023px) {
-      .step-title {
-        max-width: 220px;
-        opacity: 1;
+      [data-loc-body] {
+        display: block !important;
+        opacity: 1 !important;
       }
     }
 
-    .location-fade {
-      transition: opacity 0.16s ease;
+    /* Location Cards */
+    .location-list {
+      display: grid;
+      gap: 1.25rem;
     }
-    .location-fade.switching {
-      opacity: 0;
+    .location-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      align-items: stretch;
+    }
+    .location-card [data-loc-body] {
+      max-width: 29rem;
+      text-align: right;
+    }
+    .location-sectors span {
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(239, 196, 100, 0.24);
+      border-radius: 9999px;
+      color: #f8e7b8;
+      background: rgba(239, 196, 100, 0.07);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .location-sectors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 1024px) {
+      .location-row {
+        flex-direction: row;
+      }
+    }
+    @media (max-width: 1023px) {
+      .location-card [data-loc-body] {
+        text-align: left;
+      }
+      .location-sectors {
+        justify-content: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .location-card,
+      .location-image img {
+        transition: none;
+      }
     }
 
     .mobile-intro {
@@ -812,14 +874,19 @@
        STATIC HOMEPAGE HERO
   ====================================================================== -->
   <section id="hero-section" class="page-section relative z-[2]">
+    <div id="heroVideoBackground" aria-hidden="true">
+      <video autoplay muted playsinline preload="auto" poster="assets/herobackground-poster.jpg" tabindex="-1">
+        <source src="assets/herobackground.mp4" type="video/mp4" />
+      </video>
+    </div>
     <div id="heroStickyFrame" class="relative w-full">
       <div id="expandedHeroLayer" class="relative z-20 flex flex-col justify-between transition-opacity duration-300 pt-16 sm:pt-20">
         <div class="max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 flex-1 flex items-center">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center w-full">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-end w-full">
 
             <!-- Left Column: Larger Tagline + Subtext + CTAs -->
-            <div class="lg:col-span-6">
-              <h2 class="text-4xl sm:text-6xl md:text-[62px] font-extrabold leading-[1.05] tracking-tight">
+            <div class="lg:col-span-6 hero-copy">
+              <h2 class="text-4xl sm:text-6xl md:text-[54px] font-extrabold leading-[1.05] tracking-tight">
                 <span class="block text-gold-450 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">Protecting the people</span>
                 <span class="block text-white mt-1.5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)]">and places you depend on.</span>
               </h2>
@@ -828,7 +895,7 @@
                 Reliable guarding, mobile patrol, emergency response, and technology-enabled oversight for businesses, estates, and critical operations.
               </p>
 
-              <div class="mt-6 flex flex-wrap items-center gap-3.5">
+              <div class="hero-ctas mt-6 flex flex-wrap items-center gap-3.5">
                 <a href="mailto:danao.main@gmail.com?subject=Security%20services%20inquiry" class="px-5 py-2.5 rounded-full bg-gold-450 text-navy-950 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-white transition-colors shadow-lg">
                   Talk to Our Team
                 </a>
@@ -841,39 +908,8 @@
               </p>
             </div>
 
-            <!-- Right Column: Larger "Latest From Us" (Top) & "What we offer" (Bottom) -->
+            <!-- Right Column: What we offer -->
             <div class="lg:col-span-6 flex flex-col items-start lg:items-end gap-5">
-
-              <!-- Top Right: Latest From Us -->
-              <div class="w-full max-w-[380px]">
-                <div class="flex items-center justify-end mb-1.5">
-                  <span class="text-white font-bold text-sm sm:text-base tracking-wide">Latest From Us</span>
-                </div>
-
-                <div class="relative rounded-xl overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
-                  <div id="heroSlidesContainer" class="relative h-44 sm:h-48 w-full">
-                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
-                      <div id="yt-player-0" class="w-full h-full"></div>
-                    </div>
-                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                      <div id="yt-player-1" class="w-full h-full"></div>
-                    </div>
-                    <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
-                      <div id="yt-player-2" class="w-full h-full"></div>
-                    </div>
-                  </div>
-
-                  <div class="bg-navy-950 py-2 px-3 flex items-center justify-center gap-3 border-t border-white/10">
-                    <button type="button" id="heroPrevBtn" aria-label="Previous" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&lt;</button>
-                    <div class="flex items-center gap-1.5" id="heroDots">
-                      <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2 h-2 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
-                      <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                      <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
-                    </div>
-                    <button type="button" id="heroNextBtn" aria-label="Next" class="text-white hover:text-gold-450 text-xs font-bold px-1.5 cursor-pointer">&gt;</button>
-                  </div>
-                </div>
-              </div>
 
               <!-- Bottom Right: What we offer -->
               <div class="w-full max-w-[380px]">
@@ -892,7 +928,7 @@
                     </a>
 
                     <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="offer-slide group absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none block">
-                      <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
+                      <img src="assets/vehicle.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80';" alt="Vehicle Patrol" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" />
                       <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
                       <span class="absolute bottom-2 left-3 right-3 text-xs sm:text-sm font-bold text-white group-hover:text-gold-450 truncate transition-colors">Vehicle Patrol</span>
                     </a>
@@ -979,7 +1015,7 @@
           </div>
         </div>
 <!-- Moved-Up Bigger Number Banner Anchored at Bottom of Hero Frame -->
-        <div id="site-proper-start" class="w-full bg-[#0b0f17]/95 border-t border-white/15 py-5 sm:py-6 px-3 sm:px-6">
+        <div id="site-proper-start" class="w-full bg-[#0b0f17]/95 border-t border-white/15 py-3 sm:py-4 px-3 sm:px-6">
           <div class="max-w-6xl mx-auto grid grid-cols-3 divide-x divide-white/15 text-center">
             <div class="py-1 px-2 sm:px-6">
               <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
@@ -997,7 +1033,7 @@
               <p class="text-white font-extrabold text-xl sm:text-3xl md:text-4xl tracking-tight">
                 <span class="stat-counter" data-target="2500">2500</span>+
               </p>
-              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Clients Served</p>
+              <p class="text-slate-200 text-xs sm:text-sm md:text-base font-medium mt-1 leading-tight">Incidents Prevented</p>
             </div>
           </div>
         </div>
@@ -1011,16 +1047,52 @@
   ====================================================================== -->
   <main class="relative z-[2] bg-dark-tactical text-slate-100">
 
+    <!-- SECTION A: LATEST FROM US -->
+    <section id="latest-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 sm:pt-16 pb-8">
+      <div class="reveal-up mx-auto max-w-4xl text-center">
+        <div class="w-10 h-1 bg-gold-500 rounded-full mx-auto mb-2"></div>
+        <h2 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">
+          Latest From Us
+        </h2>
+        <div class="mt-6 relative rounded-2xl overflow-hidden shadow-2xl bg-navy-950/95 border border-white/15">
+          <div id="heroSlidesContainer" class="relative aspect-video w-full">
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-100">
+              <div id="yt-player-0" class="w-full h-full"></div>
+            </div>
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+              <div id="yt-player-1" class="w-full h-full"></div>
+            </div>
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-500 opacity-0 pointer-events-none">
+              <div id="yt-player-2" class="w-full h-full"></div>
+            </div>
+          </div>
+
+          <div class="bg-navy-950 py-3 px-4 flex items-center justify-center gap-4 border-t border-white/10">
+            <button type="button" id="heroPrevBtn" aria-label="Previous video" class="text-white hover:text-gold-450 text-sm font-bold px-2 cursor-pointer">&lt;</button>
+            <div class="flex items-center gap-2" id="heroDots">
+              <button type="button" data-idx="0" aria-label="Video slide 1" class="hero-dot w-2.5 h-2.5 rounded-full bg-gold-450 transition-all cursor-pointer"></button>
+              <button type="button" data-idx="1" aria-label="Video slide 2" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+              <button type="button" data-idx="2" aria-label="Video slide 3" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white transition-all cursor-pointer"></button>
+            </div>
+            <button type="button" id="heroNextBtn" aria-label="Next video" class="text-white hover:text-gold-450 text-sm font-bold px-2 cursor-pointer">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION A: CLIENTS (White Display Boards) -->
     <section id="clients-section" class="page-section max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-14">
       <div class="reveal-up mx-auto max-w-2xl text-center">
         <div class="w-10 h-1 bg-gold-500 rounded-full mx-auto mb-2"></div>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          TRUSTED ACROSS KEY SECTORS
+        </p>
+        <h2 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">
+          OUR CLIENTS
+        </h2>
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed max-w-2xl mx-auto">
           Supporting organizations in aviation, energy, hospitality, real estate, and industry.
         </p>
-        <h2 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase">
-          TRUSTED BY CLIENTS ACROSS KEY SECTORS
-        </h2>
       </div>
 
       <div class="scene-3d mt-8 sm:mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
@@ -1127,18 +1199,13 @@
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
-            <span class="inline-flex items-center gap-2 bg-navy-950/90 border border-white/15 rounded-full px-3 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
-              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-450/70 bg-gold-450/15">
-                <img src="assets/armedsecurityicon.png" alt="" aria-hidden="true" class="h-4 w-4 object-contain" />
-              </span>
-              <span class="step-title">Armed &amp; Unarmed Security</span>
-            </span>
+            <span class="text-xs font-bold text-white">Armed &amp; Unarmed Security</span>
           </div>
         </div>
 
         <!-- Strip 02 -->
         <div data-step-strip role="group" aria-label="Vehicle Patrol service" aria-expanded="false" tabindex="0" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
-          <img src="assets/patrolcarcard.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80';" alt="Vehicle Patrol" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
+          <img src="assets/vehicle.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80';" alt="Vehicle Patrol" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
           <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
 
           <div class="flex items-start justify-between gap-2 relative z-10">
@@ -1155,12 +1222,7 @@
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
-            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow">
-              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-450/70 bg-gold-450/15">
-                <img src="assets/vehiclepatrolicon.png" alt="" aria-hidden="true" class="h-4 w-4 object-contain" />
-              </span>
-              <span class="step-title">Vehicle Patrol</span>
-            </span>
+            <span class="text-xs font-bold text-white">Vehicle Patrol</span>
           </div>
         </div>
 
@@ -1183,12 +1245,7 @@
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
-            <span class="inline-flex items-center gap-2 bg-navy-950 border border-white/15 rounded-full px-3.5 py-1.5 text-xs font-bold text-white whitespace-nowrap shadow">
-              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-450/70 bg-gold-450/15">
-                <img src="assets/emergencyresponseicon.png" alt="" aria-hidden="true" class="h-4 w-4 object-contain" />
-              </span>
-              <span class="step-title">Emergency Response</span>
-            </span>
+            <span class="text-xs font-bold text-white">Emergency Response</span>
           </div>
         </div>
 
@@ -1211,12 +1268,7 @@
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
-            <span class="inline-flex items-center gap-2 bg-navy-950 text-white rounded-full px-3 py-1.5 text-xs font-bold whitespace-nowrap shadow border border-white/10">
-              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-450/70 bg-gold-450/15">
-                <img src="assets/executiveprotectionicon.png" alt="" aria-hidden="true" class="h-4 w-4 object-contain" />
-              </span>
-              <span class="step-title">Executive Protection</span>
-            </span>
+            <span class="text-xs font-bold text-white">Executive Protection</span>
           </div>
         </div>
 
@@ -1236,56 +1288,117 @@
         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">WHERE WE OPERATE</p>
         <h2 class="font-bebas text-white text-4xl sm:text-5xl tracking-wide uppercase mt-1">LOCATIONS</h2>
         <p class="mt-2.5 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-          Explore our deployment hubs and active client installations across the Philippines.
+          Explore our deployment hubs and active client installations across the Philippines. Hover or tap a card to see the industries we serve.
         </p>
       </div>
 
-      <div class="mt-10">
-        <div class="relative min-h-[430px] sm:min-h-[470px] overflow-hidden rounded-3xl border border-white/10 bg-[#111622]/95 shadow-2xl">
-          <img id="locImage" src="assets/loc-boracay.jpg" alt="Boracay deployment area" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/20"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-navy-950/20"></div>
-
-          <div class="relative z-10 grid min-h-[430px] grid-cols-1 lg:min-h-[470px] lg:grid-cols-12">
-            <div id="locationText" class="location-fade flex flex-col justify-between p-6 sm:p-10 lg:col-span-8">
-              <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-450">
-                  DEPLOYMENT AREA <span class="px-2 text-white/40">/</span><span id="locSlideCount" aria-live="polite">02 / 04</span>
-                </p>
-                <h3 id="locTitle" class="font-bebas mt-3 text-5xl tracking-wider text-white uppercase sm:text-7xl">BORACAY</h3>
-                <div class="mt-2 h-1 w-12 rounded-full bg-gold-450"></div>
-                <p id="locDescription" class="mt-5 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-                  Providing 24/7 resort perimeter security, hospitality access control, and rapid emergency response for premier beachfront properties and commercial establishments across Boracay Island.
-                </p>
-              </div>
-
-              <div class="mt-8 grid grid-cols-1 gap-5 border-t border-white/20 pt-5 text-xs sm:grid-cols-2">
-                <div>
-                  <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">Key Sectors</span>
-                  <span id="locSectors" class="mt-1 block font-semibold text-white">Hospitality, Resorts &amp; Commercial</span>
-                </div>
-                <div>
-                  <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-300">Active Services</span>
-                  <span id="locServices" class="mt-1 block font-semibold text-gold-450">Guarding, Patrol, VIP Escort</span>
-                </div>
+      <div class="location-list mt-10 reveal-up">
+        <div class="location-row">
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Greater NCR location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-greater-ncr.jpg" alt="Greater NCR skyline at night" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none drop-shadow">01</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">National Capital Region</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Greater NCR</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Corporate towers, estates, commercial centers, and industrial parks across Metro Manila, Cavite, and Laguna.</p>
+                <div class="location-sectors"><span>Corporate</span><span>Real Estate</span><span>Industrial</span></div>
               </div>
             </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Greater NCR</div>
+          </div>
 
-            <div class="flex flex-col justify-end gap-5 p-6 sm:p-10 lg:col-span-4">
-              <div class="flex items-center justify-between gap-3">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-300">Choose a location</span>
-                <div class="flex gap-2">
-                  <button id="previousLocation" type="button" aria-label="Previous location" class="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-navy-950/70 text-white transition-colors hover:border-gold-450 hover:text-gold-450">&larr;</button>
-                  <button id="nextLocation" type="button" aria-label="Next location" class="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-navy-950/70 text-white transition-colors hover:border-gold-450 hover:text-gold-450">&rarr;</button>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-2" role="group" aria-label="Select a location">
-                <button type="button" data-loc-btn="south-luzon" aria-pressed="false" class="loc-pill rounded-full border border-white/20 bg-navy-950/70 px-3 py-2 text-xs font-semibold text-slate-100 transition-all hover:border-gold-450">South Luzon</button>
-                <button type="button" data-loc-btn="boracay" aria-pressed="true" class="loc-pill active rounded-full border border-gold-450 bg-gold-450 px-3 py-2 text-xs font-bold text-navy-950 shadow-md transition-all">Boracay</button>
-                <button type="button" data-loc-btn="cebu" aria-pressed="false" class="loc-pill rounded-full border border-white/20 bg-navy-950/70 px-3 py-2 text-xs font-semibold text-slate-100 transition-all hover:border-gold-450">Cebu</button>
-                <button type="button" data-loc-btn="bicol" aria-pressed="false" class="loc-pill rounded-full border border-white/20 bg-navy-950/70 px-3 py-2 text-xs font-semibold text-slate-100 transition-all hover:border-gold-450">Bicol Region</button>
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Pampanga location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-pampanga.jpg" alt="Historic church in Pampanga" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none drop-shadow">02</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Central Luzon</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Pampanga</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Aviation facilities, logistics hubs, manufacturing sites, commercial properties, and residential developments.</p>
+                <div class="location-sectors"><span>Aviation</span><span>Logistics</span><span>Manufacturing</span></div>
               </div>
             </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Pampanga</div>
+          </div>
+
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Bulacan location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-bulacan.jpg" alt="Historic church in Bulacan" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/75 select-none drop-shadow">03</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Central Luzon</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Bulacan</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Industrial plants, warehouses, construction projects, retail properties, and fast-growing communities.</p>
+                <div class="location-sectors"><span>Industrial</span><span>Warehousing</span><span>Construction</span></div>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Bulacan</div>
+          </div>
+
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Baguio location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-baguio.jpg" alt="Baguio City mountain community" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-slate-300 select-none drop-shadow">04</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Cordillera</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Baguio</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Hotels, universities, BPO offices, residential estates, and tourism establishments.</p>
+                <div class="location-sectors"><span>Hospitality</span><span>Education</span><span>BPO</span></div>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Baguio</div>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Boracay location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-boracay.jpg" alt="Beachfront in Boracay" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450 select-none drop-shadow">05</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Western Visayas</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Boracay</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Resorts, beachfront properties, hospitality venues, and commercial establishments.</p>
+                <div class="location-sectors"><span>Hospitality</span><span>Resorts</span><span>Commercial</span></div>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Boracay</div>
+          </div>
+
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Cebu location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-cebu.jpg" alt="Commercial cityscape in Cebu" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-white select-none drop-shadow">06</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Central Visayas</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Cebu</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Aviation operations, BPO centers, hotels, high-rise developments, and commercial properties.</p>
+                <div class="location-sectors"><span>Aviation</span><span>BPO</span><span>Commercial</span></div>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Cebu</div>
+          </div>
+
+          <div data-step-strip data-location-strip role="button" tabindex="0" aria-label="Bicol Region location" aria-expanded="false" class="step-strip location-card group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+            <img src="assets/loc-bicol.jpg" alt="Landscape in the Bicol Region" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55"></div>
+            <div class="flex items-start justify-between gap-2 relative z-10">
+              <span class="font-bebas text-6xl sm:text-7xl leading-none text-gold-450/75 select-none drop-shadow">07</span>
+              <div data-step-body data-loc-body class="hidden opacity-0 transition-opacity duration-300">
+                <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">Southern Luzon</p>
+                <h3 class="font-bebas mt-1 text-3xl sm:text-4xl tracking-wide text-white uppercase">Bicol Region</h3>
+                <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Energy infrastructure, industrial facilities, retail centers, and commercial operations.</p>
+                <div class="location-sectors"><span>Energy</span><span>Industrial</span><span>Retail</span></div>
+              </div>
+            </div>
+            <div class="relative z-10 mt-6 text-xs font-bold text-white">Bicol Region</div>
           </div>
         </div>
       </div>
@@ -1307,12 +1420,12 @@
           </p>
 
           <div class="pt-3 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Client Commitment</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Client Commitment</span>
             <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Integrity</span>
             <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Professionalism</span>
             <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Reliability</span>
             <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Excellence</span>
-            <span class="px-3 py-1 rounded-full bg-navy-950 border border-gold-450/40 text-gold-450 text-[11px] font-semibold tracking-wide">Innovation</span>
+            <span class="px-3 py-1 rounded-full bg-navy-950 border border-white/15 text-white text-[11px] font-semibold tracking-wide">Innovation</span>
           </div>
         </div>
       </div>
@@ -1324,11 +1437,11 @@
        4. FOOTER
   ====================================================================== -->
   <footer id="footer-section" class="page-section relative z-[2] bg-[#06080d]/95 border-t border-white/10 text-slate-200">
-    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
-            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-14 h-16 sm:w-16 sm:h-20 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
             </span>
@@ -1341,12 +1454,12 @@
           </h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
-              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+              <a href="mailto:info@danaosecurity.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
                 <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
-                <span>danao.main@gmail.com</span>
+                <span>info@danaosecurity.com</span>
               </a>
             </li>
             <li>
@@ -1362,6 +1475,7 @@
         </div>
 
       </div>
+      <div data-legal-links></div>
     </div>
   </footer>
 
@@ -1380,12 +1494,16 @@
     document.addEventListener('DOMContentLoaded', () => {
       const strips = document.querySelectorAll('[data-step-strip]');
       const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const stackedLocations = window.matchMedia('(max-width: 1023px)');
 
       function activateStepStrip(targetStrip) {
         strips.forEach((strip) => {
           const isMatch = strip === targetStrip;
           strip.classList.toggle('is-active', isMatch);
-          strip.setAttribute('aria-expanded', String(isMatch));
+          strip.setAttribute(
+            'aria-expanded',
+            String(isMatch || (strip.hasAttribute('data-location-strip') && stackedLocations.matches))
+          );
           const body = strip.querySelector('[data-step-body]');
           if (body) {
             if (isMatch) {
@@ -1479,6 +1597,21 @@
       });
 
       const videoIds = ['Rieu4YGuQro', 'Aqx8eYAkN7A', 'UCOOze1T8kw'];
+      const heroVideoBackground = document.getElementById('heroVideoBackground');
+      if (heroVideoBackground && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setTimeout(() => heroVideoBackground.classList.add('is-visible'), 1000 + Math.random() * 2000);
+        const bgVideo = heroVideoBackground.querySelector('video');
+        bgVideo.addEventListener('timeupdate', () => {
+          if (bgVideo.duration && bgVideo.duration - bgVideo.currentTime < 0.9) bgVideo.classList.add('is-fading');
+        });
+        bgVideo.addEventListener('ended', () => {
+          bgVideo.currentTime = 0;
+          bgVideo.play();
+          bgVideo.classList.remove('is-fading');
+        });
+      } else if (heroVideoBackground) {
+        heroVideoBackground.querySelector('video').pause();
+      }
       const heroSlides = document.querySelectorAll('.hero-slide');
       const heroDots = document.querySelectorAll('.hero-dot');
       const heroPrevBtn = document.getElementById('heroPrevBtn');
@@ -1580,103 +1713,6 @@
       heroDots.forEach((dot) => {
         dot.addEventListener('click', () => showHeroSlide(parseInt(dot.getAttribute('data-idx'), 10), true));
       });
-
-      const locationData = {
-        'south-luzon': {
-          title: 'SOUTH LUZON',
-          description: 'Delivering corporate tower access control, residential estate guarding, roving mobile patrols, and executive protection details across South Luzon, Cavite, and Laguna.',
-          sectors: 'Corporate Towers, Estates & Industrial Parks',
-          services: 'Armed Guarding, Vehicle Patrol, VIP Escort',
-          image: 'assets/loc-south-luzon.jpg',
-          fallback: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=85'
-        },
-        'boracay': {
-          title: 'BORACAY',
-          description: 'Providing 24/7 resort perimeter security, hospitality access control, and rapid emergency response for premier beachfront properties and commercial establishments across Boracay Island.',
-          sectors: 'Hospitality, Resorts & Commercial',
-          services: 'Guarding, Patrol, VIP Escort',
-          image: 'assets/loc-boracay.jpg',
-          fallback: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'
-        },
-        'cebu': {
-          title: 'CEBU',
-          description: 'Supporting aviation logistics, BPO centers, and high-rise commercial developments with disciplined security personnel, CCTV surveillance operations, and rapid response units.',
-          sectors: 'Aviation Support, BPO & High-Rise Commercial',
-          services: 'Armed & Unarmed Security, SOC Monitoring',
-          image: 'assets/loc-cebu.jpg',
-          fallback: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1200&q=85'
-        },
-        'bicol': {
-          title: 'BICOL REGION',
-          description: 'Safeguarding energy infrastructure, industrial facilities, and commercial centers across Camarines Sur, Albay, Sorsogon, Catanduanes, and Masbate with 24/7 site vigilance.',
-          sectors: 'Energy Infrastructure, Industrial & Retail',
-          services: 'Perimeter Security, Emergency Response, Patrol',
-          image: 'assets/loc-bicol.jpg',
-          fallback: 'https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=1200&q=85'
-        }
-      };
-
-      const locPills = document.querySelectorAll('.loc-pill');
-      const locationText = document.getElementById('locationText');
-      const locTitle = document.getElementById('locTitle');
-      const locDescription = document.getElementById('locDescription');
-      const locSectors = document.getElementById('locSectors');
-      const locServices = document.getElementById('locServices');
-      const locImage = document.getElementById('locImage');
-      const locSlideCount = document.getElementById('locSlideCount');
-      const locationKeys = Object.keys(locationData);
-      const previousLocationButton = document.getElementById('previousLocation');
-      const nextLocationButton = document.getElementById('nextLocation');
-      let activeLocationKey = 'boracay';
-      let locationSwitchTimer;
-
-      function selectLocation(key) {
-        const data = locationData[key];
-        if (!data) return;
-        if (key === activeLocationKey) return;
-        activeLocationKey = key;
-
-        locPills.forEach((pill) => {
-          const isMatch = pill.getAttribute('data-loc-btn') === key;
-          pill.setAttribute('aria-pressed', String(isMatch));
-          if (isMatch) {
-            pill.classList.add('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
-            pill.classList.remove('bg-navy-950/70', 'text-slate-100', 'border-white/20', 'font-semibold');
-          } else {
-            pill.classList.remove('active', 'bg-gold-450', 'text-navy-950', 'border-gold-450', 'font-bold', 'shadow-md');
-            pill.classList.add('bg-navy-950/70', 'text-slate-100', 'border-white/20', 'font-semibold');
-          }
-        });
-
-        const slideIndex = locationKeys.indexOf(key) + 1;
-        locSlideCount.textContent = `${String(slideIndex).padStart(2, '0')} / ${String(locationKeys.length).padStart(2, '0')}`;
-
-        locationText.classList.add('switching');
-        window.clearTimeout(locationSwitchTimer);
-        locationSwitchTimer = window.setTimeout(() => {
-          locTitle.textContent = data.title;
-          locDescription.textContent = data.description;
-          locSectors.textContent = data.sectors;
-          locServices.textContent = data.services;
-          locImage.onerror = function () {
-            this.onerror = null;
-            this.src = data.fallback;
-          };
-          locImage.src = data.image;
-          locImage.alt = data.title + ' Deployment Area';
-          locationText.classList.remove('switching');
-        }, 160);
-      }
-
-      locPills.forEach((pill) => pill.addEventListener('click', () => selectLocation(pill.getAttribute('data-loc-btn'))));
-      function stepLocation(direction) {
-        const currentIndex = locationKeys.indexOf(activeLocationKey);
-        const nextIndex = (currentIndex + direction + locationKeys.length) % locationKeys.length;
-        selectLocation(locationKeys[nextIndex]);
-      }
-
-      previousLocationButton.addEventListener('click', () => stepLocation(-1));
-      nextLocationButton.addEventListener('click', () => stepLocation(1));
 
       const revealEls = document.querySelectorAll('.reveal-up, .reveal-3d');
       const revealObserver = new IntersectionObserver(
@@ -1830,119 +1866,6 @@
         else window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
-  </script>
-  <script>
-    (() => {
-      const canvas = document.getElementById('siteNetworkCanvas');
-      const context = canvas && canvas.getContext('2d', { alpha: true });
-      if (!canvas || !context) return;
-
-      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let particles = [];
-      let frameId = 0;
-      let pixelRatio = 1;
-
-      function resizeNetwork() {
-        if (frameId) window.cancelAnimationFrame(frameId);
-        frameId = 0;
-        const width = Math.max(window.innerWidth, 1);
-        const height = Math.max(window.innerHeight, 1);
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvas.width = Math.round(width * pixelRatio);
-        canvas.height = Math.round(height * pixelRatio);
-        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-        const count = Math.max(24, Math.min(64, Math.round((width * height) / 18000)));
-        particles = Array.from({ length: count }, (_, index) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.16,
-          vy: (Math.random() - 0.5) * 0.16,
-          radius: index % 8 === 0 ? 1.7 : 1.1,
-          phase: Math.random()
-        }));
-        drawNetwork(performance.now());
-      }
-
-      function drawNetwork(timestamp) {
-        frameId = 0;
-        if (document.hidden) return;
-
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const moving = !motionPreference.matches;
-        const linkDistance = width < 600 ? 100 : 150;
-        context.clearRect(0, 0, width, height);
-
-        if (moving) {
-          particles.forEach((particle) => {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            if (particle.x < -5 || particle.x > width + 5) particle.vx *= -1;
-            if (particle.y < -5 || particle.y > height + 5) particle.vy *= -1;
-          });
-        }
-
-        for (let first = 0; first < particles.length; first++) {
-          const pointA = particles[first];
-          for (let second = first + 1; second < particles.length; second++) {
-            const pointB = particles[second];
-            const dx = pointA.x - pointB.x;
-            const dy = pointA.y - pointB.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance > linkDistance) continue;
-
-            const opacity = (1 - distance / linkDistance) * 0.23;
-            context.beginPath();
-            context.strokeStyle = `rgba(211, 176, 103, ${opacity.toFixed(3)})`;
-            context.lineWidth = 0.7;
-            context.moveTo(pointA.x, pointA.y);
-            context.lineTo(pointB.x, pointB.y);
-            context.stroke();
-
-            if (moving && (first * 7 + second) % 17 === 0) {
-              const progress = (timestamp / 2400 + pointA.phase) % 1;
-              const signalX = pointA.x + dx * progress;
-              const signalY = pointA.y + dy * progress;
-              context.beginPath();
-              context.fillStyle = 'rgba(255, 232, 178, 0.8)';
-              context.arc(signalX, signalY, 1.35, 0, Math.PI * 2);
-              context.fill();
-            }
-          }
-
-          context.beginPath();
-          context.fillStyle = pointA.radius > 1.2
-            ? 'rgba(255, 224, 152, 0.75)'
-            : 'rgba(220, 191, 131, 0.56)';
-          context.arc(pointA.x, pointA.y, pointA.radius, 0, Math.PI * 2);
-          context.fill();
-        }
-
-        if (moving) frameId = window.requestAnimationFrame(drawNetwork);
-      }
-
-      function updateMotionPreference() {
-        if (frameId) window.cancelAnimationFrame(frameId);
-        drawNetwork(performance.now());
-      }
-
-      window.addEventListener('resize', resizeNetwork, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (frameId) window.cancelAnimationFrame(frameId);
-          frameId = 0;
-        } else {
-          drawNetwork(performance.now());
-        }
-      });
-      if (motionPreference.addEventListener) {
-        motionPreference.addEventListener('change', updateMotionPreference);
-      } else {
-        motionPreference.addListener(updateMotionPreference);
-      }
-      resizeNetwork();
-    })();
   </script>
 </body>
 </html>

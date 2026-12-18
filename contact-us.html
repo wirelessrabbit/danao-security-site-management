@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Danao Security Services Inc</title>
+  <link rel="icon" type="image/png" href="assets/logodssi1.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#0b192c', 900: '#0c1b30', 850: '#10233d' },
+            gold: { 400: '#f0c363', 450: '#efc464', 500: '#e5b857' }
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Bebas Neue', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script src="assets/header.js"></script>
+  <link rel="stylesheet" href="assets/legal.css" />
+  <script src="assets/legal.js" defer></script>
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #06070a; color: #fff; overflow-x: hidden; zoom: 1.2; }
+    .font-bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+    .nav-btn { position: relative; padding-bottom: 4px; }
+    .nav-btn::after { content: ''; position:absolute; left:0; bottom:0; width:100%; height:2px; background:#efc464; transform:scaleX(0); transition:transform .25s ease; }
+    .nav-btn.active::after, .nav-btn:hover::after { transform:scaleX(1); }
+    .dropdown-panel { opacity:0; transform:translateY(-8px); pointer-events:none; transition:.22s ease; }
+    .dropdown-panel.open { opacity:1; transform:translateY(0); pointer-events:auto; }
+    .line-input { width:100%; background:transparent; border:0; border-bottom:1px solid rgba(255,255,255,.45); padding:.65rem .25rem; color:#fff; outline:none; }
+    .line-input::placeholder { color:rgba(203,213,225,.72); }
+    .line-input:focus { border-bottom-color:#efc464; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+  <div id="global-header"></div>
+
+  <main class="min-h-[78vh] pt-24 sm:pt-28 pb-16 sm:pb-20 bg-[radial-gradient(circle_at_20%_20%,rgba(239,196,100,.08),transparent_28%),linear-gradient(135deg,rgba(9,12,18,.72),rgba(7,9,13,.72))]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="mb-9 text-center">
+        <span class="text-gold-450 text-[11px] font-bold uppercase tracking-[0.24em]">Client &amp; Business Inquiries</span>
+        <h1 class="font-bebas mt-2 text-4xl sm:text-6xl tracking-wide uppercase">Contact Us</h1>
+        <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-300">Tell us what you need secured. Our team will follow up using the contact details you provide.</p>
+      </div>
+
+      <div id="formStatus" class="hidden mx-auto mb-6 max-w-5xl rounded-xl border px-4 py-3 text-xs sm:text-sm"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[.82fr_1.18fr] overflow-hidden rounded-3xl border border-white/10 bg-[#0b192c]/80 shadow-2xl">
+        <aside class="relative overflow-hidden border-b border-white/10 p-7 sm:p-9 lg:border-b-0 lg:border-r">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(239,196,100,.14),transparent_32%),linear-gradient(145deg,rgba(21,46,79,.72),rgba(6,8,13,.92))]"></div>
+          <div class="relative">
+            <span class="text-gold-450 text-[10px] font-bold uppercase tracking-[0.2em]">Danao Security Services Inc.</span>
+            <h2 class="font-bebas mt-3 text-3xl sm:text-4xl uppercase leading-tight">Ready for a<br />safer tomorrow?</h2>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">From site assessment to ongoing protection, start a conversation with our security team.</p>
+
+            <div class="mt-8 space-y-3">
+              <a href="mailto:info@danaosecurity.com" class="group flex items-center gap-4 rounded-xl border border-white/10 bg-black/20 p-4 transition-colors hover:border-gold-450/60">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold-450/40 text-gold-450">@</span>
+                <span><small class="block text-[10px] uppercase tracking-wider text-slate-400">Email</small><strong class="mt-1 block break-all text-sm">info@danaosecurity.com</strong></span>
+              </a>
+              <a href="tel:+639683226695" class="group flex items-center gap-4 rounded-xl border border-white/10 bg-black/20 p-4 transition-colors hover:border-gold-450/60">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold-450/40 text-gold-450">T</span>
+                <span><small class="block text-[10px] uppercase tracking-wider text-slate-400">Call</small><strong class="mt-1 block text-sm">+63 968 322 6695</strong></span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <section class="p-6 sm:p-9" aria-labelledby="inquiryHeading">
+          <span class="text-gold-450 text-[10px] font-bold uppercase tracking-[0.18em]">Client Inquiries</span>
+          <h2 id="inquiryHeading" class="font-bebas mt-2 text-3xl sm:text-4xl uppercase">Let&apos;s Talk Security</h2>
+          <form id="contactForm" action="https://formsubmit.co/info@danaosecurity.com" method="POST" class="mt-6 space-y-5">
+            <input type="hidden" name="_subject" value="New Client Inquiry - Danao Security Services Inc" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="conName" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Name *</label>
+                <input id="conName" name="Name" type="text" required autocomplete="name" placeholder="Your name" class="line-input" />
+              </div>
+              <div>
+                <label for="conContact" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Contact number *</label>
+                <input id="conContact" name="Contact Number" type="tel" required autocomplete="tel" placeholder="Your phone number" class="line-input" />
+              </div>
+            </div>
+            <div>
+              <label for="conEmail" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email address *</label>
+              <input id="conEmail" name="Email Address" type="email" required autocomplete="email" placeholder="you@company.com" class="line-input" />
+            </div>
+            <div>
+              <label for="conTopic" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Inquiry type</label>
+              <select id="conTopic" name="Inquiry Type" class="line-input cursor-pointer">
+                <option class="bg-navy-900" value="Security assessment">Security assessment</option>
+                <option class="bg-navy-900" value="Security services">Security services</option>
+                <option class="bg-navy-900" value="General business inquiry">General business inquiry</option>
+                <option class="bg-navy-900" value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="conMessage" class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">How can we help?</label>
+              <textarea id="conMessage" name="Message" rows="4" placeholder="Share a few details about your needs..." class="line-input resize-y"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <button type="submit" class="rounded-full bg-gold-450 px-6 py-3 text-xs font-bold uppercase tracking-wider text-navy-950 shadow-lg transition-colors hover:bg-white">
+                Send Inquiry <span aria-hidden="true">&rarr;</span>
+              </button>
+              <a id="conMailtoFallback" href="mailto:info@danaosecurity.com?subject=Business%20Inquiry" class="text-[11px] text-slate-300 underline underline-offset-4 transition-colors hover:text-gold-450">Send via Email App</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#06080d]/95 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
+          <div class="flex flex-col items-center">
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-14 h-16 sm:w-16 sm:h-20 object-contain" />
+            <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">DANAO SECURITY SERVICES INC</span>
+          </div>
+        </div>
+        <div class="md:col-span-4 text-center">
+          <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">CONTACTS</h4>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li><a href="mailto:info@danaosecurity.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">info@danaosecurity.com</a></li>
+            <li><a href="tel:+639683226695" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">+63 968 322 6695</a></li>
+          </ul>
+        </div>
+      </div>
+      <div data-legal-links></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      const fallback = document.getElementById('conMailtoFallback');
+      if (fallback) {
+        fallback.addEventListener('click', (event) => {
+          event.preventDefault();
+          const fields = [
+            ['Name', document.getElementById('conName').value.trim()],
+            ['Contact Number', document.getElementById('conContact').value.trim()],
+            ['Email Address', document.getElementById('conEmail').value.trim()],
+            ['Inquiry Type', document.getElementById('conTopic').value],
+            ['Message', document.getElementById('conMessage').value.trim()]
+          ];
+          const body = fields.map(([label, value]) => `${label}: ${value || 'N/A'}`).join('\n');
+          window.location.href = `mailto:info@danaosecurity.com?subject=${encodeURIComponent('Business Inquiry - Danao Security Services Inc')}&body=${encodeURIComponent(body)}`;
+        });
+      }
+      if (!form) return;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        const original = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Sending...';
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          status.classList.remove('hidden', 'border-emerald-400/50', 'bg-emerald-950/80', 'text-emerald-200', 'border-gold-450/50', 'bg-amber-950/80', 'text-gold-400');
+          if (response.ok) {
+            form.reset();
+            status.classList.add('border-emerald-400/50', 'bg-emerald-950/80', 'text-emerald-200');
+            status.textContent = 'Your inquiry has been submitted and forwarded to info@danaosecurity.com.';
+          } else {
+            status.classList.add('border-gold-450/50', 'bg-amber-950/80', 'text-gold-400');
+            status.textContent = 'Could not send automatically. Use “Send via Email App” to forward directly.';
+          }
+        } catch (_) {
+          status.classList.remove('hidden');
+          status.classList.add('border-gold-450/50', 'bg-amber-950/80', 'text-gold-400');
+          status.textContent = 'Network/submission blocked. Use “Send via Email App” to forward directly.';
+        } finally {
+          button.disabled = false;
+          button.textContent = original;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

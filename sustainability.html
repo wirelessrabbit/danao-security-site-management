@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn how Danao Security Services Inc. applies environmental, social, and governance principles across security operations in the Philippines." />
+  <meta name="theme-color" content="#06070a" />
   <title>Sustainability &amp; ESG | Danao Security Services Inc</title>
   <link rel="icon" type="image/png" href="assets/logodssi1.png" />
 
@@ -40,13 +42,16 @@
     };
   </script>
   <script src="assets/header.js"></script>
+  <link rel="stylesheet" href="assets/legal.css" />
+  <script src="assets/legal.js" defer></script>
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #06070a;
       color: #ffffff;
       overflow-x: hidden;
-      zoom: 1.2;
     }
 
     .font-bebas {
@@ -76,36 +81,29 @@
       transform: scaleX(1);
     }
 
-    /* Dropdown & Mega-Menu Reveal Animation */
-    .dropdown-panel {
-      opacity: 0;
-      transform: translateY(-8px);
-      pointer-events: none;
-      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dropdown-panel.open {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
     /* Scroll Reveal Animations */
-    .reveal-up {
+    .js-reveal .reveal-up {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal-up.is-visible {
+    .js-reveal .reveal-up.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
     .bg-dark-tactical {
-      background-color: rgba(9, 12, 18, 0.58);
+      background-color: rgba(6, 7, 10, 0.76);
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(239, 196, 100, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 75% 55%, rgba(239, 196, 100, 0.05) 0%, transparent 45%);
+        radial-gradient(circle at 50% 12%, rgba(239, 196, 100, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 82% 48%, rgba(239, 196, 100, 0.04) 0%, transparent 42%);
       background-size: 100% 100%, 100% 100%;
+    }
+
+    .tactical-surface {
+      background: linear-gradient(145deg, rgba(16, 35, 61, 0.92), rgba(7, 11, 18, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
     }
 
     /* Pillar Card Hover Lift */
@@ -126,6 +124,11 @@
       background-color: #efc464;
       color: #0b192c;
       border-color: #efc464;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pillar-card, .topic-pill { transition: none; }
     }
   </style>
 </head>
@@ -194,7 +197,7 @@
   </section>
 
   <!-- =====================================================================
-       3. MAIN TACTICAL CONTENT: 5 ESG PILLARS, ANTI-TRAFFICKING STATEMENT & REPORT
+       3. MAIN TACTICAL CONTENT: ESG PILLARS & ANTI-TRAFFICKING STATEMENT
   ====================================================================== -->
   <main class="bg-dark-tactical text-slate-200">
 
@@ -217,7 +220,7 @@
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
 
         <!-- PILLAR 1: OUR ESG COMMITMENT -->
-        <article id="esg-commitment" class="scroll-mt-24 pillar-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-md flex flex-col reveal-up">
+        <article id="esg-commitment" class="scroll-mt-24 pillar-card bg-[#07090d]/90 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col reveal-up">
           <div class="relative h-52 bg-navy-900 overflow-hidden">
             <img
               src="assets/commandcenter.webp"
@@ -235,17 +238,17 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 We believe ESG strategies create lasting value when embedded directly into daily security operations. At Danao Security Services Inc., sustainability is integrated across client risk assessments, digital incident reporting, procurement, and officer deployment throughout Luzon and the Visayas.
               </p>
 
-              <div class="mt-5 pt-4 border-t border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">Key Focus Areas</span>
+              <div class="mt-5 pt-4 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-2.5">Key Focus Areas</span>
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" data-article-key="material-issues" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="material-issues" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Our Material Issues
                   </button>
-                  <button type="button" data-article-key="reporting-frameworks" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="reporting-frameworks" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Reporting Frameworks
                   </button>
                 </div>
@@ -253,17 +256,16 @@
             </div>
 
             <div class="mt-6 pt-3 flex items-center justify-between">
-              <button type="button" data-article-key="esg-commitment" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-                <span>Read full brief</span>
-                <span>&rarr;</span>
+              <button type="button" data-article-key="esg-commitment" class="inline-flex items-center gap-1.5 text-white hover:text-gold-450 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
+                <span>Read more</span>
               </button>
-              <span class="text-[11px] text-slate-400 font-medium">SEC &amp; Philippine Standards</span>
+              <span class="text-[11px] text-slate-300 font-medium">SEC &amp; Philippine Standards</span>
             </div>
           </div>
         </article>
 
         <!-- PILLAR 2: SAFEGUARDING OUR INTEGRITY -->
-        <article id="safeguarding-integrity" class="scroll-mt-24 pillar-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-md flex flex-col reveal-up" style="transition-delay: 80ms;">
+        <article id="safeguarding-integrity" class="scroll-mt-24 pillar-card bg-[#07090d]/90 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col reveal-up" style="transition-delay: 80ms;">
           <div class="relative h-52 bg-navy-900 overflow-hidden">
             <img
               src="assets/inspection.webp"
@@ -281,26 +283,26 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 Operating a security agency carries a profound duty of public trust. We conduct every engagement ethically, lawfully, and in strict compliance with Republic Act No. 11917 (The Private Security Services Industry Act), PNP-SOSIA regulations, and our core values of Integrity and Professionalism.
               </p>
 
-              <div class="mt-5 pt-4 border-t border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2.5">Governance &amp; Ethics Policies</span>
+              <div class="mt-5 pt-4 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-2.5">Governance &amp; Ethics Policies</span>
                 <div class="flex flex-wrap gap-2">
-                  <button type="button" data-article-key="anti-bribery" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="anti-bribery" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Business Ethics &amp; Anti-Corruption
                   </button>
-                  <button type="button" data-article-key="human-rights" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="human-rights" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Human Rights
                   </button>
-                  <button type="button" data-article-key="anti-trafficking" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="anti-trafficking" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Anti-Trafficking Statement
                   </button>
-                  <button type="button" data-article-key="tax-strategy" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="tax-strategy" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Tax Compliance Strategy
                   </button>
-                  <button type="button" data-article-key="whistleblowing" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="whistleblowing" class="topic-pill px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Whistleblowing
                   </button>
                 </div>
@@ -308,11 +310,10 @@
             </div>
 
             <div class="mt-6 pt-3 flex items-center justify-between">
-              <button type="button" data-article-key="safeguarding-integrity" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-                <span>Read full brief</span>
-                <span>&rarr;</span>
+              <button type="button" data-article-key="safeguarding-integrity" class="inline-flex items-center gap-1.5 text-white hover:text-gold-450 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
+                <span>Read more</span>
               </button>
-              <span class="text-[11px] text-slate-400 font-medium">RA 11917 &amp; PNP-SOSIA</span>
+              <span class="text-[11px] text-slate-300 font-medium">RA 11917 &amp; PNP-SOSIA</span>
             </div>
           </div>
         </article>
@@ -323,7 +324,7 @@
       <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- PILLAR 3: SECURING OUR PEOPLE -->
-        <article id="securing-people" class="scroll-mt-24 pillar-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-md flex flex-col reveal-up">
+        <article id="securing-people" class="scroll-mt-24 pillar-card bg-[#07090d]/90 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col reveal-up">
           <div class="relative h-48 bg-navy-900 overflow-hidden">
             <img
               src="assets/guardenforcement.webp"
@@ -341,26 +342,26 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 Being an employer of choice in the Philippine security sector means ensuring every guard and staff member is respected, fairly compensated, and protected. We uphold full DOLE wage compliance, mandatory SSS, PhilHealth, and Pag-IBIG benefits, continuous firearms and tactical training, and strict PNP-SOSIA vetting.
               </p>
 
-              <div class="mt-4 pt-4 border-t border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">People Standards</span>
+              <div class="mt-4 pt-4 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-2">People Standards</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-article-key="employer-choice" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="employer-choice" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Employer of Choice
                   </button>
-                  <button type="button" data-article-key="welfare-fund" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="welfare-fund" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Personnel Welfare Fund
                   </button>
-                  <button type="button" data-article-key="safety-wellbeing" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="safety-wellbeing" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Safety &amp; Well-being
                   </button>
-                  <button type="button" data-article-key="ethical-employment" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="ethical-employment" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     DOLE Labor Compliance
                   </button>
-                  <button type="button" data-article-key="screening-standards" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="screening-standards" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     HR &amp; Screening Standards
                   </button>
                 </div>
@@ -368,16 +369,15 @@
             </div>
 
             <div class="mt-6 pt-3">
-              <button type="button" data-article-key="securing-people" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-                <span>Read full brief</span>
-                <span>&rarr;</span>
+              <button type="button" data-article-key="securing-people" class="inline-flex items-center gap-1.5 text-white hover:text-gold-450 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
+                <span>Read more</span>
               </button>
             </div>
           </div>
         </article>
 
         <!-- PILLAR 4: SECURING OUR CLIMATE -->
-        <article id="securing-climate" class="scroll-mt-24 pillar-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-md flex flex-col reveal-up" style="transition-delay: 80ms;">
+        <article id="securing-climate" class="scroll-mt-24 pillar-card bg-[#07090d]/90 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col reveal-up" style="transition-delay: 80ms;">
           <div class="relative h-48 bg-navy-900 overflow-hidden">
             <img
               src="assets/patrolcarcard.jpeg"
@@ -395,17 +395,17 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 We recognize the environmental footprint of mobile vehicle patrols, command centers, and field offices across the Philippine archipelago. We manage this impact responsibly through GPS-optimized patrol routing, preventive fleet maintenance, paperless digital guard logs, and safeguarding clean-energy infrastructure.
               </p>
 
-              <div class="mt-4 pt-4 border-t border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Climate Initiatives</span>
+              <div class="mt-4 pt-4 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-2">Climate Initiatives</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-article-key="carbon-emissions" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="carbon-emissions" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Carbon Emissions
                   </button>
-                  <button type="button" data-article-key="energy-reduction" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="energy-reduction" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Energy Reduction
                   </button>
                 </div>
@@ -413,16 +413,15 @@
             </div>
 
             <div class="mt-6 pt-3">
-              <button type="button" data-article-key="securing-climate" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-                <span>Read full brief</span>
-                <span>&rarr;</span>
+              <button type="button" data-article-key="securing-climate" class="inline-flex items-center gap-1.5 text-white hover:text-gold-450 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
+                <span>Read more</span>
               </button>
             </div>
           </div>
         </article>
 
         <!-- PILLAR 5: SECURING OUR COMMUNITIES -->
-        <article id="securing-communities" class="scroll-mt-24 pillar-card bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-md flex flex-col reveal-up" style="transition-delay: 160ms;">
+        <article id="securing-communities" class="scroll-mt-24 pillar-card bg-[#07090d]/90 backdrop-blur-md rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col reveal-up" style="transition-delay: 160ms;">
           <div class="relative h-48 bg-navy-900 overflow-hidden">
             <img
               src="assets/searchandrescue.jpg"
@@ -440,20 +439,20 @@
           </div>
           <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                 We seek to create positive social and economic impact in every barangay, city, and province where our officers, clients, and suppliers live and work—from South Luzon and Bicol to Boracay and Cebu. We prioritize local hiring, disaster-preparedness support, and inclusive partnerships with Filipino SMEs.
               </p>
 
-              <div class="mt-4 pt-4 border-t border-slate-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Community Programs</span>
+              <div class="mt-4 pt-4 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300 block mb-2">Community Programs</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-article-key="employee-welfare" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="employee-welfare" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Employee Welfare
                   </button>
-                  <button type="button" data-article-key="societal-impact" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="societal-impact" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Societal &amp; Disaster Resilience
                   </button>
-                  <button type="button" data-article-key="supplier-diversity" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-navy-900 border border-slate-200 cursor-pointer">
+                  <button type="button" data-article-key="supplier-diversity" class="topic-pill px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] text-white border border-white/10 cursor-pointer">
                     Local Supplier Inclusion
                   </button>
                 </div>
@@ -461,9 +460,8 @@
             </div>
 
             <div class="mt-6 pt-3">
-              <button type="button" data-article-key="securing-communities" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-                <span>Read full brief</span>
-                <span>&rarr;</span>
+              <button type="button" data-article-key="securing-communities" class="inline-flex items-center gap-1.5 text-white hover:text-gold-450 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
+                <span>Read more</span>
               </button>
             </div>
           </div>
@@ -473,83 +471,34 @@
     </section>
 
     <!-- ===================================================================
-         SECTION B: ANTI-TRAFFICKING STATEMENT & SUSTAINABILITY REPORT
+         SECTION B: ANTI-TRAFFICKING STATEMENT
     ==================================================================== -->
     <section id="anti-trafficking-statement" class="relative z-10 page-section scroll-mt-24 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-4 pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Anti-Trafficking & Fair Labor Statement Card -->
-        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-md flex flex-col justify-between reveal-up">
+      <div class="tactical-surface rounded-2xl p-6 sm:p-8 lg:p-10 reveal-up">
+        <div class="grid grid-cols-1 lg:grid-cols-[1.55fr_0.45fr] gap-8 items-end">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-gold-450 text-[10px] font-bold uppercase tracking-wider">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold-450/35 bg-gold-450/10 text-gold-450 text-[10px] font-bold uppercase tracking-wider">
               <span>Zero-Tolerance Policy</span>
             </div>
-            <h3 class="font-bebas text-navy-900 text-2xl sm:text-3xl tracking-wide uppercase mt-3">
+            <h3 class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase mt-3">
               Anti-Trafficking &amp; Fair Labor Statement
             </h3>
             <div class="w-12 h-1 bg-gold-500 rounded-full mt-1 mb-4"></div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              Our Anti-Trafficking &amp; Fair Labor Statement outlines the concrete safeguards Danao Security Services Inc. enforces to prevent forced labor, illegal recruitment, debt bondage, and human trafficking across our operations and supply chains—in full alignment with <strong class="text-navy-900 font-semibold">Republic Act No. 9208 (Anti-Trafficking in Persons Act)</strong>, <strong class="text-navy-900 font-semibold">RA 10364</strong>, and <strong class="text-navy-900 font-semibold">DOLE Department Order No. 150-16</strong>.
+            <p class="max-w-3xl text-sm text-slate-200 leading-relaxed">
+              Our Anti-Trafficking &amp; Fair Labor Statement outlines the safeguards Danao Security Services Inc. enforces to prevent forced labor, illegal recruitment, debt bondage, and human trafficking across our operations and supply chains—in full alignment with <strong class="text-white font-semibold">Republic Act No. 9208</strong>, <strong class="text-white font-semibold">RA 10364</strong>, and <strong class="text-white font-semibold">DOLE Department Order No. 150-16</strong>.
             </p>
-            <ul class="mt-4 space-y-1.5 text-xs text-slate-600 list-disc list-inside">
-              <li>Zero placement or recruitment fees charged to applicants</li>
-              <li>Direct payroll disbursement and statutory benefits compliance</li>
-              <li>Mandatory supplier ethics and labor screening</li>
-            </ul>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100">
-            <button type="button" data-article-key="anti-trafficking" class="inline-flex items-center gap-1.5 text-navy-900 hover:text-gold-600 font-bold text-xs underline underline-offset-4 cursor-pointer transition-colors">
-              <span>Read Full Statement</span>
-              <span>&rarr;</span>
+          <div class="lg:pb-1">
+            <button type="button" data-article-key="anti-trafficking" class="w-full px-5 py-3 rounded-lg bg-gold-450 hover:bg-gold-400 text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+              Read Full Statement
             </button>
           </div>
         </div>
-
-        <!-- Danao Security Sustainability Report Showcase Card -->
-        <div id="sustainability-reports" class="lg:col-span-7 scroll-mt-24 bg-[#0b192c] text-white rounded-2xl overflow-hidden border border-white/10 shadow-xl grid grid-cols-1 md:grid-cols-12 reveal-up" style="transition-delay: 100ms;">
-          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-2.5">
-                <img src="assets/logodssi1.png" alt="DSSI Emblem" class="w-7 h-9 object-contain" />
-                <span class="text-[11px] font-bold uppercase tracking-widest text-gold-450">ANNUAL ESG DISCLOSURE</span>
-              </div>
-              <h3 class="font-bebas text-white text-2xl sm:text-3xl tracking-wider uppercase mt-3">
-                Danao Security Sustainability Report
-              </h3>
-              <div class="w-12 h-0.5 bg-gold-450 mt-1 mb-4"></div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                Our approach to Environmental, Social, and Governance (ESG) is firmly embedded across our Philippine operations—from PNP-SOSIA officer recruitment and ethical supplier management to client bidding, digital reporting, and contract delivery across Luzon and the Visayas.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center gap-3">
-              <button type="button" data-article-key="sustainability-report" class="px-4 py-2 rounded-lg bg-gold-450 hover:bg-gold-400 text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
-                View 2025–2026 ESG Summary
-              </button>
-              <a href="#esg-pillars-section" class="px-4 py-2 rounded-lg bg-navy-850 border border-white/15 hover:border-gold-450 text-white hover:text-gold-450 font-semibold text-xs uppercase tracking-wider transition-colors">
-                ESG Topics &amp; Policies &rarr;
-              </a>
-            </div>
-          </div>
-
-          <div class="md:col-span-5 relative min-h-[220px] bg-navy-850 overflow-hidden">
-            <img
-              src="assets/powerplant.jpg"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85';"
-              alt="Danao Security Officers Protecting Energy Infrastructure in the Philippines"
-              class="w-full h-full object-cover object-center opacity-85"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0b192c]/95 via-[#0b192c]/30 to-transparent"></div>
-            <div class="absolute bottom-4 left-4 right-4">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-gold-450 block">Field Stewardship</span>
-              <span class="text-xs text-white font-semibold leading-snug block mt-0.5">
-                Securing power plants, industrial hubs, and coastal communities nationwide.
-              </span>
-            </div>
-          </div>
-        </div>
-
+        <ul class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <li class="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-xs text-slate-200">Zero placement or recruitment fees</li>
+          <li class="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-xs text-slate-200">Direct payroll and statutory benefits</li>
+          <li class="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-xs text-slate-200">Supplier ethics and labor screening</li>
+        </ul>
       </div>
     </section>
 
@@ -558,8 +507,8 @@
   <!-- =====================================================================
        4. INTERACTIVE ARTICLE / POLICY READER MODAL
   ====================================================================== -->
-  <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0b192c]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="relative w-full max-w-2xl bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+  <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0b192c]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl bg-[#07090d]/95 backdrop-blur-md text-slate-200 rounded-2xl shadow-2xl border border-white/10 overflow-hidden max-h-[85vh] flex flex-col">
       <!-- Modal Header -->
       <div class="bg-[#0b192c] px-6 py-5 border-b border-white/10 flex items-start justify-between gap-4">
         <div>
@@ -576,12 +525,12 @@
       </div>
 
       <!-- Modal Body -->
-      <div id="modalBody" class="p-6 sm:p-7 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+      <div id="modalBody" tabindex="0" class="p-6 sm:p-7 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
       </div>
 
       <!-- Modal Footer -->
-      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between gap-4">
-        <span class="text-[11px] text-slate-500 font-medium">Danao Security Services Inc. • SEC Reg. No. 2024090168354-26</span>
+      <div class="bg-white/[0.035] px-6 py-3.5 border-t border-white/10 flex items-center justify-between gap-4">
+        <span class="text-[11px] text-slate-300 font-medium">Danao Security Services Inc. • SEC Reg. No. 2024090168354-26</span>
         <button type="button" id="closeArticleModalBottom" class="px-4 py-1.5 rounded-lg bg-[#0b192c] hover:bg-navy-800 text-white font-semibold text-xs transition-colors cursor-pointer">
           Close
         </button>
@@ -592,12 +541,12 @@
   <!-- =====================================================================
        5. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" class="page-section bg-[#0b192c] border-t border-white/10 text-slate-200">
-    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+  <footer id="footer-section" class="page-section bg-[#06080d]/95 border-t border-white/10 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
-            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-16 h-20 sm:w-20 sm:h-24 object-contain" />
+            <img src="assets/logodssi1.png" alt="Danao Security Services Inc Logo" class="w-14 h-16 sm:w-16 sm:h-20 object-contain" />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
             </span>
@@ -607,8 +556,8 @@
           <h4 class="text-white font-bold text-xs tracking-wider uppercase mb-3.5">CONTACTS</h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
-              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
-                <span>danao.main@gmail.com</span>
+              <a href="mailto:info@danaosecurity.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+                <span>info@danaosecurity.com</span>
               </a>
             </li>
             <li>
@@ -619,6 +568,7 @@
           </ul>
         </div>
       </div>
+      <div data-legal-links></div>
     </div>
   </footer>
 
@@ -804,14 +754,6 @@
             'We actively source uniforms, equipment, vehicle servicing, and office supplies from accredited Filipino small and medium enterprises (SMEs) in the regions where we operate, keeping economic value within local communities.'
           ]
         },
-        'sustainability-report': {
-          badge: '2025–2026 ESG Summary',
-          title: 'Danao Security Services Inc. Sustainability Overview',
-          paragraphs: [
-            'Since our SEC registration in September 2024 (SEC Reg. No. 2024090168354-26), Danao Security Services Inc. has built its growth on compliant labor practices, ethical governance, and technology-enabled security delivery.',
-            'Highlights across our operations include 100% PNP-SOSIA licensed deployments, strict DOLE DO 150-16 wage and statutory remittance compliance, digital incident reporting adoption across client sites, and active protection of energy, aviation, hospitality, and residential infrastructure.'
-          ]
-        }
       };
 
       const articleModal = document.getElementById('articleModal');
@@ -820,24 +762,35 @@
       const modalBody = document.getElementById('modalBody');
       const closeArticleModal = document.getElementById('closeArticleModal');
       const closeArticleModalBottom = document.getElementById('closeArticleModalBottom');
+      let lastArticleTrigger = null;
+      let previousBodyOverflow = '';
 
       function openArticle(key) {
         const item = esgArticles[key];
         if (!item) return;
+        lastArticleTrigger = document.activeElement;
+        previousBodyOverflow = document.body.style.overflow;
         modalBadge.textContent = item.badge;
         modalTitle.textContent = item.title;
         modalBody.innerHTML = item.paragraphs
           .map((p) => `<p>${p}</p>`)
           .join('');
+        modalBody.scrollTop = 0;
         articleModal.classList.remove('hidden');
         articleModal.classList.add('flex');
+        articleModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        closeArticleModal.focus();
       }
 
       function closeModal() {
+        if (articleModal.classList.contains('hidden')) return;
         articleModal.classList.add('hidden');
         articleModal.classList.remove('flex');
-        document.body.style.overflow = '';
+        articleModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = previousBodyOverflow;
+        if (lastArticleTrigger) lastArticleTrigger.focus();
+        lastArticleTrigger = null;
       }
 
       document.querySelectorAll('[data-article-key]').forEach((trigger) => {
@@ -855,25 +808,38 @@
       }
 
       document.addEventListener('keydown', (e) => {
+        if (articleModal.classList.contains('hidden')) return;
         if (e.key === 'Escape') {
+          e.preventDefault();
           closeModal();
+        } else if (e.key === 'Tab') {
+          if (e.shiftKey && document.activeElement === closeArticleModal) {
+            e.preventDefault();
+            closeArticleModalBottom.focus();
+          } else if (!e.shiftKey && document.activeElement === closeArticleModalBottom) {
+            e.preventDefault();
+            closeArticleModal.focus();
+          }
         }
       });
 
       // Scroll Reveal Observer
       const revealEls = document.querySelectorAll('.reveal-up');
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      revealEls.forEach((el) => revealObserver.observe(el));
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
 
       // Floating Section Cycle / Back to Top Button
       const cycleBtn = document.getElementById('sectionCycleBtn');

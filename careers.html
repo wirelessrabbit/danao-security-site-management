@@ -40,6 +40,10 @@
     };
   </script>
   <script src="assets/header.js"></script>
+  <link rel="stylesheet" href="assets/legal.css" />
+  <script src="assets/legal.js" defer></script>
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -159,26 +163,25 @@
           CAREERS
         </h1>
         <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Submit your job application or send a direct inquiry. Submissions are routed to <strong class="text-gold-450 font-semibold">info@danaosecurity.com</strong>.
+          Submit your application and take the next step with Danao Security Services. Submissions are routed to <strong class="text-gold-450 font-semibold">careers@danaosecurity.com</strong>.
         </p>
       </div>
 
       <!-- Status Banner -->
       <div id="formStatus" class="hidden mb-8 rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
 
-      <!-- Two-Column Layout: Applications (Left) & Contact Us (Right) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-start">
+      <!-- Application Form -->
+      <div class="mx-auto max-w-xl">
 
-        <!-- LEFT COLUMN: APPLICATIONS -->
-        <section id="applications-form-section" aria-labelledby="applicationsHeading">
+        <section id="applications-form-section" aria-labelledby="applicationsHeading" class="rounded-2xl border border-white/10 bg-navy-radar-grid p-5 sm:p-8 shadow-2xl">
           <h2 id="applicationsHeading" class="text-white font-bold text-lg sm:text-xl text-center tracking-tight mb-6">
             Applications
           </h2>
 
-          <!-- FormSubmit sends multipart form data (including file attachment) to info@danaosecurity.com -->
+          <!-- FormSubmit sends multipart form data (including file attachment) to careers@danaosecurity.com -->
           <form
             id="applicationForm"
-            action="https://formsubmit.co/info@danaosecurity.com"
+            action="https://formsubmit.co/careers@danaosecurity.com"
             method="POST"
             enctype="multipart/form-data"
             class="space-y-5"
@@ -264,122 +267,7 @@
               </button>
               <a
                 id="appMailtoFallback"
-                href="mailto:info@danaosecurity.com?subject=Job%20Application%20-%20Danao%20Security%20Services%20Inc"
-                class="text-[11px] text-slate-300 hover:text-gold-450 underline underline-offset-4 transition-colors"
-              >
-                Send via Email App
-              </a>
-            </div>
-          </form>
-        </section>
-
-        <!-- RIGHT COLUMN: CONTACT US -->
-        <section id="contact-form-section" aria-labelledby="contactHeading" class="scroll-mt-24 rounded-2xl border border-white/10 bg-navy-radar-grid p-5 sm:p-7 shadow-2xl">
-          <div class="flex items-center gap-2 text-gold-450 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]">
-            <span class="h-1.5 w-1.5 rounded-full bg-gold-450"></span>
-            Client &amp; Business Inquiries
-          </div>
-          <h2 id="contactHeading" class="font-bebas text-white text-3xl sm:text-4xl tracking-wide uppercase mt-2">
-            Let’s Talk Security
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Tell us what you’re looking to secure. Our team can follow up using the contact details you provide.
-          </p>
-
-          <div class="mt-5 grid grid-cols-1 gap-2">
-            <a href="mailto:info@danaosecurity.com" class="rounded-xl border border-white/10 bg-black/20 px-3.5 py-3 hover:border-gold-450/60 transition-colors">
-              <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email</span>
-              <span class="mt-1 block text-xs font-semibold text-white break-all">info@danaosecurity.com</span>
-            </a>
-            <a href="tel:+639683226695" class="rounded-xl border border-white/10 bg-black/20 px-3.5 py-3 hover:border-gold-450/60 transition-colors">
-              <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Call</span>
-              <span class="mt-1 block text-xs font-semibold text-white">+63 968 322 6695</span>
-            </a>
-          </div>
-
-          <form
-            id="contactForm"
-            action="https://formsubmit.co/info@danaosecurity.com"
-            method="POST"
-            class="mt-6 space-y-4"
-          >
-            <input type="hidden" name="_subject" value="New Business Inquiry - Danao Security Services Inc" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
-
-            <div class="grid grid-cols-1 gap-4">
-              <div>
-                <label for="conName" class="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Name <span class="text-gold-450">*</span></label>
-                <input
-                  id="conName"
-                  name="Name"
-                  type="text"
-                  required
-                  autocomplete="name"
-                  placeholder="Your name"
-                  class="line-input"
-                />
-              </div>
-
-              <div>
-                <label for="conContact" class="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Contact number <span class="text-gold-450">*</span></label>
-                <input
-                  id="conContact"
-                  name="Contact Number"
-                  type="tel"
-                  required
-                  autocomplete="tel"
-                  placeholder="Your phone number"
-                  class="line-input"
-                />
-              </div>
-
-              <div>
-                <label for="conEmail" class="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Email address <span class="text-gold-450">*</span></label>
-                <input
-                  id="conEmail"
-                  name="Email Address"
-                  type="email"
-                  required
-                  autocomplete="email"
-                  placeholder="you@company.com"
-                  class="line-input"
-                />
-              </div>
-
-              <div>
-                <label for="conTopic" class="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Inquiry type</label>
-                <select id="conTopic" name="Inquiry Type" class="line-input cursor-pointer">
-                  <option class="bg-navy-900" value="Security assessment">Security assessment</option>
-                  <option class="bg-navy-900" value="Security services">Security services</option>
-                  <option class="bg-navy-900" value="General business inquiry">General business inquiry</option>
-                  <option class="bg-navy-900" value="Other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="conMessage" class="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">How can we help?</label>
-                <textarea
-                  id="conMessage"
-                  name="Message"
-                  rows="3"
-                  placeholder="Share a few details about your needs..."
-                  class="line-input resize-y"
-                ></textarea>
-              </div>
-            </div>
-
-            <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="submit"
-                class="px-5 py-2.5 rounded-full bg-gold-450 hover:bg-white text-navy-950 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shadow-lg"
-              >
-                Send Inquiry <span aria-hidden="true">&rarr;</span>
-              </button>
-              <a
-                id="conMailtoFallback"
-                href="mailto:info@danaosecurity.com?subject=Business%20Inquiry%20-%20Danao%20Security%20Services%20Inc"
+                href="mailto:careers@danaosecurity.com?subject=Job%20Application%20-%20Danao%20Security%20Services%20Inc"
                 class="text-[11px] text-slate-300 hover:text-gold-450 underline underline-offset-4 transition-colors"
               >
                 Send via Email App
@@ -395,16 +283,16 @@
   <!-- =====================================================================
        3. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" class="bg-[#0b192c] border-t border-white/10 text-slate-200">
-    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+  <footer id="footer-section" class="bg-[#06080d]/95 border-t border-white/10 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
 
         <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
           <div class="flex flex-col items-center">
             <img
               src="assets/logodssi1.png"
               alt="Danao Security Services Inc Logo"
-              class="w-16 h-20 sm:w-20 sm:h-24 object-contain"
+              class="w-14 h-16 sm:w-16 sm:h-20 object-contain"
             />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
@@ -423,11 +311,6 @@
               </a>
             </li>
             <li>
-              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
-                <span>danao.main@gmail.com</span>
-              </a>
-            </li>
-            <li>
               <a href="tel:+639683226695" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
                 <span>+63 968 322 6695</span>
               </a>
@@ -436,6 +319,7 @@
         </div>
 
       </div>
+      <div data-legal-links></div>
     </div>
   </footer>
 
@@ -444,14 +328,12 @@
   ====================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const targetEmail = 'info@danaosecurity.com';
+      const targetEmail = 'careers@danaosecurity.com';
       const statusBox = document.getElementById('formStatus');
       const fileInput = document.getElementById('appResume');
       const fileNameLabel = document.getElementById('appFileName');
       const appForm = document.getElementById('applicationForm');
-      const contactForm = document.getElementById('contactForm');
       const appMailtoFallback = document.getElementById('appMailtoFallback');
-      const conMailtoFallback = document.getElementById('conMailtoFallback');
 
       if (fileInput && fileNameLabel) {
         fileInput.addEventListener('change', () => {
@@ -497,20 +379,6 @@
             ['Email Address', document.getElementById('appEmail').value.trim()],
             ['Position Applying For', document.getElementById('appPosition').value.trim()],
             ['Selected File', fileInput.files[0] ? fileInput.files[0].name : 'Attach CV/Resume before sending']
-          ]);
-          window.location.href = url;
-        });
-      }
-
-      if (conMailtoFallback) {
-        conMailtoFallback.addEventListener('click', (e) => {
-          e.preventDefault();
-          const url = buildMailtoUrl('Business Inquiry - Danao Security Services Inc', [
-            ['Name', document.getElementById('conName').value.trim()],
-            ['Contact Number', document.getElementById('conContact').value.trim()],
-            ['Email Address', document.getElementById('conEmail').value.trim()],
-            ['Inquiry Type', document.getElementById('conTopic').value],
-            ['Message', document.getElementById('conMessage').value.trim()]
           ]);
           window.location.href = url;
         });
@@ -562,12 +430,6 @@
         handleFormSubmit(
           appForm,
           `Your application has been submitted and forwarded to ${targetEmail}.`
-        );
-      }
-      if (contactForm) {
-        handleFormSubmit(
-          contactForm,
-          `Your inquiry has been submitted and forwarded to ${targetEmail}.`
         );
       }
     });

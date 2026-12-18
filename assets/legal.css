@@ -1,0 +1,102 @@
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 767px) {
+  .legal-links {
+    justify-content: center;
+  }
+}
+
+.legal-links button {
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.legal-links button:hover {
+  color: #efc464;
+}
+
+.legal-links button:focus-visible,
+.legal-dialog button:focus-visible,
+.legal-dialog a:focus-visible {
+  outline: 2px solid #efc464;
+  outline-offset: 4px;
+}
+
+.legal-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: min(80vh, 48rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #665a3d;
+  border-radius: 1rem;
+  background: #0b192c;
+  color: #cbd5e1;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.6);
+}
+
+.legal-dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+.legal-dialog-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #334155;
+  background: #0b192c;
+}
+
+.legal-dialog h2 {
+  color: #efc464;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.legal-dialog-close {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.legal-dialog-content {
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.legal-dialog-content h3 {
+  margin: 1.25rem 0 0.35rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.legal-dialog-content p + p {
+  margin-top: 0.75rem;
+}
+
+.legal-dialog-content a {
+  color: #efc464;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+.legal-draft-notice {
+  padding: 0.75rem;
+  border: 1px solid #a68a49;
+  border-radius: 0.5rem;
+  color: #f9e3ac;
+}

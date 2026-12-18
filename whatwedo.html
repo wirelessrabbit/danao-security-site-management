@@ -40,6 +40,10 @@
     };
   </script>
   <script src="assets/header.js"></script>
+  <link rel="stylesheet" href="assets/legal.css" />
+  <script src="assets/legal.js" defer></script>
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
   <style>
     body {
       font-family: 'Inter', sans-serif;
@@ -108,9 +112,93 @@
       background-size: 100% 100%, 100% 100%;
     }
 
-    /* Sleek Pillar Tab & Detail Card */
+    .pillar-timeline {
+      --timeline-progress: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .pillar-timeline::before,
+    .pillar-timeline::after {
+      content: '';
+      position: absolute;
+      top: 23px;
+      left: 10%;
+      height: 2px;
+      pointer-events: none;
+    }
+    .pillar-timeline::before {
+      width: 80%;
+      background: rgba(232, 200, 121, 0.2);
+    }
+    .pillar-timeline::after {
+      width: calc(80% * var(--timeline-progress));
+      background: #efc464;
+      transition: width 0.25s ease, height 0.25s ease;
+    }
     .pillar-tab {
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 0.35rem;
+      color: #a7b3c2;
+      text-align: center;
+      transition: color 0.2s ease;
+    }
+    .pillar-number {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(232, 200, 121, 0.35);
+      border-radius: 50%;
+      background: #06080d;
+      color: #efc464;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pillar-tab:hover,
+    .pillar-tab.active {
+      color: #fff;
+    }
+    .pillar-tab.active .pillar-number {
+      border-color: #efc464;
+      background: #efc464;
+      color: #0b192c;
+      box-shadow: 0 0 0 5px rgba(239, 196, 100, 0.12);
+    }
+    .pillar-tab:focus-visible {
+      outline: 2px solid #efc464;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    @media (max-width: 639px) {
+      .pillar-timeline {
+        grid-template-columns: 1fr;
+      }
+      .pillar-timeline::before,
+      .pillar-timeline::after {
+        top: 24px;
+        left: 23px;
+        width: 2px;
+      }
+      .pillar-timeline::before {
+        height: calc(100% - 48px);
+      }
+      .pillar-timeline::after {
+        height: calc((100% - 48px) * var(--timeline-progress));
+      }
+      .pillar-tab {
+        min-height: 64px;
+        flex-direction: row;
+        gap: 1rem;
+        padding: 8px 0;
+        text-align: left;
+      }
     }
 
     /* Service Tile Card */
@@ -167,33 +255,46 @@
   <!-- =====================================================================
        2. PAGE BANNER HEADER
   ====================================================================== -->
-  <section id="page-banner" class="page-section relative pt-24 pb-12 sm:pt-28 sm:pb-14 bg-navy-950 border-b border-white/10 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/95 to-navy-850/80"></div>
-    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-up is-visible">
-        <div>
-          <span class="inline-block text-gold-450 text-xs font-bold uppercase tracking-widest mb-2">
-            OPERATIONAL CAPABILITIES &amp; STANDARDS
-          </span>
-          <h1 class="font-bebas text-white text-4xl sm:text-5xl md:text-6xl tracking-wide uppercase leading-none">
+  <section id="page-banner" class="page-section relative">
+    <div class="relative w-full min-h-[450px] sm:min-h-[490px] flex items-center overflow-hidden bg-navy-900">
+      <img
+        src="assets/supervision.jpg"
+        alt=""
+        class="absolute inset-0 w-full h-full object-cover object-center filter brightness-75 contrast-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0b192c]/95 via-[#10233d]/85 to-[#0b192c]/65"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-14 pt-24 sm:pt-28 pb-14">
+        <div class="max-w-3xl reveal-up is-visible">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-300 mb-3">
+            <a href="homepage.html" class="hover:text-gold-450 transition-colors">Home</a>
+            <span class="text-gold-450">/</span>
+            <span class="text-gold-450" aria-current="page">What We Do</span>
+          </nav>
+
+          <h1 class="font-bebas text-gold-450 text-4xl sm:text-5xl md:text-6xl tracking-wide uppercase leading-none">
             WHAT WE DO
           </h1>
-          <p class="mt-3 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+          <div class="w-20 h-1 bg-gold-500 rounded-full mt-2"></div>
+
+          <p class="mt-5 text-sm sm:text-base text-slate-100 leading-relaxed font-normal">
             Tailored physical guarding, mobile patrols, rapid emergency response, and executive protection engineered to safeguard people, property, and high-value operations nationwide.
           </p>
-        </div>
+          <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Operational capabilities &amp; standards
+          </p>
 
-        <!-- Quick Anchor Pills -->
-        <div class="flex flex-wrap gap-2 text-xs font-semibold">
-          <a href="#why-choose-us" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-gold-450 hover:text-navy-950 text-white transition-colors">
-            Why Choose Us
-          </a>
-          <a href="#services-provided" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-gold-450 hover:text-navy-950 text-white transition-colors">
-            Services We Provide
-          </a>
-          <a href="#industries" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-gold-450 hover:text-navy-950 text-white transition-colors">
-            Industries
-          </a>
+          <div class="mt-7 flex flex-wrap gap-2">
+            <a href="#why-choose-us" class="px-3.5 py-1.5 rounded-full bg-gold-450 text-navy-950 font-bold text-xs tracking-wide hover:bg-gold-400 transition-colors">
+              Why Choose Us
+            </a>
+            <a href="#services-provided" class="px-3.5 py-1.5 rounded-full bg-navy-850/90 border border-white/20 text-white hover:border-gold-450 hover:text-gold-450 font-semibold text-xs tracking-wide transition-colors">
+              Services We Provide
+            </a>
+            <a href="#industries" class="px-3.5 py-1.5 rounded-full bg-navy-850/90 border border-white/20 text-white hover:border-gold-450 hover:text-gold-450 font-semibold text-xs tracking-wide transition-colors">
+              Industries
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -221,76 +322,63 @@
         </p>
       </div>
 
-      <!-- Interactive Pillar Matrix -->
-      <div class="mt-8 bg-navy-900 rounded-2xl overflow-hidden shadow-xl border border-navy-800 reveal-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-
-          <!-- Left Selector Column (5 Pillars) -->
-          <div class="lg:col-span-5 bg-navy-950/90 border-b lg:border-b-0 lg:border-r border-white/10 p-3 sm:p-4 flex flex-col gap-1.5">
+      <!-- Interactive Pillar Timeline -->
+      <div class="mt-8 bg-[#06080d]/95 rounded-2xl overflow-hidden shadow-xl border border-white/10 reveal-up">
+          <div class="border-b border-white/10 px-6 py-7 sm:px-8 sm:py-9">
+            <div class="mb-6">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-gold-450">Our five pillars</span>
+            </div>
+            <div class="pillar-timeline" role="group" aria-label="Explore our five pillars">
             <button
               type="button"
               data-pillar="communication"
-              class="pillar-tab active w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-gold-450 text-navy-950 font-bold text-xs sm:text-sm uppercase tracking-wider text-left cursor-pointer shadow-sm"
+              aria-pressed="true"
+              class="pillar-tab active cursor-pointer text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="flex items-center gap-3">
-                <span class="text-xs font-extrabold opacity-75">01</span>
-                <span>Communication</span>
-              </span>
-              <span>&rarr;</span>
+              <span class="pillar-number">01</span>
+              <span>Communication</span>
             </button>
-
             <button
               type="button"
               data-pillar="coordination"
-              class="pillar-tab w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-transparent hover:bg-white/5 text-slate-200 font-semibold text-xs sm:text-sm uppercase tracking-wider text-left cursor-pointer"
+              aria-pressed="false"
+              class="pillar-tab cursor-pointer text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gold-450">02</span>
-                <span>Coordination</span>
-              </span>
-              <span class="text-slate-400">&rarr;</span>
+              <span class="pillar-number">02</span>
+              <span>Coordination</span>
             </button>
-
             <button
               type="button"
               data-pillar="organization"
-              class="pillar-tab w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-transparent hover:bg-white/5 text-slate-200 font-semibold text-xs sm:text-sm uppercase tracking-wider text-left cursor-pointer"
+              aria-pressed="false"
+              class="pillar-tab cursor-pointer text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gold-450">03</span>
-                <span>Organization</span>
-              </span>
-              <span class="text-slate-400">&rarr;</span>
+              <span class="pillar-number">03</span>
+              <span>Organization</span>
             </button>
-
             <button
               type="button"
               data-pillar="technology"
-              class="pillar-tab w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-transparent hover:bg-white/5 text-slate-200 font-semibold text-xs sm:text-sm uppercase tracking-wider text-left cursor-pointer"
+              aria-pressed="false"
+              class="pillar-tab cursor-pointer text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gold-450">04</span>
-                <span>Technology</span>
-              </span>
-              <span class="text-slate-400">&rarr;</span>
+              <span class="pillar-number">04</span>
+              <span>Technology</span>
             </button>
-
             <button
               type="button"
               data-pillar="customer-service"
-              class="pillar-tab w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-transparent hover:bg-white/5 text-slate-200 font-semibold text-xs sm:text-sm uppercase tracking-wider text-left cursor-pointer"
+              aria-pressed="false"
+              class="pillar-tab cursor-pointer text-xs font-semibold uppercase tracking-wider"
             >
-              <span class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gold-450">05</span>
-                <span>Traditional Customer Service</span>
-              </span>
-              <span class="text-slate-400">&rarr;</span>
+              <span class="pillar-number">05</span>
+              <span>Traditional Customer Service</span>
             </button>
+            </div>
           </div>
 
-          <!-- Right Active Detail Showcase -->
-          <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between text-white">
-            <div id="pillarDetailBox" class="transition-opacity duration-200">
+          <div class="p-6 sm:p-9 flex flex-col justify-between text-white">
+            <div id="pillarDetailBox" aria-live="polite" aria-atomic="true">
               <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
                 <div class="flex items-center gap-3.5">
                   <div id="pillarIconWrap" class="w-11 h-11 rounded-xl bg-gold-450/15 border border-gold-450/40 text-gold-450 flex items-center justify-center shrink-0">
@@ -314,26 +402,19 @@
               </p>
 
               <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div class="bg-navy-950/70 border border-white/10 rounded-xl p-3.5">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
                   <span class="text-gold-450 font-semibold block">Client Standard</span>
                   <span id="pillarStandard" class="text-slate-300 mt-0.5 block">Direct escalation channels &amp; timely updates</span>
                 </div>
-                <div class="bg-navy-950/70 border border-white/10 rounded-xl p-3.5">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
                   <span class="text-gold-450 font-semibold block">Field Execution</span>
                   <span id="pillarExecution" class="text-slate-300 mt-0.5 block">Clear post instructions &amp; shift handovers</span>
                 </div>
               </div>
             </div>
 
-            <div class="mt-7 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <span class="text-slate-400">Built on compliance, accountability, and rapid operational readiness.</span>
-              <a href="careers.html#contact-form-section" class="text-gold-450 hover:text-white font-semibold underline underline-offset-4 transition-colors">
-                Speak with Operations &rarr;
-              </a>
-            </div>
           </div>
 
-        </div>
       </div>
     </section>
 
@@ -443,7 +524,7 @@
                   Back to Grid
                 </button>
                 <a
-                  href="careers.html#contact-form-section"
+                  href="contact-us.html"
                   class="px-5 py-2 rounded-lg bg-gold-450 hover:bg-gold-400 text-navy-950 text-xs font-bold uppercase tracking-wider transition-colors"
                 >
                   Request This Service &rarr;
@@ -478,11 +559,11 @@
   </main>
 
   <!-- =====================================================================
-       4. FOOTER (DEEP NAVY WITH LOGO, CONTACTS, LEGAL)
+       4. FOOTER
   ====================================================================== -->
-  <footer id="footer-section" class="page-section bg-navy-900 border-t border-white/10 text-slate-200">
-    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-14">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+  <footer id="footer-section" class="page-section bg-[#06080d]/95 border-t border-white/10 text-slate-200">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
 
         <!-- Left: Emblem + Brand Title -->
         <div class="md:col-span-8 flex flex-col items-center md:items-start text-center md:text-left">
@@ -490,7 +571,7 @@
             <img
               src="assets/logodssi1.png"
               alt="Danao Security Services Inc Logo"
-              class="w-16 h-20 sm:w-20 sm:h-24 object-contain"
+              class="w-14 h-16 sm:w-16 sm:h-20 object-contain"
             />
             <span class="font-bebas text-gold-500 text-xl sm:text-2xl tracking-wider uppercase mt-2">
               DANAO SECURITY SERVICES INC
@@ -505,12 +586,12 @@
           </h4>
           <ul class="space-y-2.5 text-xs text-slate-300">
             <li>
-              <a href="mailto:danao.main@gmail.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
+              <a href="mailto:info@danaosecurity.com" class="inline-flex items-center gap-2 hover:text-gold-400 transition-colors">
                 <svg class="w-3.5 h-3.5 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
-                <span>danao.main@gmail.com</span>
+                <span>info@danaosecurity.com</span>
               </a>
             </li>
             <li>
@@ -526,6 +607,7 @@
         </div>
 
       </div>
+      <div data-legal-links></div>
     </div>
   </footer>
 
@@ -567,7 +649,7 @@
           desc: 'We ensure proper coordination between our internal staff and the client’s team to efficiently address issues and eliminate potential problems.',
           standard: 'Aligned protocols with site & facility management',
           execution: 'Synchronized dispatch, shift relief & incident alerts',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />'
+          icon: '<circle cx="12" cy="6" r="3" /><circle cx="4.5" cy="9" r="2" /><circle cx="19.5" cy="9" r="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 20v-1a5.5 5.5 0 0 1 11 0v1h-11ZM2 19v-1a3.5 3.5 0 0 1 4.7-3.3M22 19v-1a3.5 3.5 0 0 0-4.7-3.3" />'
         },
         organization: {
           tag: 'PILLAR 03 • STRUCTURED GOVERNANCE',
@@ -591,12 +673,12 @@
           desc: 'We provide direct and accessible customer service, ensuring clients can speak to our representatives without going through automated systems or voicemail menus. Our team is always ready to listen and respond promptly to your concerns and inquiries.',
           standard: 'Real human response with zero automated phone trees',
           execution: 'Dedicated account support & fast issue resolution',
-          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />'
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M2 6.5 6 8l-1.5 6L2 13V6.5Zm20 0L18 8l1.5 6L22 13V6.5ZM6 9l2-1h3m-6 5 5 5c.6.6 1.4.6 2 0m-1-2 2.5 2.5c.6.6 1.4.6 2 0s.6-1.4 0-2L13 14m2 2 1 1c.6.6 1.4.6 2 0s.6-1.4 0-2l-4.5-4.5-2.2 1.4c-.9.6-2 .4-2.6-.4L12 8h4l2 1m1 4-1.5 2" />'
         }
       };
 
       const pillarTabs = document.querySelectorAll('.pillar-tab');
-      const pillarDetailBox = document.getElementById('pillarDetailBox');
+      const pillarTimeline = document.querySelector('.pillar-timeline');
       const pillarTag = document.getElementById('pillarTag');
       const pillarTitle = document.getElementById('pillarTitle');
       const pillarDesc = document.getElementById('pillarDesc');
@@ -604,34 +686,27 @@
       const pillarExecution = document.getElementById('pillarExecution');
       const pillarIconWrap = document.getElementById('pillarIconWrap');
 
-      pillarTabs.forEach((tab) => {
+      pillarTabs.forEach((tab, index) => {
         tab.addEventListener('click', () => {
           const key = tab.getAttribute('data-pillar');
           const data = pillarsData[key];
           if (!data) return;
 
           pillarTabs.forEach((t) => {
-            t.classList.remove('active', 'bg-gold-450', 'text-navy-950', 'font-bold', 'shadow-sm');
-            t.classList.add('bg-transparent', 'text-slate-200', 'font-semibold');
-            const arrow = t.querySelector('span:last-child');
-            if (arrow) arrow.classList.add('text-slate-400');
+            t.classList.remove('active');
+            t.setAttribute('aria-pressed', 'false');
           });
 
-          tab.classList.add('active', 'bg-gold-450', 'text-navy-950', 'font-bold', 'shadow-sm');
-          tab.classList.remove('bg-transparent', 'text-slate-200', 'font-semibold');
-          const activeArrow = tab.querySelector('span:last-child');
-          if (activeArrow) activeArrow.classList.remove('text-slate-400');
-
-          pillarDetailBox.style.opacity = '0.2';
-          setTimeout(() => {
-            pillarTag.textContent = data.tag;
-            pillarTitle.textContent = data.title;
-            pillarDesc.textContent = data.desc;
-            pillarStandard.textContent = data.standard;
-            pillarExecution.textContent = data.execution;
-            pillarIconWrap.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${data.icon}</svg>`;
-            pillarDetailBox.style.opacity = '1';
-          }, 120);
+          tab.classList.add('active');
+          tab.setAttribute('aria-pressed', 'true');
+          pillarTimeline.style.setProperty('--timeline-progress', index / (pillarTabs.length - 1));
+          pillarTag.textContent = data.tag;
+          pillarTitle.textContent = data.title;
+          pillarDesc.textContent = data.desc;
+          pillarStandard.textContent = data.standard;
+          pillarExecution.textContent = data.execution;
+          const iconSize = key === 'customer-service' ? 'w-6 h-6' : 'w-5 h-5';
+          pillarIconWrap.innerHTML = `<svg class="${iconSize}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${data.icon}</svg>`;
         });
       });
 
@@ -653,7 +728,7 @@
           slug: 'vehicle-patrol',
           title: 'Vehicle Patrol',
           category: 'MOBILE PATROL & RESPONSE',
-          image: 'assets/patrolcarcard.jpeg',
+          image: 'assets/vehicle.jpeg',
           fallback: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80',
           desc: 'Randomized mobile vehicle patrols covering wide perimeters, industrial estates, and commercial compounds with rapid alarm verification, lock-up/unlock checks, and visible deterrence.',
           bullets: ['Randomized Route Patrols', 'Alarm & Incident Response', 'Lock-Up & Unlock Checks', 'Perimeter Hazard Sweeps'],
@@ -778,7 +853,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.setAttribute('data-service-slug', srv.slug);
-        card.className = 'service-tile reveal-up group relative rounded-2xl overflow-hidden bg-navy-900 shadow-lg text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-450';
+        card.className = 'service-tile reveal-up group relative flex flex-col rounded-2xl overflow-hidden bg-navy-900 shadow-lg text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-450';
         card.style.transitionDelay = `${(idx % 4) * 50}ms`;
 
         card.innerHTML = `
@@ -797,7 +872,7 @@
       class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
     />
   </div>
-  <div class="bg-navy-950 px-3.5 py-3 border-t border-white/10 text-center">
+  <div class="flex flex-1 w-full items-center justify-center bg-navy-950 px-3.5 py-3 border-t border-white/10 text-center">
     <span class="text-white group-hover:text-gold-450 font-semibold text-xs sm:text-[13px] leading-snug block transition-colors">
       ${srv.title}
     </span>

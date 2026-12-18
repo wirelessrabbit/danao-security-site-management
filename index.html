@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/network-background.css" />
+  <script src="assets/network-background.js" defer></script>
   <script type="importmap">
     {
       "imports": {
@@ -44,6 +46,8 @@
       min-width: 320px;
       min-height: 480px;
       isolation: isolate;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     a { color: inherit; }
@@ -96,8 +100,7 @@
     body.intro-active .topbar,
     body.intro-active #nodeLayer,
     body.intro-active .scene-copy,
-    body.intro-active .control-panel,
-    body.intro-active .globe-home-link {
+    body.intro-active .control-panel {
       visibility: hidden;
     }
 
@@ -129,34 +132,54 @@
       align-items: center;
       gap: 1.6rem;
       padding: 2rem 1rem;
-      opacity: 0;
       text-align: center;
-      transform: translateY(0.9rem) scale(0.98);
-      transition: opacity 1.65s ease-out, transform 1.65s ease-out, filter 0.55s ease;
+      transition: opacity 0.55s ease, transform 0.55s ease, filter 0.55s ease;
     }
 
-    .intro-screen.is-visible .intro-content {
-      opacity: 1;
-      transform: none;
-    }
-
-    .intro-brand {
-      display: inline-flex;
+    .intro-opening-brand {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      width: min(90vw, 55rem);
+      flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
+      gap: 1rem;
       color: var(--gold-bright);
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.1em;
-      text-decoration: none;
+      font-size: clamp(1.7rem, 6vw, 5rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
     }
 
-    .intro-brand img {
-      width: 2.5rem;
-      height: 2.8rem;
+    .intro-opening-brand img {
+      width: min(55vw, 32vh, 23rem);
+      height: auto;
+      max-height: 48vh;
       object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(232, 200, 121, 0.3));
     }
+
+    .intro-screen.is-visible .intro-opening-brand {
+      animation: intro-brand-opening 3.6s ease-in-out forwards;
+    }
+
+    @keyframes intro-brand-opening {
+      0%, 30% { transform: translate(-50%, -50%) scale(1); }
+      100% { transform: translate(-50%, calc(-50% - 11rem)) scale(0.2); }
+    }
+
+    @keyframes intro-reveal {
+      from { opacity: 0; visibility: hidden; }
+      to { opacity: 1; visibility: visible; }
+    }
+
+    .intro-title,
+    .intro-enter { visibility: hidden; }
 
     .intro-title {
       margin: 0;
@@ -169,12 +192,17 @@
       text-shadow: 0 0 35px rgba(232, 178, 72, 0.13);
     }
 
+    .intro-screen.is-visible .intro-title {
+      animation: intro-reveal 2s 2.7s both;
+    }
+
     .intro-enter {
       display: grid;
       width: 4.5rem;
       height: 4.5rem;
       place-items: center;
       border: 0;
+      padding: 0;
       border-radius: 50%;
       background: #f7f7f7;
       color: #050505;
@@ -182,6 +210,12 @@
       font-size: 2rem;
       line-height: 1;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .intro-enter img {
+      width: auto;
+      height: 2rem;
+      object-fit: contain;
     }
 
     .intro-enter:hover,
@@ -196,13 +230,13 @@
       outline-offset: 5px;
     }
 
-    .intro-skip {
-      margin-top: 0.3rem;
-      color: #e8c879;
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
+    .intro-screen.is-visible .intro-enter {
+      animation: intro-button-reveal 0.8s 4.2s ease-out both;
+    }
+
+    @keyframes intro-button-reveal {
+      from { opacity: 0; visibility: hidden; translate: 0 1rem; }
+      to { opacity: 1; visibility: visible; translate: 0 0; }
     }
 
     .intro-burst {
@@ -251,6 +285,7 @@
       gap: 1rem;
       padding: 0 1.6rem;
       background: transparent;
+      pointer-events: none;
     }
 
     .brand {
@@ -264,6 +299,7 @@
       letter-spacing: 0.1em;
       text-decoration: none;
       white-space: nowrap;
+      pointer-events: auto;
     }
 
     .brand img {
@@ -351,6 +387,7 @@
       text-align: left;
       text-shadow: 0 1px 5px #000;
       pointer-events: auto;
+      touch-action: none;
       transition: color 0.2s ease;
     }
 
@@ -420,6 +457,8 @@
       background: transparent;
       box-shadow: none;
       transform: translateY(-50%);
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .destination-panel[hidden] { display: none; }
@@ -645,35 +684,6 @@
       outline: none;
     }
 
-    .globe-home-link {
-      position: fixed;
-      z-index: 25;
-      right: 1rem;
-      bottom: 4.1rem;
-      padding: 0.5rem 0.8rem;
-      border: 1px solid rgba(232, 200, 121, 0.55);
-      border-radius: 999px;
-      background: rgba(6, 8, 11, 0.82);
-      color: #f0dfb0;
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-decoration: none;
-      backdrop-filter: blur(12px);
-      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .globe-home-link:hover,
-    .globe-home-link:focus-visible {
-      border-color: var(--gold-bright);
-      background: var(--gold);
-      color: #111;
-      outline: none;
-    }
-
-    body.has-selection .globe-home-link {
-      display: none;
-    }
-
     #experienceStatus {
       position: fixed;
       z-index: 40;
@@ -714,11 +724,8 @@
       .topbar-right { gap: 0.35rem; }
       .topbar-cue { font-size: 0.48rem; letter-spacing: 0.08em; }
       .intro-content { gap: 1.25rem; }
-      .intro-brand { gap: 0.5rem; font-size: 0.72rem; }
-      .intro-brand img { width: 2.15rem; height: 2.4rem; }
       .intro-title { font-size: clamp(4rem, 17vw, 6.2rem); }
       .intro-enter { width: 4rem; height: 4rem; }
-      .intro-skip { font-size: 0.82rem; }
       .page-node { width: 190px; }
       .node-trigger { width: 190px; height: 2rem; font-size: 0.57rem; }
       .node-label { left: calc(50% + 52px); }
@@ -744,7 +751,6 @@
       .scene-subinstruction { font-size: 0.53rem; }
       .control-panel { right: 0.65rem; bottom: 8.25rem; }
       .control-panel button { width: 1.8rem; height: 1.8rem; }
-      .globe-home-link { right: 0.65rem; bottom: 11.15rem; }
       body.no-webgl #experienceStatus { right: 0.75rem; }
     }
 
@@ -763,6 +769,12 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      .intro-screen.is-visible .intro-opening-brand {
+        animation: none;
+        transform: translate(-50%, calc(-50% - 11rem)) scale(0.2);
+      }
+      .intro-screen.is-visible .intro-title,
+      .intro-screen.is-visible .intro-enter { animation: none; visibility: visible; }
     }
   </style>
 </head>
@@ -774,14 +786,15 @@
 
   <section class="intro-screen" id="introScreen" aria-labelledby="introTitle">
     <div class="intro-burst" aria-hidden="true"></div>
+    <div class="intro-opening-brand">
+      <img src="assets/logodssi1.png" alt="" />
+      <span>DANAO SECURITY<br />SERVICES INC</span>
+    </div>
     <div class="intro-content">
-      <div class="intro-brand">
-        <img src="assets/logodssi1.png" alt="" />
-        <span>DANAO SECURITY SERVICES INC</span>
-      </div>
       <h1 class="intro-title" id="introTitle">EXPLORE US</h1>
-      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Explore the interactive globe">&rarr;</button>
-      <a class="intro-skip" href="homepage.html">Skip to Homepage</a>
+      <button class="intro-enter" id="enterGlobe" type="button" aria-label="Explore the interactive globe">
+        <img src="assets/next.png" alt="" />
+      </button>
     </div>
   </section>
 
@@ -896,7 +909,7 @@
         <p class="node-kicker">NETWORK DESTINATION / 04</p>
         <h2>Start a conversation</h2>
         <p>Connect with our team about security services, assessments, and business inquiries.</p>
-        <a class="node-destination" href="careers.html#contact-form-section">Contact our team <span aria-hidden="true">&rarr;</span></a>
+        <a class="node-destination" href="contact-us.html">Contact our team <span aria-hidden="true">&rarr;</span></a>
       </section>
     </div>
 
@@ -951,7 +964,8 @@
   </aside>
 
   <section class="scene-copy" aria-labelledby="sceneTitle">
-    <h1 class="scene-title" id="sceneTitle">Every connection leads to protection.</h1>
+    <h1 class="scene-title" id="sceneTitle">Integrating Technology in Security</h1>
+    <p class="scene-instruction">Every connection leads to protection.</p>
     <p class="scene-instruction">Select a page node to zoom in and explore its details. Drag the globe or use the controls to rotate the network.</p>
     <p class="scene-subinstruction" id="rotationHelp">Scroll over the globe to change depth · Arrow keys rotate · +/- zoom</p>
   </section>
@@ -962,7 +976,6 @@
     <button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
     <button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">&minus;</button>
   </div>
-  <a class="globe-home-link" href="homepage.html">Skip to Homepage</a>
   <p id="experienceStatus" role="status" aria-live="polite">Loading the interactive security network…</p>
 
   <script>
@@ -1509,6 +1522,14 @@
           zoomStreakContext.stroke();
         });
 
+        const topFade = zoomStreakContext.createLinearGradient(0, 0, 0, Math.min(64, height * 0.1));
+        topFade.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        topFade.addColorStop(1, 'rgba(0, 0, 0, 1)');
+        zoomStreakContext.globalCompositeOperation = 'destination-in';
+        zoomStreakContext.fillStyle = topFade;
+        zoomStreakContext.fillRect(0, 0, width, height);
+        zoomStreakContext.globalCompositeOperation = 'source-over';
+
         camera.updateMatrixWorld();
         world.updateMatrixWorld(true);
         const sphereCenter = world.localToWorld(new THREE.Vector3());
@@ -1729,6 +1750,8 @@
       let velocityY = 0;
       const activePointers = new Map();
       let previousPinchDistance = null;
+      let touchGestureMoved = false;
+      let suppressTouchClick = false;
       let lastManualRotationAt = performance.now();
       let hasManualRotation = false;
       let isReturningToNormal = false;
@@ -1746,24 +1769,43 @@
         return Math.hypot(pointers[0].x - pointers[1].x, pointers[0].y - pointers[1].y);
       };
 
-      canvas.addEventListener('pointerdown', (event) => {
-        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-        canvas.setPointerCapture(event.pointerId);
+      document.addEventListener('pointerdown', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const gestureTarget = target && (target === canvas
+          ? canvas
+          : event.pointerType === 'touch' && target.closest('.node-trigger'));
+        if (!gestureTarget) return;
+        if (activePointers.size === 0) {
+          touchGestureMoved = false;
+          suppressTouchClick = false;
+        }
+        activePointers.set(event.pointerId, {
+          x: event.clientX, y: event.clientY,
+          startX: event.clientX, startY: event.clientY
+        });
+        gestureTarget.setPointerCapture(event.pointerId);
         if (activePointers.size === 1) {
           dragPointerId = event.pointerId;
           lastPointerX = event.clientX;
           lastPointerY = event.clientY;
           document.body.classList.add('is-dragging');
         } else {
+          touchGestureMoved = true;
           dragPointerId = null;
           previousPinchDistance = getPinchDistance();
           document.body.classList.remove('is-dragging');
         }
       });
 
-      canvas.addEventListener('pointermove', (event) => {
+      document.addEventListener('pointermove', (event) => {
         if (!activePointers.has(event.pointerId)) return;
-        activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        const pointer = activePointers.get(event.pointerId);
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        if (event.pointerType === 'touch' &&
+            Math.hypot(pointer.x - pointer.startX, pointer.y - pointer.startY) > 8) {
+          touchGestureMoved = true;
+        }
         if (activePointers.size >= 2) {
           const pinchDistance = getPinchDistance();
           if (pinchDistance !== null && previousPinchDistance !== null) {
@@ -1790,6 +1832,10 @@
 
       function finishDrag(event) {
         if (!activePointers.has(event.pointerId)) return;
+        if (event.pointerType === 'touch' && touchGestureMoved && event.type === 'pointerup') {
+          suppressTouchClick = true;
+          window.setTimeout(() => { suppressTouchClick = false; }, 0);
+        }
         activePointers.delete(event.pointerId);
         if (activePointers.size === 1) {
           const [remainingPointerId, remainingPointer] = activePointers.entries().next().value;
@@ -1804,9 +1850,15 @@
           document.body.classList.remove('is-dragging');
         }
       }
-      canvas.addEventListener('pointerup', finishDrag);
-      canvas.addEventListener('pointercancel', finishDrag);
-      canvas.addEventListener('lostpointercapture', finishDrag);
+      document.addEventListener('pointerup', finishDrag);
+      document.addEventListener('pointercancel', finishDrag);
+      document.addEventListener('lostpointercapture', finishDrag);
+      document.addEventListener('click', (event) => {
+        if (!suppressTouchClick) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        suppressTouchClick = false;
+      }, true);
       canvas.addEventListener('wheel', (event) => {
         event.preventDefault();
         cameraTargetZ = THREE.MathUtils.clamp(
