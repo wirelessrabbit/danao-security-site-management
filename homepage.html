@@ -581,20 +581,32 @@
       opacity: 0.3;
       transform: scale(1.04);
     }
-    .step-strip:hover .step-bg-img,
     .step-strip.is-active .step-bg-img,
     .step-strip:focus-visible .step-bg-img {
       opacity: 0.5;
       transform: scale(1);
     }
-    .step-strip:hover,
     .step-strip.is-active,
     .step-strip:focus-visible {
       border-color: rgba(239, 196, 100, 0.55);
       box-shadow: 0 16px 34px -18px rgba(239, 196, 100, 0.55);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .step-strip:hover .step-bg-img {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+      .step-strip:hover {
+        border-color: rgba(239, 196, 100, 0.55);
+        box-shadow: 0 16px 34px -18px rgba(239, 196, 100, 0.55);
+      }
+    }
     @media (max-width: 1023px) {
       [data-loc-body] {
+        display: block !important;
+        opacity: 1 !important;
+      }
+      [data-service-strip] [data-step-body] {
         display: block !important;
         opacity: 1 !important;
       }
@@ -1174,14 +1186,14 @@
           OUR SERVICES
         </h2>
         <p class="mt-2.5 text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-          Explore practical protection for businesses, residences, and high-profile individuals. Click or hover a card to see what each service covers.
+          Explore practical protection for businesses, residences, and high-profile individuals. Select any card to view full service details.
         </p>
       </div>
 
       <div id="servicesAccordion" class="mt-10 flex flex-col lg:flex-row gap-3.5 items-stretch reveal-up">
 
         <!-- Strip 01 -->
-        <div data-step-strip role="group" aria-label="Armed &amp; Unarmed Security service" aria-expanded="false" tabindex="0" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <a data-step-strip data-service-strip href="whatwedo.html?service=armed-unarmed#services-provided" aria-label="Armed &amp; Unarmed Security service" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white no-underline p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
           <img src="assets/securitycard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555952517-2e8e729e0b44?auto=format&fit=crop&w=900&q=80';" alt="Armed & Unarmed Security" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
           <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
 
@@ -1192,19 +1204,16 @@
               <p class="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
                 Disciplined perimeter guarding, high-value asset protection, CCTV operation, and Security Operations Center monitoring.
               </p>
-              <a href="whatwedo.html?service=armed-unarmed#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
-                Explore Service &rarr;
-              </a>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
             <span class="text-xs font-bold text-white">Armed &amp; Unarmed Security</span>
           </div>
-        </div>
+        </a>
 
         <!-- Strip 02 -->
-        <div data-step-strip role="group" aria-label="Vehicle Patrol service" aria-expanded="false" tabindex="0" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <a data-step-strip data-service-strip href="whatwedo.html?service=vehicle-patrol#services-provided" aria-label="Vehicle Patrol service" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white no-underline p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
           <img src="assets/vehicle.jpeg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80';" alt="Vehicle Patrol" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
           <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
 
@@ -1215,19 +1224,16 @@
               <p class="mt-1.5 text-xs sm:text-sm text-slate-100 font-medium leading-relaxed drop-shadow">
                 Randomized mobile patrol routes, alarm response, lock-up/unlock routines, and visible crime deterrence across expansive sites.
               </p>
-              <a href="whatwedo.html?service=vehicle-patrol#services-provided" class="inline-block mt-3 text-xs font-extrabold text-gold-450 underline underline-offset-4 hover:text-white">
-                Explore Service &rarr;
-              </a>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
             <span class="text-xs font-bold text-white">Vehicle Patrol</span>
           </div>
-        </div>
+        </a>
 
         <!-- Strip 03 -->
-        <div data-step-strip role="group" aria-label="Emergency Response service" aria-expanded="false" tabindex="0" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <a data-step-strip data-service-strip href="whatwedo.html?service=emergency-response#services-provided" aria-label="Emergency Response service" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white no-underline p-6 sm:p-7 shadow-xl cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
           <img src="assets/emergencyresponsecard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=900&q=80';" alt="Emergency Response" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
           <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
 
@@ -1238,19 +1244,16 @@
               <p class="mt-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow">
                 We deploy rapid incident teams, verify alarms, coordinate fire and medical response, and execute perimeter lockdowns through structured crisis protocols.
               </p>
-              <a href="whatwedo.html?service=emergency-response#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
-                Explore Service &rarr;
-              </a>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
             <span class="text-xs font-bold text-white">Emergency Response</span>
           </div>
-        </div>
+        </a>
 
         <!-- Strip 04 -->
-        <div data-step-strip role="group" aria-label="Executive Protection service" aria-expanded="false" tabindex="0" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
+        <a data-step-strip data-service-strip href="whatwedo.html?service=executive-protection#services-provided" aria-label="Executive Protection service" class="step-strip group relative rounded-3xl bg-[#111622]/95 text-white no-underline p-6 sm:p-7 shadow-lg cursor-pointer overflow-hidden flex flex-col justify-between border border-white/10">
           <img src="assets/execprotectioncard.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80';" alt="Executive Protection" class="step-bg-img pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-30 scale-105 transition-all duration-500" />
           <div class="step-bg-scrim pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/75 to-navy-950/55 opacity-100 transition-opacity duration-500"></div>
 
@@ -1261,16 +1264,13 @@
               <p class="mt-1.5 text-xs sm:text-sm text-slate-200 font-medium leading-relaxed drop-shadow">
                 Close personal protection, secure ground transit, advance route reconnaissance, and discreet threat assessment for executives.
               </p>
-              <a href="whatwedo.html?service=executive-protection#services-provided" class="inline-block mt-3 text-xs font-bold text-gold-450 underline underline-offset-4 hover:text-white">
-                Explore Service &rarr;
-              </a>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 flex items-center">
             <span class="text-xs font-bold text-white">Executive Protection</span>
           </div>
-        </div>
+        </a>
 
       </div>
 
@@ -1500,10 +1500,14 @@
         strips.forEach((strip) => {
           const isMatch = strip === targetStrip;
           strip.classList.toggle('is-active', isMatch);
-          strip.setAttribute(
-            'aria-expanded',
-            String(isMatch || (strip.hasAttribute('data-location-strip') && stackedLocations.matches))
-          );
+          if (!strip.hasAttribute('data-service-strip')) {
+            if (!strip.hasAttribute('data-service-strip')) {
+              strip.setAttribute(
+                'aria-expanded',
+                String(isMatch || (strip.hasAttribute('data-location-strip') && stackedLocations.matches))
+              );
+            }
+          }
           const body = strip.querySelector('[data-step-body]');
           if (body) {
             if (isMatch) {
