@@ -419,7 +419,7 @@
     </section>
 
     <!-- ===================================================================
-         SECTION B: SERVICES WE PROVIDE (12 CARDS + SEMI-FULLSCREEN POPUP)
+         SECTION B: SERVICES WE PROVIDE (13 CARDS + SEMI-FULLSCREEN POPUP)
     ==================================================================== -->
     <section id="services-provided" class="page-section scroll-mt-20 relative max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 pb-16">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 reveal-up">
@@ -437,7 +437,7 @@
       <!-- Wrapper around the Services Grid + Semi-Fullscreen Popup Overlay -->
       <div id="servicesGridWrapper" class="relative mt-9">
 
-        <!-- 12 Services Grid (4 Columns on Desktop) -->
+        <!-- 13 Services Grid (4 Columns on Desktop) -->
         <div id="servicesCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Populated cleanly via JS from servicesCatalog -->
         </div>
@@ -735,6 +735,16 @@
           iconImg: 'assets/vehiclepatrolicon.png'
         },
         {
+          slug: 'drone-surveillance',
+          title: 'Drone Surveillance',
+          category: 'AERIAL MONITORING & SURVEILLANCE',
+          image: 'assets/drone-surveillance.jpg',
+          fallback: 'assets/drone-surveillance.jpg',
+          desc: 'Aerial monitoring to support site visibility, perimeter observation, and situational awareness across large or hard-to-access properties. Drone operations are coordinated with on-site security teams and conducted in accordance with applicable aviation and privacy requirements.',
+          bullets: ['Aerial Perimeter Observation', 'Large-Site Visual Coverage', 'Remote Area Monitoring', 'Ground-Team Coordination'],
+          iconImg: 'assets/dronesurveillanceicon.svg'
+        },
+        {
           slug: 'emergency-response',
           title: 'Emergency Response',
           category: 'RAPID INCIDENT & CRISIS',
@@ -848,7 +858,7 @@
       const closeServicePopupBtn = document.getElementById('closeServicePopupBtn');
       const backToGridBtn = document.getElementById('backToGridBtn');
 
-      // Render all 12 service cards
+      // Render all service cards
       servicesCatalog.forEach((srv, idx) => {
         const card = document.createElement('button');
         card.type = 'button';
